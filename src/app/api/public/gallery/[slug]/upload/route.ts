@@ -6,6 +6,10 @@ import {
   detectPublicImageMime,
   SAFE_PUBLIC_IMAGE_MIME_TYPES,
 } from "@/lib/security/public-media";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
 import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -35,6 +39,16 @@ export async function POST(request: Request, { params }: Ctx) {
         { ok: false, error: "Galeria nu a fost găsită." },
         { status: 404 }
       );
+    }
+
+    const rateLimit = await checkPublicRateLimit(request, {
+      scope: "gallery-upload",
+      resource: slug,
+      limit: 20,
+      windowSeconds: 600,
+    });
+    if (!rateLimit.allowed) {
+      return publicRateLimitResponse(rateLimit);
     }
 
     // Read-only public context stays available through the normal public client.

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type RouteContext = {
   params: Promise<{
@@ -24,6 +28,16 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "qr-resolve",
+    resource: token,
+    limit: 60,
+    windowSeconds: 300,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
+  }
+
   let body: Record<string, unknown> = {};
   try {
     const raw = await request.json();
@@ -45,7 +59,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("qr_public_resolve", {
     p_public_token: token,
     p_guest_id: guestId,
@@ -53,6 +67,9 @@ export async function POST(request: Request, { params }: RouteContext) {
   });
 
   if (error || !data) {
+    if (error) {
+      console.error("VELORA QR resolve RPC error:", error.message);
+    }
     return NextResponse.json(
       { ok: false, error: "Locul nu mai este disponibil momentan." },
       { status: 404 }

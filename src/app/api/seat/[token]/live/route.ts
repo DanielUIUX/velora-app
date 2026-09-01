@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type RouteContext = {
   params: Promise<{
@@ -25,13 +29,24 @@ export async function GET(request: Request, { params }: RouteContext) {
     );
   }
 
-  const supabase = await createClient();
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "qr-live",
+    resource: token,
+    limit: 180,
+    windowSeconds: 300,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
+  }
+
+  const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("qr_public_live_resolve", {
     p_public_token: token,
     p_guest_id: guestId,
   });
 
   if (error) {
+    console.error("VELORA QR live RPC error:", error.message);
     return NextResponse.json(
       { ok: false, error: "Sincronizarea live nu este disponibilă momentan." },
       {

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type RouteContext = {
   params: Promise<{
@@ -24,9 +28,19 @@ export async function GET(request: Request, { params }: RouteContext) {
     );
   }
 
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "qr-context",
+    resource: token,
+    limit: 120,
+    windowSeconds: 300,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
+  }
+
   const url = new URL(request.url);
   const sessionId = uuidOrNull(url.searchParams.get("session"));
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data, error } = await supabase.rpc("qr_public_context", {
     p_public_token: token,
@@ -34,6 +48,7 @@ export async function GET(request: Request, { params }: RouteContext) {
   });
 
   if (error) {
+    console.error("VELORA QR context RPC error:", error.message);
     return NextResponse.json(
       { ok: false, error: "Find Your Seat nu este disponibil momentan." },
       { status: 404 }

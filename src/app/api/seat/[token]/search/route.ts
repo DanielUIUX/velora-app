@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type RouteContext = {
   params: Promise<{
@@ -21,6 +25,16 @@ export async function POST(request: Request, { params }: RouteContext) {
     return NextResponse.json({ ok: true, data: [] });
   }
 
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "qr-search",
+    resource: token,
+    limit: 60,
+    windowSeconds: 300,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
+  }
+
   let body: Record<string, unknown> = {};
   try {
     const raw = await request.json();
@@ -39,7 +53,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     return NextResponse.json({ ok: true, data: [] });
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("qr_public_search", {
     p_public_token: token,
     p_query: query,
@@ -47,6 +61,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   });
 
   if (error) {
+    console.error("VELORA QR search RPC error:", error.message);
     return NextResponse.json(
       { ok: false, error: "Căutarea nu este disponibilă momentan." },
       { status: 400 }

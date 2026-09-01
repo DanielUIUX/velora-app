@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
 
 type UnknownRecord = Record<string, unknown>;
 type GuestType = "adult" | "child" | "infant";
@@ -57,6 +61,16 @@ export async function POST(request: Request) {
       { ok: false, error: "Răspunsul RSVP este incomplet." },
       { status: 422 }
     );
+  }
+
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "rsvp-submit",
+    resource: slug,
+    limit: 12,
+    windowSeconds: 600,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
   }
 
   if (!guestToken && !genericName) {

@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type RouteContext = {
   params: Promise<{
@@ -21,6 +25,16 @@ export async function POST(request: Request, { params }: RouteContext) {
     return NextResponse.json({ ok: false }, { status: 404 });
   }
 
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "qr-route-view",
+    resource: token,
+    limit: 120,
+    windowSeconds: 300,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
+  }
+
   let body: Record<string, unknown> = {};
   try {
     const raw = await request.json();
@@ -36,12 +50,16 @@ export async function POST(request: Request, { params }: RouteContext) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("qr_public_route_view", {
     p_public_token: token,
     p_guest_id: guestId,
     p_session_id: uuidOrNull(body.sessionId),
   });
+
+  if (error) {
+    console.error("VELORA QR route-view RPC error:", error.message);
+  }
 
   return NextResponse.json({ ok: !error && Boolean(data) });
 }

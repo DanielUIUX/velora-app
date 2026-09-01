@@ -5,6 +5,10 @@ import {
   detectPublicImageMime,
   SAFE_PUBLIC_IMAGE_MIME_TYPES,
 } from "@/lib/security/public-media";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -51,6 +55,16 @@ export async function POST(request: Request, { params }: RouteContext) {
       { ok: false, error: "Guestbook-ul nu a fost identificat." },
       { status: 404 }
     );
+  }
+
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "guestbook-submit",
+    resource: slug,
+    limit: 8,
+    windowSeconds: 600,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
   }
 
   const contentLength = Number(request.headers.get("content-length") || 0);

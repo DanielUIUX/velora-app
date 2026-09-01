@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isUuid } from "@/lib/security/public-media";
+import {
+  checkPublicRateLimit,
+  publicRateLimitResponse,
+} from "@/lib/security/public-rate-limit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,6 +22,16 @@ export async function POST(request: Request, { params }: Ctx) {
       { ok: false, error: "Galeria nu a fost găsită." },
       { status: 404 }
     );
+  }
+
+  const rateLimit = await checkPublicRateLimit(request, {
+    scope: "gallery-event",
+    resource: slug,
+    limit: 300,
+    windowSeconds: 300,
+  });
+  if (!rateLimit.allowed) {
+    return publicRateLimitResponse(rateLimit);
   }
 
   let body: Record<string, unknown> = {};
