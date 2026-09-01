@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 type UnknownRecord = Record<string, unknown>;
 type GuestType = "adult" | "child" | "infant";
@@ -92,7 +92,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = await createClient();
+  // The public browser can reach only this Next route.
+  // The mutation RPC itself is service_role-only after the paired SQL hardening.
+  const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("submit_public_rsvp", {
     p_slug: slug,
     p_guest_token: guestToken,

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   detectPublicImageMime,
   SAFE_PUBLIC_IMAGE_MIME_TYPES,
 } from "@/lib/security/public-media";
-import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -166,7 +166,9 @@ export async function POST(request: Request, { params }: RouteContext) {
     });
   }
 
-  const supabase = await createClient();
+  // The public browser can reach only this Next route.
+  // The mutation RPC itself is service_role-only after the paired SQL hardening.
+  const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("guestbook_public_submit_v2", {
     p_slug: slug,
     p_author_name: authorName,

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
+import { createAdminClient } from "@/lib/supabase/admin";
 import {
   detectPublicImageMime,
   SAFE_PUBLIC_IMAGE_MIME_TYPES,
@@ -36,8 +37,9 @@ export async function POST(request: Request, { params }: Ctx) {
       );
     }
 
-    const supabase = await createClient();
-    const context = await supabase.rpc("gallery_public_upload_context_v1", {
+    // Read-only public context stays available through the normal public client.
+    const publicSupabase = await createClient();
+    const context = await publicSupabase.rpc("gallery_public_upload_context_v1", {
       p_slug: slug,
     });
 
@@ -103,39 +105,55 @@ export async function POST(request: Request, { params }: Ctx) {
     }
 
     const url = new URL(request.url);
-    const originalName = safeName(url.searchParams.get("name") || "guest-photo.jpg");
+    const originalName = safeName(
+      url.searchParams.get("name") || "guest-photo.jpg"
+    );
     const path = `${context.data.weddingId}/gallery/guest/${randomUUID()}-${originalName}`;
 
-    const upload = await supabase.storage.from("wedding-media").upload(path, bytes, {
-      contentType: detectedMime,
-      cacheControl: "3600",
-      upsert: false,
-    });
+    // The actual write is server-only. After the paired SQL is applied,
+    // anon/authenticated users can no longer insert directly into wedding-media.
+    const adminSupabase = createAdminClient();
+
+    const upload = await adminSupabase.storage
+      .from("wedding-media")
+      .upload(path, bytes, {
+        contentType: detectedMime,
+        cacheControl: "3600",
+        upsert: false,
+      });
 
     if (upload.error) {
-      console.error("VELORA public gallery storage upload error:", upload.error.message);
+      console.error(
+        "VELORA public gallery storage upload error:",
+        upload.error.message
+      );
       return NextResponse.json(
         { ok: false, error: "Fotografia nu a putut fi încărcată." },
         { status: 400 }
       );
     }
 
-    const registered = await supabase.rpc("gallery_public_register_upload_v1", {
-      p_slug: slug,
-      p_storage_path: path,
-      p_mime_type: detectedMime,
-      p_size_bytes: bytes.byteLength,
-      p_original_name: originalName,
-    });
+    const registered = await adminSupabase.rpc(
+      "gallery_public_register_upload_v1",
+      {
+        p_slug: slug,
+        p_storage_path: path,
+        p_mime_type: detectedMime,
+        p_size_bytes: bytes.byteLength,
+        p_original_name: originalName,
+      }
+    );
 
     if (registered.error || !registered.data?.ok) {
-      await supabase.storage.from("wedding-media").remove([path]);
+      await adminSupabase.storage.from("wedding-media").remove([path]);
+
       if (registered.error) {
         console.error(
           "VELORA public gallery register RPC error:",
           registered.error.message
         );
       }
+
       return NextResponse.json(
         { ok: false, error: "Fotografia nu a putut fi înregistrată." },
         { status: 400 }

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { createAdminClient } from "@/lib/supabase/admin";
 import { isUuid } from "@/lib/security/public-media";
-import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -60,7 +60,9 @@ export async function POST(request: Request, { params }: Ctx) {
     );
   }
 
-  const supabase = await createClient();
+  // Public mutations are intentionally executed only from the VELORA server.
+  // Direct anon/authenticated EXECUTE is revoked by the paired SQL hardening.
+  const supabase = createAdminClient();
   const { data, error } = await supabase.rpc("gallery_public_event_v1", {
     p_slug: slug,
     p_event_type: eventType,
