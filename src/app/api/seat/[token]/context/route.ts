@@ -1,0 +1,54 @@
+import { NextResponse } from "next/server";
+
+import { createClient } from "@/lib/supabase/server";
+
+type RouteContext = {
+  params: Promise<{
+    token: string;
+  }>;
+};
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function uuidOrNull(value: string | null) {
+  return value && UUID_RE.test(value) ? value : null;
+}
+
+export async function GET(request: Request, { params }: RouteContext) {
+  const { token } = await params;
+
+  if (!UUID_RE.test(token)) {
+    return NextResponse.json(
+      { ok: false, error: "Codul QR nu este valid." },
+      { status: 404 }
+    );
+  }
+
+  const url = new URL(request.url);
+  const sessionId = uuidOrNull(url.searchParams.get("session"));
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.rpc("qr_public_context", {
+    p_public_token: token,
+    p_session_id: sessionId,
+  });
+
+  if (error) {
+    return NextResponse.json(
+      { ok: false, error: "Find Your Seat nu este disponibil momentan." },
+      { status: 404 }
+    );
+  }
+
+  if (!data) {
+    return NextResponse.json(
+      { ok: false, error: "Codul QR nu este activ." },
+      { status: 404 }
+    );
+  }
+
+  return NextResponse.json(
+    { ok: true, data },
+    { headers: { "Cache-Control": "no-store, max-age=0" } }
+  );
+}
