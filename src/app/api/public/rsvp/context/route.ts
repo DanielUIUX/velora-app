@@ -19,7 +19,7 @@ export async function GET(request: Request) {
   const slug = url.searchParams.get("slug")?.trim() ?? "";
   const guestToken = url.searchParams.get("guest")?.trim() || null;
 
-  if (!slug) {
+  if (!slug || slug.length > 200 || (guestToken && guestToken.length > 200)) {
     return NextResponse.json(
       { ok: false, error: "Invitația nu a fost identificată." },
       { status: 400 }
@@ -33,6 +33,7 @@ export async function GET(request: Request) {
   });
 
   if (error) {
+    console.error("VELORA public RSVP context RPC error:", error.message);
     return NextResponse.json(
       { ok: false, error: "RSVP-ul nu este disponibil momentan." },
       { status: 400 }

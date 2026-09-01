@@ -1,38 +1,105 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
+import {
+  detectPublicImageMime,
+  SAFE_PUBLIC_IMAGE_MIME_TYPES,
+} from "@/lib/security/public-media";
 import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BYTES = 8 * 1024 * 1024;
 
 type Ctx = { params: Promise<{ slug: string }> };
 
 function safeName(value: string) {
-  return value.normalize("NFKD").replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-110) || "guest-photo.jpg";
+  return (
+    value
+      .normalize("NFKD")
+      .replace(/[^a-zA-Z0-9._-]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(-110) || "guest-photo.jpg"
+  );
 }
 
 export async function POST(request: Request, { params }: Ctx) {
   try {
-    const { slug } = await params;
-    const supabase = await createClient();
-    const context = await supabase.rpc("gallery_public_upload_context_v1", { p_slug: slug });
+    const { slug: rawSlug } = await params;
+    const slug = rawSlug.trim();
 
-    if (context.error || !context.data?.ok) {
-      return NextResponse.json({ ok: false, error: context.error?.message || context.data?.error || "Upload indisponibil." }, { status: 403 });
+    if (!slug || slug.length > 200) {
+      return NextResponse.json(
+        { ok: false, error: "Galeria nu a fost găsită." },
+        { status: 404 }
+      );
     }
 
-    const contentType = (request.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
-    if (!ALLOWED.has(contentType)) {
-      return NextResponse.json({ ok: false, error: "Folosește JPG, PNG sau WEBP." }, { status: 415 });
+    const supabase = await createClient();
+    const context = await supabase.rpc("gallery_public_upload_context_v1", {
+      p_slug: slug,
+    });
+
+    if (context.error || !context.data?.ok) {
+      if (context.error) {
+        console.error(
+          "VELORA public gallery upload context RPC error:",
+          context.error.message
+        );
+      }
+      return NextResponse.json(
+        { ok: false, error: "Uploadul nu este disponibil pentru această galerie." },
+        { status: 403 }
+      );
+    }
+
+    if (typeof context.data.weddingId !== "string") {
+      console.error("VELORA public gallery upload context missing weddingId");
+      return NextResponse.json(
+        { ok: false, error: "Uploadul nu este disponibil momentan." },
+        { status: 500 }
+      );
+    }
+
+    const contentType = (request.headers.get("content-type") || "")
+      .split(";")[0]
+      .trim()
+      .toLowerCase();
+
+    if (
+      !SAFE_PUBLIC_IMAGE_MIME_TYPES.has(
+        contentType as "image/jpeg" | "image/png" | "image/webp"
+      )
+    ) {
+      return NextResponse.json(
+        { ok: false, error: "Folosește JPG, PNG sau WEBP." },
+        { status: 415 }
+      );
+    }
+
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (Number.isFinite(contentLength) && contentLength > MAX_BYTES) {
+      return NextResponse.json(
+        { ok: false, error: "Fotografia trebuie să aibă maximum 8 MB." },
+        { status: 413 }
+      );
     }
 
     const bytes = Buffer.from(await request.arrayBuffer());
     if (!bytes.byteLength || bytes.byteLength > MAX_BYTES) {
-      return NextResponse.json({ ok: false, error: "Fotografia trebuie să aibă maximum 8 MB." }, { status: 413 });
+      return NextResponse.json(
+        { ok: false, error: "Fotografia trebuie să aibă maximum 8 MB." },
+        { status: 413 }
+      );
+    }
+
+    const detectedMime = detectPublicImageMime(bytes);
+    if (!detectedMime || detectedMime !== contentType) {
+      return NextResponse.json(
+        { ok: false, error: "Conținutul fotografiei nu corespunde formatului declarat." },
+        { status: 415 }
+      );
     }
 
     const url = new URL(request.url);
@@ -40,35 +107,55 @@ export async function POST(request: Request, { params }: Ctx) {
     const path = `${context.data.weddingId}/gallery/guest/${randomUUID()}-${originalName}`;
 
     const upload = await supabase.storage.from("wedding-media").upload(path, bytes, {
-      contentType,
+      contentType: detectedMime,
       cacheControl: "3600",
       upsert: false,
     });
 
     if (upload.error) {
-      return NextResponse.json({ ok: false, error: upload.error.message }, { status: 400 });
+      console.error("VELORA public gallery storage upload error:", upload.error.message);
+      return NextResponse.json(
+        { ok: false, error: "Fotografia nu a putut fi încărcată." },
+        { status: 400 }
+      );
     }
 
     const registered = await supabase.rpc("gallery_public_register_upload_v1", {
       p_slug: slug,
       p_storage_path: path,
-      p_mime_type: contentType,
+      p_mime_type: detectedMime,
       p_size_bytes: bytes.byteLength,
       p_original_name: originalName,
     });
 
     if (registered.error || !registered.data?.ok) {
       await supabase.storage.from("wedding-media").remove([path]);
-      return NextResponse.json({ ok: false, error: registered.error?.message || registered.data?.error || "Fotografia nu a putut fi înregistrată." }, { status: 400 });
+      if (registered.error) {
+        console.error(
+          "VELORA public gallery register RPC error:",
+          registered.error.message
+        );
+      }
+      return NextResponse.json(
+        { ok: false, error: "Fotografia nu a putut fi înregistrată." },
+        { status: 400 }
+      );
     }
 
-    return NextResponse.json({
-      ok: true,
-      uploaded: 1,
-      pending: Boolean(context.data.moderationEnabled),
-      assetId: registered.data.assetId,
-    });
+    return NextResponse.json(
+      {
+        ok: true,
+        uploaded: 1,
+        pending: Boolean(context.data.moderationEnabled),
+        assetId: registered.data.assetId,
+      },
+      { headers: { "Cache-Control": "no-store, max-age=0" } }
+    );
   } catch (error) {
-    return NextResponse.json({ ok: false, error: error instanceof Error ? error.message : "Upload nereușit." }, { status: 500 });
+    console.error("VELORA public gallery upload error:", error);
+    return NextResponse.json(
+      { ok: false, error: "Uploadul nu a putut fi procesat." },
+      { status: 500 }
+    );
   }
 }

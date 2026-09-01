@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 type UnknownRecord = Record<string, unknown>;
+type GuestType = "adult" | "child" | "infant";
 
 function asRecord(value: unknown): UnknownRecord | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
@@ -14,7 +15,23 @@ function unwrap(value: unknown) {
   return value;
 }
 
+function cleanText(value: unknown, maxLength: number) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
+
+function normalizeGuestType(value: unknown): GuestType {
+  return value === "child" || value === "infant" ? value : "adult";
+}
+
 export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (Number.isFinite(contentLength) && contentLength > 64 * 1024) {
+    return NextResponse.json(
+      { ok: false, error: "Datele RSVP trimise sunt prea mari." },
+      { status: 413 }
+    );
+  }
+
   let body: UnknownRecord;
 
   try {
@@ -29,17 +46,11 @@ export async function POST(request: Request) {
     );
   }
 
-  const slug = typeof body.slug === "string" ? body.slug.trim() : "";
-  const guestToken =
-    typeof body.guestToken === "string" && body.guestToken.trim()
-      ? body.guestToken.trim()
-      : null;
-  const genericName =
-    typeof body.genericName === "string" && body.genericName.trim()
-      ? body.genericName.trim()
-      : null;
+  const slug = cleanText(body.slug, 200);
+  const guestToken = cleanText(body.guestToken, 200) || null;
+  const genericName = cleanText(body.genericName, 160) || null;
   const attending = body.attending;
-  const people = Array.isArray(body.people) ? body.people : [];
+  const rawPeople = Array.isArray(body.people) ? body.people : [];
 
   if (!slug || typeof attending !== "boolean") {
     return NextResponse.json(
@@ -55,9 +66,28 @@ export async function POST(request: Request) {
     );
   }
 
-  if (attending && (people.length < 1 || people.length > 12)) {
+  if (attending && (rawPeople.length < 1 || rawPeople.length > 12)) {
     return NextResponse.json(
       { ok: false, error: "Numărul persoanelor confirmate nu este valid." },
+      { status: 422 }
+    );
+  }
+
+  const people = attending
+    ? rawPeople.map((value) => {
+        const person = asRecord(value) || {};
+        return {
+          name: cleanText(person.name, 160),
+          guestType: normalizeGuestType(person.guestType),
+          menuChoice: cleanText(person.menuChoice, 120) || "Standard",
+          allergies: cleanText(person.allergies, 500),
+        };
+      })
+    : [];
+
+  if (attending && people.some((person) => !person.name)) {
+    return NextResponse.json(
+      { ok: false, error: "Completează numele tuturor persoanelor care participă." },
       { status: 422 }
     );
   }

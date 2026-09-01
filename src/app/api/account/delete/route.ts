@@ -56,19 +56,42 @@ export async function POST(request: Request) {
     );
   }
 
-  const { data: ownedAccounts, error: ownedAccountsError } = await admin
-    .from("accounts")
-    .select("id, type, name")
-    .eq("created_by", user.id);
+  // IMPORTANT: created_by este istoric, nu autoritate. Un utilizator poate
+  // crea un workspace și ulterior îi poate transfera ownership-ul. Deoarece
+  // clientul admin ocolește RLS, ștergerea trebuie să pornească exclusiv de la
+  // membership-ul curent cu rol owner.
+  const { data: ownerMemberships, error: ownerMembershipsError } = await admin
+    .from("account_members")
+    .select("account_id")
+    .eq("user_id", user.id)
+    .eq("role", "owner");
 
-  if (ownedAccountsError) {
+  if (ownerMembershipsError) {
     return NextResponse.json(
-      { ok: false, error: ownedAccountsError.message },
+      { ok: false, error: ownerMembershipsError.message },
       { status: 500 }
     );
   }
 
-  const ownedIds = (ownedAccounts || []).map((account) => account.id);
+  const ownedIds = [
+    ...new Set((ownerMemberships || []).map((membership) => membership.account_id)),
+  ];
+
+  const ownedAccountsResult = ownedIds.length
+    ? await admin
+        .from("accounts")
+        .select("id, type, name")
+        .in("id", ownedIds)
+    : { data: [], error: null };
+
+  if (ownedAccountsResult.error) {
+    return NextResponse.json(
+      { ok: false, error: ownedAccountsResult.error.message },
+      { status: 500 }
+    );
+  }
+
+  const ownedAccounts = ownedAccountsResult.data || [];
 
   // Shared/Studio workspaces must be transferred first. We never delete them silently.
   for (const account of ownedAccounts || []) {
