@@ -22,6 +22,8 @@ import type {
 
 import {
   TEMPLATE_DEFINITIONS,
+  UPCOMING_TEMPLATE_DEFINITIONS,
+  type TemplateCollection,
   type TemplateDefinition,
   type TemplateKey,
   type TemplateTier,
@@ -3320,6 +3322,11 @@ export default function InvitationBuilderShell({
     templatePanelTab,
     setTemplatePanelTab,
   ] = useState<TemplatePanelTab>("models");
+
+  const [
+    templateCollection,
+    setTemplateCollection,
+  ] = useState<TemplateCollection>("essential");
 
   const historyStackRef = useRef<string[]>([
     JSON.stringify(document),
@@ -9203,6 +9210,63 @@ export default function InvitationBuilderShell({
                   </p>
                 </div>
 
+                {templatePanelTab === "models" && (
+                  <div className="grid gap-3">
+                    <div className="rounded-[15px] border border-[#e4ddd3] bg-white p-2">
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {([
+                          ["essential", "Essential"],
+                          ["signature", "Signature"],
+                          ["atelier", "Atelier"],
+                        ] as const).map(([collectionKey, label]) => {
+                          const selected =
+                            templateCollection === collectionKey;
+
+                          return (
+                            <button
+                              key={collectionKey}
+                              type="button"
+                              onClick={() => {
+                                setTemplateCollection(collectionKey);
+
+                                if (collectionKey !== "essential") {
+                                  setPreviewTemplateKey(null);
+                                  setPreviewTemplateVariant(null);
+                                }
+                              }}
+                              className={`min-h-10 rounded-[10px] px-2 text-[8px] font-black transition ${
+                                selected
+                                  ? "bg-[#171717] text-white"
+                                  : "bg-[#f6f2ec] text-[#756d63] hover:bg-[#efe8de]"
+                              }`}
+                            >
+                              {label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="px-1">
+                      <span className="text-[8px] font-black uppercase tracking-[0.14em] text-[#a08761]">
+                        {templateCollection === "essential"
+                          ? "VELORA Essential"
+                          : templateCollection === "signature"
+                            ? "VELORA Signature"
+                            : "VELORA Atelier"}
+                      </span>
+
+                      <p className="mt-1 text-[9px] leading-4 text-[#81786d]">
+                        {templateCollection === "essential"
+                          ? "Template-urile V54 existente, complet funcționale și compatibile cu invitațiile deja create."
+                          : templateCollection === "signature"
+                            ? "Experiențe animate premium. Bloom, Editorial și Maison vor folosi același conținut al nunții și același RSVP."
+                            : "Colecții de autor cu ilustrații și animații mai complexe, gândite pentru experiențe VELORA de top."}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 {previewTemplateKey && templatePanelTab === "models" && (
                   <div className="rounded-[13px] border border-[#d8c6a4] bg-[#fff9ed] p-3">
                     <div className="flex items-start justify-between gap-3">
@@ -9238,7 +9302,10 @@ export default function InvitationBuilderShell({
                 )}
 
                 <div className={templatePanelTab === "style" ? "hidden" : "grid gap-3"}>
-                  {TEMPLATE_DEFINITIONS.map(
+                  {TEMPLATE_DEFINITIONS.filter(
+                    (template) =>
+                      template.collection === templateCollection
+                  ).map(
                     (template) => {
                       const active =
                         draftDocument.template.key ===
@@ -9458,6 +9525,118 @@ export default function InvitationBuilderShell({
                       );
                     }
                   )}
+
+                  {templateCollection !== "essential" &&
+                    UPCOMING_TEMPLATE_DEFINITIONS.filter(
+                      (template) =>
+                        template.collection === templateCollection
+                    ).map((template) => (
+                      <div
+                        key={template.id}
+                        className="overflow-hidden rounded-[15px] border border-[#e4ddd3] bg-white"
+                      >
+                        <div
+                          className={`relative flex min-h-[150px] items-center justify-center overflow-hidden px-5 text-center ${
+                            template.collection === "signature"
+                              ? "bg-[radial-gradient(circle_at_50%_35%,#fffdf8_0%,#eee5d7_48%,#d9c6ab_100%)]"
+                              : "bg-[radial-gradient(circle_at_50%_30%,#2e2a27_0%,#171615_58%,#0e0d0c_100%)]"
+                          }`}
+                        >
+                          <div
+                            className={`absolute inset-x-8 top-6 h-px ${
+                              template.collection === "signature"
+                                ? "bg-[#b99b67]/45"
+                                : "bg-[#d8b979]/45"
+                            }`}
+                          />
+                          <div
+                            className={`absolute inset-x-8 bottom-6 h-px ${
+                              template.collection === "signature"
+                                ? "bg-[#b99b67]/45"
+                                : "bg-[#d8b979]/45"
+                            }`}
+                          />
+
+                          <div className="relative z-10">
+                            <span
+                              className={`text-[7px] font-black uppercase tracking-[0.18em] ${
+                                template.collection === "signature"
+                                  ? "text-[#8f7652]"
+                                  : "text-[#d8b979]"
+                              }`}
+                            >
+                              {template.collection === "signature"
+                                ? "SIGNATURE EXPERIENCE"
+                                : "ATELIER EXPERIENCE"}
+                            </span>
+
+                            <b
+                              className={`mt-2 block font-serif text-[24px] leading-none ${
+                                template.collection === "signature"
+                                  ? "text-[#3d3328]"
+                                  : "text-[#f2eadb]"
+                              }`}
+                            >
+                              {template.name.replace("VELORA ", "")}
+                            </b>
+
+                            <span
+                              className={`mt-2 block text-[8px] font-bold ${
+                                template.collection === "signature"
+                                  ? "text-[#7f705f]"
+                                  : "text-[#b9aa95]"
+                              }`}
+                            >
+                              Animated invitation experience
+                            </span>
+                          </div>
+
+                          <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2 py-1 text-[7px] font-black text-[#2f2a25]">
+                            {template.tier}
+                          </span>
+                        </div>
+
+                        <div className="p-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <b className="block text-[11px]">
+                                {template.name}
+                              </b>
+                              <span className="mt-0.5 block text-[8px] uppercase tracking-[0.08em] text-[#9a9187]">
+                                {template.category}
+                              </span>
+                            </div>
+
+                            <span className="rounded-full bg-[#f2ede5] px-2 py-1 text-[7px] font-black text-[#8a7659]">
+                              ÎN CURÂND
+                            </span>
+                          </div>
+
+                          <p className="mt-2 text-[9px] leading-4 text-[#7f776e]">
+                            {template.description}
+                          </p>
+
+                          <div className="mt-2 flex flex-wrap gap-1">
+                            {template.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full bg-[#f3efe9] px-2 py-1 text-[7px] font-bold text-[#7c7369]"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <button
+                            type="button"
+                            disabled
+                            className="mt-3 min-h-10 w-full cursor-not-allowed rounded-[10px] border border-[#ddd5ca] bg-[#f5f1eb] px-3 text-[9px] font-black text-[#9c9287]"
+                          >
+                            În dezvoltare
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                 </div>
 
                 {templatePanelTab === "style" && (

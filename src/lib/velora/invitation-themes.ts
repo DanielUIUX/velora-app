@@ -31,6 +31,19 @@ export type TemplateExperience =
   | "classic"
   | "animated";
 
+
+export type UpcomingTemplateDefinition = {
+  id: string;
+  name: string;
+  collection: Exclude<TemplateCollection, "essential">;
+  tier: TemplateTier;
+  category: string;
+  description: string;
+  tags: string[];
+  experience: "animated";
+  status: "coming-soon";
+};
+
 export type TemplateDefinition = {
   key: TemplateKey;
   name: string;
@@ -144,6 +157,69 @@ export const TEMPLATE_DEFINITIONS: TemplateDefinition[] = [
     previewText: "#f0ece2",
     collection: "essential",
     experience: "classic",
+  },
+];
+
+export const UPCOMING_TEMPLATE_DEFINITIONS: UpcomingTemplateDefinition[] = [
+  {
+    id: "bloom",
+    name: "VELORA Bloom",
+    collection: "signature",
+    tier: "PREMIUM",
+    category: "floral cinematic",
+    description:
+      "Experiență florală cu reveal animat, compoziții botanice și tranziții elegante pe scroll.",
+    tags: ["Animated", "Floral", "Cinematic"],
+    experience: "animated",
+    status: "coming-soon",
+  },
+  {
+    id: "editorial",
+    name: "VELORA Editorial",
+    collection: "signature",
+    tier: "PREMIUM",
+    category: "fashion editorial",
+    description:
+      "Tipografie puternică, fotografie amplă și mișcare subtilă inspirată de revistele premium.",
+    tags: ["Editorial", "Modern", "Motion"],
+    experience: "animated",
+    status: "coming-soon",
+  },
+  {
+    id: "maison",
+    name: "VELORA Maison",
+    collection: "signature",
+    tier: "PRO",
+    category: "illustrated luxury",
+    description:
+      "Invitație ilustrată cu locație, grădină și elemente care se revelează progresiv.",
+    tags: ["Illustrated", "Luxury", "Story"],
+    experience: "animated",
+    status: "coming-soon",
+  },
+  {
+    id: "atelier-garden",
+    name: "Atelier Garden",
+    collection: "atelier",
+    tier: "PRO",
+    category: "bespoke illustration",
+    description:
+      "Colecție de autor cu ilustrații bogate, compoziție personalizată și animații dedicate.",
+    tags: ["Atelier", "Bespoke", "Illustrated"],
+    experience: "animated",
+    status: "coming-soon",
+  },
+  {
+    id: "atelier-cinema",
+    name: "Atelier Cinema",
+    collection: "atelier",
+    tier: "PRO",
+    category: "cinematic story",
+    description:
+      "Experiență cinematografică de tip story, cu scene, fotografie și tranziții premium.",
+    tags: ["Atelier", "Cinema", "Story"],
+    experience: "animated",
+    status: "coming-soon",
   },
 ];
 
