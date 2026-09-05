@@ -4089,6 +4089,41 @@ export default function InvitationBuilderShell({
   ] =
     useState(0);
 
+  /*
+   * VELORA BLOOM 4C.8 — COUPLE IDENTITY SYNC
+   *
+   * `coupleName` vine din wedding-ul real.
+   * Când numele mirilor se schimbă în Wedding Settings,
+   * Bloom preia identitatea nouă la deschiderea Builder-ului
+   * sau când utilizatorul trece pe template-ul Bloom.
+   *
+   * Nu depindem de draftDocument.hero.names intenționat:
+   * după sincronizare, utilizatorul poate personaliza textul
+   * fără să fie rescris la fiecare tastă.
+   */
+  useEffect(() => {
+    const syncedCoupleName = coupleName.trim();
+
+    if (
+      !syncedCoupleName ||
+      draftDocument.template.key !== "bloom" ||
+      draftDocument.hero.names.trim() === syncedCoupleName
+    ) {
+      return;
+    }
+
+    setDraftDocument((currentDocument) => ({
+      ...currentDocument,
+      hero: {
+        ...currentDocument.hero,
+        names: syncedCoupleName,
+      },
+    }));
+
+    setEditRevision((current) => current + 1);
+    setSaveState("pending");
+  }, [coupleName, draftDocument.template.key]);
+
   useEffect(() => {
     if (restoringHistoryRef.current) {
       restoringHistoryRef.current = false;
