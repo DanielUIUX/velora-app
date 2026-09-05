@@ -28,6 +28,7 @@ import {
   type TemplateKey,
   type TemplateTier,
 } from "@/lib/velora/invitation-themes";
+import { BLOOM_SIGNATURE_CSS } from "@/lib/velora/bloom-theme";
 
 type DeviceType =
   | "desktop"
@@ -906,6 +907,38 @@ function getTemplateVisualPreset(
   variant: string,
   accentOverride?: string
 ): TemplateVisualPreset {
+  if (templateKey === "bloom") {
+    const preset: TemplateVisualPreset = {
+      paper: "#fffaf6",
+      paperAlt: "#f8f1eb",
+      surface: "#fffdf9",
+      ink: "#433a34",
+      muted: "#806f67",
+      border: "#eadbd0",
+      accent: "#b77d79",
+      heroBackground:
+        "radial-gradient(circle at 50% 46%,#fffdf9 0%,#f6e9e1 58%,#dfc9bb 100%)",
+      heroText: "#433a34",
+      storyBackground:
+        "linear-gradient(135deg,#f4e7df,#dcc5b8 55%,#fffaf6)",
+      mapBackground:
+        "linear-gradient(135deg,#fbf5ef,#eaded4)",
+      galleryBackgrounds: [
+        "linear-gradient(135deg,#f0ddd7,#cfaaa4)",
+        "linear-gradient(135deg,#e7e2d7,#afbaa6)",
+        "linear-gradient(135deg,#f4e8df,#d8b9aa)",
+        "linear-gradient(135deg,#efe5de,#c5afa3)",
+        "linear-gradient(135deg,#e9e6dc,#aeb9a5)",
+        "linear-gradient(135deg,#f6ebe5,#d5b5ae)",
+      ],
+    };
+
+    return {
+      ...preset,
+      accent: accentOverride || preset.accent,
+    };
+  }
+
   if (templateKey === "sage") {
     const palettes: Record<
       string,
@@ -1316,6 +1349,10 @@ function TemplateCornerDecor({
   device?: DeviceType;
 }) {
   if (templateKey === "basic") {
+    return null;
+  }
+
+  if (templateKey === "bloom") {
     return null;
   }
 
@@ -6949,6 +6986,7 @@ export default function InvitationBuilderShell({
         <style>{V54_TEMPLATE_FIDELITY_CSS}</style>
         <style>{V54_8B3_SECTION_FIDELITY_CSS}</style>
         <style>{V54_8B4_MICRO_FIDELITY_CSS}</style>
+        <style>{BLOOM_SIGNATURE_CSS}</style>
 
         {/* HERO */}
         <section
@@ -8792,7 +8830,7 @@ export default function InvitationBuilderShell({
           </aside>
 
           {/* CANVAS */}
-          <main className="min-h-0 overflow-visible bg-[#efeae2] px-2 pb-32 pt-3 [touch-action:pan-y] min-[961px]:h-full min-[961px]:overflow-y-auto min-[961px]:overflow-x-hidden min-[961px]:p-[18px]">
+          <main className="min-h-0 overflow-visible bg-[#efeae2] px-2 pb-32 pt-3 [touch-action:pan-y] min-[961px]:h-full min-[961px]:overflow-y-auto min-[961px]:overflow-x-hidden min-[961px]:overscroll-contain min-[961px]:p-[18px] min-[961px]:pb-[18px]">
             <div className="mx-auto max-w-[900px]">
               <div className="mb-3 flex w-full items-center rounded-[12px] border border-[#ddd6cc] bg-white p-1 shadow-sm min-[961px]:mb-4 min-[961px]:inline-flex min-[961px]:w-auto">
                 {deviceOptions.map((option) => {
@@ -9260,7 +9298,7 @@ export default function InvitationBuilderShell({
                         {templateCollection === "essential"
                           ? "Template-urile V54 existente, complet funcționale și compatibile cu invitațiile deja create."
                           : templateCollection === "signature"
-                            ? "Experiențe animate premium. Bloom, Editorial și Maison vor folosi același conținut al nunții și același RSVP."
+                            ? "Experiențe animate premium. Bloom este disponibil pentru preview/aplicare, iar Editorial și Maison sunt în dezvoltare."
                             : "Colecții de autor cu ilustrații și animații mai complexe, gândite pentru experiențe VELORA de top."}
                       </p>
                     </div>

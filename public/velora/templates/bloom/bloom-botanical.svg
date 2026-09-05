@@ -1,0 +1,37 @@
+<svg width="900" height="900" viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C7CEC0"/><stop offset=".55" stop-color="#8E9B86"/><stop offset="1" stop-color="#72816B"/></linearGradient>
+    <linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E3E6DC"/><stop offset="1" stop-color="#9FAB96"/></linearGradient>
+    <radialGradient id="petalA" cx=".36" cy=".28" r=".86"><stop stop-color="#F7E5DF"/><stop offset=".5" stop-color="#DFB6AE"/><stop offset="1" stop-color="#B97872"/></radialGradient>
+    <radialGradient id="petalB" cx=".35" cy=".28" r=".88"><stop stop-color="#FFF3EB"/><stop offset=".55" stop-color="#E9C8C0"/><stop offset="1" stop-color="#C78F88"/></radialGradient>
+    <filter id="paper" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/></filter>
+  </defs>
+  <g filter="url(#paper)">
+    <path d="M84 814C194 663 255 527 300 371C338 239 408 135 528 62" stroke="#78856F" stroke-width="5.5" stroke-linecap="round" opacity=".78"/>
+    <path d="M170 684C132 622 140 566 190 513C215 579 208 631 170 684Z" fill="url(#leafB)" opacity=".86"/>
+    <path d="M221 579C166 554 140 505 150 444C209 463 239 509 221 579Z" fill="url(#leafA)" opacity=".84"/>
+    <path d="M268 462C224 418 218 364 246 309C293 349 301 406 268 462Z" fill="url(#leafB)" opacity=".88"/>
+    <path d="M304 354C319 295 357 252 418 230C412 292 373 334 304 354Z" fill="url(#leafA)" opacity=".88"/>
+    <path d="M361 230C368 171 407 125 469 105C467 168 426 211 361 230Z" fill="url(#leafB)" opacity=".86"/>
+    <path d="M234 696C357 614 463 519 553 395C598 333 662 279 744 242" stroke="#B27B75" stroke-width="4.6" stroke-linecap="round" opacity=".72"/>
+    <path d="M378 584C338 536 341 487 374 439C417 485 419 535 378 584Z" fill="#D8B3AB" opacity=".84"/>
+    <path d="M467 500C419 464 408 415 429 361C480 394 496 446 467 500Z" fill="#C99790" opacity=".80"/>
+    <path d="M561 397C548 343 568 296 612 259C634 310 617 359 561 397Z" fill="#E4C1B8" opacity=".88"/>
+    <g transform="translate(602 144)">
+      <ellipse cx="92" cy="47" rx="45" ry="74" fill="url(#petalB)" transform="rotate(3 92 47)"/>
+      <ellipse cx="160" cy="91" rx="45" ry="74" fill="url(#petalA)" transform="rotate(68 160 91)"/>
+      <ellipse cx="139" cy="165" rx="45" ry="74" fill="url(#petalB)" transform="rotate(136 139 165)"/>
+      <ellipse cx="54" cy="168" rx="45" ry="74" fill="url(#petalA)" transform="rotate(-133 54 168)"/>
+      <ellipse cx="28" cy="90" rx="45" ry="74" fill="url(#petalB)" transform="rotate(-69 28 90)"/>
+      <circle cx="94" cy="105" r="45" fill="url(#petalA)"/><circle cx="94" cy="105" r="17" fill="#A86C66" opacity=".82"/>
+    </g>
+    <g transform="translate(412 324) scale(.70)">
+      <ellipse cx="92" cy="47" rx="45" ry="74" fill="url(#petalB)" transform="rotate(3 92 47)"/>
+      <ellipse cx="160" cy="91" rx="45" ry="74" fill="url(#petalA)" transform="rotate(68 160 91)"/>
+      <ellipse cx="139" cy="165" rx="45" ry="74" fill="url(#petalB)" transform="rotate(136 139 165)"/>
+      <ellipse cx="54" cy="168" rx="45" ry="74" fill="url(#petalA)" transform="rotate(-133 54 168)"/>
+      <ellipse cx="28" cy="90" rx="45" ry="74" fill="url(#petalB)" transform="rotate(-69 28 90)"/>
+      <circle cx="94" cy="105" r="45" fill="url(#petalA)"/><circle cx="94" cy="105" r="17" fill="#A86C66" opacity=".82"/>
+    </g>
+  </g>
+</svg>

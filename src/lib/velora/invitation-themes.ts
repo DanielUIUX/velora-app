@@ -15,7 +15,8 @@ export type TemplateKey =
   | "sage"
   | "flora"
   | "epoque"
-  | "noir";
+  | "noir"
+  | "bloom";
 
 export type TemplateTier =
   | "FREE"
@@ -158,21 +159,28 @@ export const TEMPLATE_DEFINITIONS: TemplateDefinition[] = [
     collection: "essential",
     experience: "classic",
   },
-];
-
-export const UPCOMING_TEMPLATE_DEFINITIONS: UpcomingTemplateDefinition[] = [
   {
-    id: "bloom",
+    key: "bloom",
     name: "VELORA Bloom",
-    collection: "signature",
+    theme: "bloom",
     tier: "PREMIUM",
     category: "floral cinematic",
     description:
-      "Experiență florală cu reveal animat, compoziții botanice și tranziții elegante pe scroll.",
-    tags: ["Animated", "Floral", "Cinematic"],
+      "Experiență Signature cu deschidere cinematică, botanică fină și tranziții elegante.",
+    tags: ["Animated", "Floral", "Signature"],
+    accent: "#b77d79",
+    displayFont: "Cormorant Garamond",
+    bodyFont: "Inter",
+    defaultLayout: "classic",
+    previewBackground:
+      'radial-gradient(circle at 50% 43%,rgba(255,253,249,.96) 0%,rgba(255,248,241,.86) 30%,rgba(244,224,217,.28) 62%,rgba(193,126,120,.10) 100%), url("/velora/templates/bloom/bloom-floral-real.jpg") center 46% / cover no-repeat',
+    previewText: "#433a34",
+    collection: "signature",
     experience: "animated",
-    status: "coming-soon",
   },
+];
+
+export const UPCOMING_TEMPLATE_DEFINITIONS: UpcomingTemplateDefinition[] = [
   {
     id: "editorial",
     name: "VELORA Editorial",
