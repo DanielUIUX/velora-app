@@ -322,18 +322,46 @@ export default function BloomSignatureExperience({
     };
   }, []);
 
+  /*
+   * VELORA STEP 5.1D.3B — BLOOM MOTION RUNTIME
+   *
+   * "template" keeps Bloom's current reveal architecture exactly as-is.
+   * Other presets only add modifier classes / timing behavior.
+   */
   useEffect(() => {
     if (introPhase !== "done") return;
 
     const root = rootRef.current;
     if (!root) return;
 
+    const motionPreset = signatureExperience.motion;
     const items = Array.from(
       root.querySelectorAll<HTMLElement>(".bloom2-reveal")
     );
 
+    root.classList.remove(
+      "bloom2-motion",
+      "bloom2-motion-soft",
+      "bloom2-motion-cinematic",
+      "bloom2-motion-reduced"
+    );
+
     items.forEach((item) => item.classList.remove("is-in"));
     root.classList.add("bloom2-motion");
+
+    if (motionPreset === "soft") {
+      root.classList.add("bloom2-motion-soft");
+    } else if (motionPreset === "cinematic") {
+      root.classList.add("bloom2-motion-cinematic");
+    } else if (motionPreset === "reduced") {
+      root.classList.add("bloom2-motion-reduced");
+    }
+
+    if (motionPreset === "reduced") {
+      items.forEach((item) => item.classList.add("is-in"));
+      return;
+    }
+
     void root.offsetWidth;
 
     const reveal = (item: HTMLElement) => {
@@ -372,7 +400,7 @@ export default function BloomSignatureExperience({
     });
 
     return () => observer.disconnect();
-  }, [introPhase]);
+  }, [introPhase, signatureExperience.motion]);
 
   useEffect(() => {
     if (lightboxIndex === null) return;

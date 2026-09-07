@@ -2683,4 +2683,89 @@ export const BLOOM_SIGNATURE_V2_CSS = String.raw`
     bottom:9px;
   }
 }
+
+/* ==========================================================
+   VELORA STEP 5.1D.3B — BLOOM MOTION PRESETS
+   Template adds no modifier class, preserving Bloom baseline.
+   ========================================================== */
+
+/* SOFT — almost fade-only, calm and refined */
+.bloom2-root.bloom2-motion.bloom2-motion-soft .bloom2-reveal{
+  transform:translate3d(0,6px,0);
+  transition:
+    opacity .48s ease-out var(--b2-delay,0ms),
+    transform .58s cubic-bezier(.22,.72,.25,1) var(--b2-delay,0ms);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-soft .bloom2-reveal[data-b2-kind="image"]{
+  transform:translate3d(0,8px,0) scale(.995);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-soft .bloom2-reveal[data-b2-kind="left"]{
+  transform:translate3d(-5px,5px,0);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-soft .bloom2-reveal[data-b2-kind="right"]{
+  transform:translate3d(5px,5px,0);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-soft .bloom2-reveal.is-in{
+  opacity:1;
+  transform:none;
+}
+
+/* CINEMATIC — visibly slower, wider and more theatrical */
+.bloom2-root.bloom2-motion.bloom2-motion-cinematic .bloom2-reveal{
+  transform:translate3d(0,78px,0);
+  transition:
+    opacity 1.42s cubic-bezier(.12,.76,.14,1) var(--b2-delay,0ms),
+    transform 1.95s cubic-bezier(.12,.76,.14,1) var(--b2-delay,0ms);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-cinematic .bloom2-reveal[data-b2-kind="image"]{
+  transform:translate3d(0,92px,0) scale(.905);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-cinematic .bloom2-reveal[data-b2-kind="left"]{
+  transform:translate3d(-72px,42px,0);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-cinematic .bloom2-reveal[data-b2-kind="right"]{
+  transform:translate3d(72px,42px,0);
+}
+.bloom2-root.bloom2-motion.bloom2-motion-cinematic .bloom2-reveal.is-in{
+  opacity:1;
+  transform:none;
+}
+
+/* Cinematic also gives the Hero a slower entrance cadence. */
+.bloom2-root.bloom2-motion-cinematic .bloom2-hero.is-awake .bloom2-hero-frame,
+.bloom2-root.bloom2-motion-cinematic .bloom2-hero.is-awake .bloom2-hero-flower{
+  animation-duration:1.65s!important;
+}
+.bloom2-root.bloom2-motion-cinematic .bloom2-hero.is-awake .bloom2-hero-petal{
+  animation-duration:10s!important;
+}
+
+/* REDUCED */
+.bloom2-root.bloom2-motion.bloom2-motion-reduced .bloom2-reveal,
+.bloom2-root.bloom2-motion.bloom2-motion-reduced .bloom2-reveal.is-in{
+  opacity:1!important;
+  transform:none!important;
+  transition:none!important;
+  will-change:auto;
+}
+.bloom2-root.bloom2-motion.bloom2-motion-reduced .bloom2-vine.bloom2-reveal::before{
+  transform:none!important;
+  transition:none!important;
+}
+
+/* OS accessibility always wins. */
+@media(prefers-reduced-motion:reduce){
+  .bloom2-root.bloom2-motion.bloom2-motion-soft .bloom2-reveal,
+  .bloom2-root.bloom2-motion.bloom2-motion-cinematic .bloom2-reveal,
+  .bloom2-root.bloom2-motion.bloom2-motion-reduced .bloom2-reveal{
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+  }
+}
+
+/* VELORA STEP 5.1D.3B.1 — MOTION CONTRAST TUNING
+   Soft and Cinematic intentionally have stronger visual separation.
+*/
+
 `;
