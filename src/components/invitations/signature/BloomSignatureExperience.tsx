@@ -199,6 +199,15 @@ export default function BloomSignatureExperience({
     !previewMode &&
     signatureExperience.opening === "direct";
 
+  /*
+   * VELORA STEP 5.1D.3C — BLOOM ATMOSPHERE RUNTIME
+   * Template intentionally emits no modifier class.
+   */
+  const atmosphereClass =
+    signatureExperience.atmosphere === "template"
+      ? ""
+      : `bloom2-atmosphere-${signatureExperience.atmosphere}`;
+
   const [introPhase, setIntroPhase] = useState<IntroPhase>(
     previewMode || directOpening ? "done" : "closed"
   );
@@ -908,7 +917,7 @@ export default function BloomSignatureExperience({
         id="velora-invitation-canvas"
         data-preview-mode={previewMode ? "builder" : "live"}
         data-slug={slug || undefined}
-        className={`bloom2-root template-bloom signature-experience signature-bloom-v2 ${deviceClass}`}
+        className={`bloom2-root template-bloom signature-experience signature-bloom-v2 ${deviceClass} ${atmosphereClass}`}
       >
         <section
           id="hero"

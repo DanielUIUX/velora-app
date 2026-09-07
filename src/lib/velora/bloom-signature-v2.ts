@@ -2768,4 +2768,152 @@ export const BLOOM_SIGNATURE_V2_CSS = String.raw`
    Soft and Cinematic intentionally have stronger visual separation.
 */
 
+/* ==========================================================
+   VELORA STEP 5.1D.3C — BLOOM ATMOSPHERE PRESETS
+   Template emits no modifier class and remains baseline.
+   ========================================================== */
+
+/* AIRY */
+.bloom2-root.bloom2-atmosphere-airy{
+  --b2-paper:#fffdf9;
+  --b2-paper-warm:#faf4ed;
+  --b2-paper-rose:#f8ebe7;
+  --b2-paper-sage:#eef2ed;
+  --b2-ink:#403a36;
+  --b2-muted:#827970;
+  --b2-rose:#b98d87;
+  --b2-rose-dark:#8d6d68;
+  --b2-sage:#78867a;
+  --b2-line:rgba(92,76,66,.10);
+  --b2-white:#fffefa;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.98),transparent 38%),
+    var(--b2-paper);
+}
+.bloom2-root.bloom2-atmosphere-airy .bloom2-hero{
+  background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.98),rgba(252,245,238,.72) 58%,rgba(246,237,228,.62));
+}
+.bloom2-root.bloom2-atmosphere-airy .bloom2-hero-frame{
+  background:rgba(255,254,251,.88);
+  box-shadow:0 30px 90px rgba(95,75,62,.08);
+}
+.bloom2-root.bloom2-atmosphere-airy .bloom2-story{
+  background:linear-gradient(115deg,#fffefa 0 54%,#f7eee7 54% 100%);
+}
+.bloom2-root.bloom2-atmosphere-airy .bloom2-hero-flower{opacity:.38}
+
+/* ROMANTIC */
+.bloom2-root.bloom2-atmosphere-romantic{
+  --b2-paper:#fbf3f0;
+  --b2-paper-warm:#f5e3df;
+  --b2-paper-rose:#efd4d3;
+  --b2-paper-sage:#e9e7df;
+  --b2-ink:#493431;
+  --b2-muted:#8b6d68;
+  --b2-rose:#b56f76;
+  --b2-rose-dark:#854d56;
+  --b2-sage:#737a6d;
+  --b2-line:rgba(126,72,76,.17);
+  --b2-white:#fff9f6;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(222,177,177,.20),transparent 28%),
+    radial-gradient(circle at 88% 54%,rgba(233,205,193,.24),transparent 34%),
+    var(--b2-paper);
+}
+.bloom2-root.bloom2-atmosphere-romantic .bloom2-hero{
+  background:radial-gradient(circle at 50% 36%,#fff9f6 0%,#f7e4e1 58%,#eed7d4 100%);
+}
+.bloom2-root.bloom2-atmosphere-romantic .bloom2-hero-frame{
+  background:rgba(255,248,245,.90);
+  border-color:rgba(147,79,83,.19);
+  box-shadow:0 38px 110px rgba(128,70,76,.16);
+}
+.bloom2-root.bloom2-atmosphere-romantic .bloom2-story{
+  background:linear-gradient(115deg,#fff9f6 0 54%,#efd9d5 54% 100%);
+}
+.bloom2-root.bloom2-atmosphere-romantic .bloom2-primary{
+  box-shadow:0 14px 38px rgba(126,75,81,.18);
+}
+.bloom2-root.bloom2-atmosphere-romantic .bloom2-hero-flower{opacity:.66}
+
+/* EDITORIAL */
+.bloom2-root.bloom2-atmosphere-editorial{
+  --b2-paper:#f4f1eb;
+  --b2-paper-warm:#e9e5de;
+  --b2-paper-rose:#ece7e1;
+  --b2-paper-sage:#e8e8e3;
+  --b2-ink:#252321;
+  --b2-muted:#6e6964;
+  --b2-rose:#8c7770;
+  --b2-rose-dark:#514743;
+  --b2-sage:#646b64;
+  --b2-line:rgba(34,31,29,.18);
+  --b2-white:#faf8f3;
+  background:#f4f1eb;
+}
+.bloom2-root.bloom2-atmosphere-editorial .bloom2-hero{
+  background:linear-gradient(135deg,#f7f4ee 0 48%,#e8e3dc 48% 100%);
+}
+.bloom2-root.bloom2-atmosphere-editorial .bloom2-hero-frame{
+  background:rgba(250,248,243,.94);
+  border-color:rgba(37,35,33,.22);
+  box-shadow:18px 22px 0 rgba(37,35,33,.06);
+}
+.bloom2-root.bloom2-atmosphere-editorial .bloom2-story{
+  background:linear-gradient(90deg,#faf8f3 0 58%,#e5e0d8 58% 100%);
+}
+.bloom2-root.bloom2-atmosphere-editorial .bloom2-hero-flower{
+  opacity:.20;
+  filter:grayscale(.72) contrast(.90);
+}
+.bloom2-root.bloom2-atmosphere-editorial .bloom2-eyebrow,
+.bloom2-root.bloom2-atmosphere-editorial .bloom2-hero-kicker{
+  letter-spacing:.30em;
+}
+
+/* NOCTURNE */
+.bloom2-root.bloom2-atmosphere-nocturne{
+  --b2-paper:#171516;
+  --b2-paper-warm:#211b1d;
+  --b2-paper-rose:#2b2024;
+  --b2-paper-sage:#222522;
+  --b2-ink:#f4ece4;
+  --b2-muted:#c0ada5;
+  --b2-rose:#c99296;
+  --b2-rose-dark:#e0adb0;
+  --b2-sage:#9daa9b;
+  --b2-line:rgba(244,236,228,.14);
+  --b2-white:#211d1e;
+  background:radial-gradient(circle at 50% 0%,#322326 0%,#1b1718 38%,#151314 100%);
+  color:var(--b2-ink);
+}
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-hero{
+  background:radial-gradient(circle at 50% 30%,#3a292d 0%,#231b1d 52%,#171415 100%);
+}
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-hero-frame{
+  background:rgba(31,25,27,.86);
+  border-color:rgba(236,204,199,.18);
+  box-shadow:0 44px 120px rgba(0,0,0,.34);
+}
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-story{
+  background:linear-gradient(115deg,#211d1e 0 54%,#302327 54% 100%);
+}
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-scene{
+  border-top-color:rgba(244,236,228,.12);
+}
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-hero-flower{
+  opacity:.34;
+  filter:saturate(.70) brightness(.72);
+}
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-primary{
+  border-color:rgba(244,236,228,.34);
+  box-shadow:0 18px 48px rgba(0,0,0,.24);
+}
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-moment-card,
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-location-card,
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-response-card,
+.bloom2-root.bloom2-atmosphere-nocturne .bloom2-guestbook-book{
+  border-color:rgba(244,236,228,.13);
+}
+
 `;
