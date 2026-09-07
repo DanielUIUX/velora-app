@@ -8547,7 +8547,7 @@ export default function InvitationBuilderShell({
           </div>
         </header>
 
-        <div className="min-h-0 overflow-visible min-[961px]:grid min-[961px]:h-[calc(100vh-72px)] min-[961px]:overflow-hidden min-[961px]:grid-cols-[220px_minmax(380px,1fr)_290px]">
+        <div className="min-h-0 overflow-visible min-[961px]:grid min-[961px]:h-[calc(100dvh-72px)] min-[961px]:overflow-hidden min-[961px]:grid-cols-[220px_minmax(380px,1fr)_290px]">
           {/* LEFT BUILDER MENU */}
           <aside
             className={`fixed inset-y-0 left-0 z-[130] h-[100dvh] w-[min(310px,88vw)] overflow-y-auto overscroll-contain border-r border-[#e5dfd7] bg-white px-3 pb-[84px] pt-3 shadow-[18px_0_55px_rgba(0,0,0,.14)] transition-transform duration-[240ms] ease-out [touch-action:pan-y] [-webkit-overflow-scrolling:touch] min-[961px]:static min-[961px]:z-auto min-[961px]:h-full min-[961px]:w-auto min-[961px]:translate-x-0 min-[961px]:py-4 min-[961px]:shadow-none ${

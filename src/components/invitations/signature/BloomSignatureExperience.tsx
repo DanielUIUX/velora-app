@@ -203,8 +203,43 @@ export default function BloomSignatureExperience({
       if (!value) return "";
       if (isAbsoluteMedia(value)) return value;
 
+      /*
+       * VELORA STEP 5 STABILITY — LIVE MEDIA PARITY
+       *
+       * Builder-ul persistă imaginile ca `velora-media:<assetId>`.
+       * Signature Bloom trebuie să rezolve același format și în LIVE.
+       */
+      /*
+       * VELORA STEP 5 LIVE — PUBLIC MEDIA FALLBACK
+       *
+       * În Builder/Final Preview avem de regulă mediaAssets cu URL direct.
+       * În invitația publică lista poate fi goală sau incompletă.
+       *
+       * Renderer-ul Classic rezolvă deja situația prin
+       * /api/public/media/:assetId. Bloom trebuie să respecte același contract.
+       */
+      if (value.startsWith("velora-media:")) {
+        const assetId = value.slice("velora-media:".length);
+        return (
+          byId.get(assetId) ||
+          `/api/public/media/${encodeURIComponent(assetId)}`
+        );
+      }
+
       const normalized = value.replace(/^(?:media|asset):/i, "");
-      return byId.get(value) || byId.get(normalized) || "";
+      const resolved =
+        byId.get(value) ||
+        byId.get(normalized);
+
+      if (resolved) {
+        return resolved;
+      }
+
+      if (normalized !== value && normalized) {
+        return `/api/public/media/${encodeURIComponent(normalized)}`;
+      }
+
+      return "";
     };
   }, [mediaAssets]);
 
