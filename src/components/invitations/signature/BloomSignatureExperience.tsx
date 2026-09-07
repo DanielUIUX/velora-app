@@ -15,6 +15,7 @@ import VeloraQrCode from "@/components/invitations/VeloraQrCode";
 import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitation-media";
 import type { PublicInvitationRendererProps } from "@/components/invitations/ClassicInvitationRenderer";
 import { BLOOM_SIGNATURE_V2_CSS } from "@/lib/velora/bloom-signature-v2";
+import { resolveSignatureExperienceConfig } from "@/lib/velora/signature-experience";
 
 type GalleryExperience =
   PublicInvitationRendererProps["document"]["sections"]["gallery"] & {
@@ -183,10 +184,27 @@ export default function BloomSignatureExperience({
   const rsvp = document.sections.rsvp;
   const guestbook = document.sections.guestbook;
 
+  /*
+   * VELORA STEP 5.1D.3A — BLOOM OPENING RUNTIME
+   *
+   * "template" keeps Bloom's current envelope flow exactly as-is.
+   * "direct" starts at the invitation itself, with the Hero awake.
+   */
+  const signatureExperience =
+    resolveSignatureExperienceConfig(
+      document.template.style.experience
+    );
+
+  const directOpening =
+    !previewMode &&
+    signatureExperience.opening === "direct";
+
   const [introPhase, setIntroPhase] = useState<IntroPhase>(
-    previewMode ? "done" : "closed"
+    previewMode || directOpening ? "done" : "closed"
   );
-  const [heroAwake, setHeroAwake] = useState(previewMode);
+  const [heroAwake, setHeroAwake] = useState(
+    previewMode || directOpening
+  );
   const [rsvpOpen, setRsvpOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [countdownParts, setCountdownParts] =
@@ -785,7 +803,7 @@ export default function BloomSignatureExperience({
     <>
       <style>{BLOOM_SIGNATURE_V2_CSS}</style>
 
-      {!previewMode && (
+      {!previewMode && !directOpening && (
         <div
           className={`bloom2-intro ${
             introPhase === "opening" ? "is-opening" : ""
