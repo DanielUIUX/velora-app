@@ -36,6 +36,12 @@ import {
   type SignatureMotionPreset,
   type SignatureOpeningMode,
 } from "@/lib/velora/signature-experience";
+import {
+  DEFAULT_SIGNATURE_MUSIC_TRACK_KEY,
+  SIGNATURE_MUSIC_TRACKS,
+  type SignatureMusicTrackKey,
+} from "@/lib/velora/signature-music";
+import type { SignatureMusicConfigV1 } from "@/lib/velora/signature-experience";
 
 type DeviceType =
   | "desktop"
@@ -5151,6 +5157,54 @@ export default function InvitationBuilderShell({
               ...(currentStyle.experience || {}),
               version: 1,
               ...patch,
+            },
+          },
+        },
+      };
+    });
+
+    setEditRevision((current) => current + 1);
+    setSaveState("pending");
+  }
+
+  /*
+   * VELORA STEP 5.1D.4B — BUILDER MUSIC CONTROLS
+   * Persistă nested music fără să piardă Opening / Motion / Atmosphere.
+   */
+  function commitSignatureMusic(
+    patch: Partial<SignatureMusicConfigV1>
+  ) {
+    setDraftDocument((currentDocument) => {
+      const template = getTemplateDefinition(
+        currentDocument.template.key as TemplateKey
+      );
+
+      if (template.collection !== "signature") {
+        return currentDocument;
+      }
+
+      const currentStyle =
+        currentDocument.template.style as ExtendedTemplateStyle;
+
+      const currentExperience =
+        currentStyle.experience || {};
+
+      const currentMusic =
+        currentExperience.music || {};
+
+      return {
+        ...currentDocument,
+        template: {
+          ...currentDocument.template,
+          style: {
+            ...currentStyle,
+            experience: {
+              ...currentExperience,
+              version: 1,
+              music: {
+                ...currentMusic,
+                ...patch,
+              },
             },
           },
         },
@@ -10403,7 +10457,7 @@ export default function InvitationBuilderShell({
                         </div>
                       </div>
 
-                      <div className="rounded-[14px] border border-dashed border-[#d8cbbb] bg-[#f8f3ec] p-4">
+                      <div className="rounded-[14px] border border-[#ddd2c5] bg-[#fbf8f3] p-4">
                         <div className="flex items-start justify-between gap-3">
                           <div>
                             <span className="text-[8px] font-black uppercase tracking-[0.13em] text-[#9b8060]">
@@ -10413,12 +10467,173 @@ export default function InvitationBuilderShell({
                               Soundtrack Signature
                             </b>
                             <p className="mt-1 text-[8px] leading-4 text-[#827568]">
-                              Audio rămâne dezactivat până conectăm player-ul și pornirea după gestul utilizatorului.
+                              Configurează soundtrack-ul invitației. Playback-ul LIVE îl conectăm în pasul următor.
                             </p>
                           </div>
-                          <span className="rounded-full bg-white px-2 py-1 text-[7px] font-black uppercase tracking-[0.08em] text-[#9a8060] ring-1 ring-[#dfd2c2]">
-                            Urmează
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              commitSignatureMusic({
+                                enabled: !experience.music.enabled,
+                                track:
+                                  experience.music.track ||
+                                  DEFAULT_SIGNATURE_MUSIC_TRACK_KEY,
+                              })
+                            }
+                            className={`min-h-8 shrink-0 rounded-full px-3 text-[7px] font-black uppercase tracking-[0.08em] ring-1 transition ${
+                              experience.music.enabled
+                                ? "bg-[#28231f] text-white ring-[#28231f]"
+                                : "bg-white text-[#8f806f] ring-[#ddd2c5]"
+                            }`}
+                            aria-pressed={experience.music.enabled}
+                          >
+                            {experience.music.enabled ? "Activă" : "Oprită"}
+                          </button>
+                        </div>
+
+                        <div className="mt-4 border-t border-[#e7ded3] pt-4">
+                          <span className="text-[8px] font-black uppercase tracking-[0.12em] text-[#8f8172]">
+                            Track
                           </span>
+
+                          <div className="mt-2 grid gap-2">
+                            {SIGNATURE_MUSIC_TRACKS.map((track) => {
+                              const selected =
+                                experience.music.track === track.key;
+
+                              return (
+                                <button
+                                  key={track.key}
+                                  type="button"
+                                  onClick={() =>
+                                    commitSignatureMusic({
+                                      track:
+                                        track.key as SignatureMusicTrackKey,
+                                    })
+                                  }
+                                  className={`rounded-[11px] border px-3 py-3 text-left transition ${
+                                    selected
+                                      ? "border-[#8f7862] bg-white shadow-[0_8px_24px_rgba(61,47,35,0.06)]"
+                                      : "border-[#e4dbd0] bg-[#fdfbf8] hover:bg-white"
+                                  }`}
+                                >
+                                  <div className="flex items-center justify-between gap-3">
+                                    <div>
+                                      <b className="block text-[9px] text-[#3d352e]">
+                                        {track.title}
+                                      </b>
+                                      <span className="mt-1 block text-[8px] text-[#85786c]">
+                                        {track.label}
+                                      </span>
+                                    </div>
+
+                                    <span className={`rounded-full px-2 py-1 text-[7px] font-black uppercase tracking-[0.07em] ${
+                                      selected
+                                        ? "bg-[#28231f] text-white"
+                                        : "bg-[#f1ebe4] text-[#9a8b7a]"
+                                    }`}>
+                                      {selected ? "Selectat" : "Alege"}
+                                    </span>
+                                  </div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <div className="mt-4 border-t border-[#e7ded3] pt-4">
+                          <div className="flex items-center justify-between gap-3">
+                            <div>
+                              <span className="text-[8px] font-black uppercase tracking-[0.12em] text-[#8f8172]">
+                                Volum
+                              </span>
+                              <b className="mt-1 block text-[10px] text-[#3d352e]">
+                                {Math.round(experience.music.volume * 100)}%
+                              </b>
+                            </div>
+
+                            <span className="text-[8px] text-[#9b8e82]">
+                              Recomandat 55%
+                            </span>
+                          </div>
+
+                          <input
+                            type="range"
+                            min={0}
+                            max={100}
+                            step={5}
+                            value={Math.round(
+                              experience.music.volume * 100
+                            )}
+                            onChange={(event) =>
+                              commitSignatureMusic({
+                                volume:
+                                  Number(event.currentTarget.value) / 100,
+                              })
+                            }
+                            className="mt-3 w-full accent-[#6f5c4c]"
+                            aria-label="Volum soundtrack Signature"
+                          />
+                        </div>
+
+                        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-[#e7ded3] pt-4">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              commitSignatureMusic({
+                                loop: !experience.music.loop,
+                              })
+                            }
+                            className={`rounded-[11px] border px-3 py-3 text-left transition ${
+                              experience.music.loop
+                                ? "border-[#8f7862] bg-white"
+                                : "border-[#e4dbd0] bg-[#fdfbf8]"
+                            }`}
+                            aria-pressed={experience.music.loop}
+                          >
+                            <span className="text-[8px] font-black uppercase tracking-[0.10em] text-[#8f8172]">
+                              Loop
+                            </span>
+                            <b className="mt-1 block text-[9px] text-[#3d352e]">
+                              {experience.music.loop
+                                ? "Repetă"
+                                : "O singură dată"}
+                            </b>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              commitSignatureMusic({
+                                player_visible:
+                                  !experience.music.player_visible,
+                              })
+                            }
+                            className={`rounded-[11px] border px-3 py-3 text-left transition ${
+                              experience.music.player_visible
+                                ? "border-[#8f7862] bg-white"
+                                : "border-[#e4dbd0] bg-[#fdfbf8]"
+                            }`}
+                            aria-pressed={
+                              experience.music.player_visible
+                            }
+                          >
+                            <span className="text-[8px] font-black uppercase tracking-[0.10em] text-[#8f8172]">
+                              Player
+                            </span>
+                            <b className="mt-1 block text-[9px] text-[#3d352e]">
+                              {experience.music.player_visible
+                                ? "Vizibil"
+                                : "Ascuns"}
+                            </b>
+                          </button>
+                        </div>
+
+                        <div className="mt-3 rounded-[10px] bg-[#f1ebe4] px-3 py-2.5">
+                          <p className="text-[8px] leading-4 text-[#817568]">
+                            Track-urile sunt rezervate în catalogul VELORA. Fișierele audio și player-ul LIVE vor fi conectate separat, fără autoplay forțat.
+                          </p>
                         </div>
                       </div>
                     </>
