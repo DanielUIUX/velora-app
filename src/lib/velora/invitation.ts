@@ -1,3 +1,5 @@
+import type { SignatureExperienceConfigV1 } from "@/lib/velora/signature-experience";
+
 export type InvitationSectionKey =
   | "story"
   | "schedule"
@@ -19,6 +21,14 @@ export type VeloraInvitationDocumentV1 = {
       decor: string;
       flow: string;
       layout: string;
+
+      /**
+       * VELORA Signature Experience settings.
+       *
+       * Optional by design so every existing V1 invitation remains valid.
+       * Essential templates may ignore this field entirely.
+       */
+      experience?: SignatureExperienceConfigV1;
     };
   };
 
