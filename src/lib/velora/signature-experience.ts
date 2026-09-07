@@ -1,3 +1,10 @@
+import {
+  isSignatureMusicTrackKey,
+  type SignatureMusicTrackKey,
+} from "@/lib/velora/signature-music";
+
+/* VELORA STEP 5.1D.4A — CURATED MUSIC KEY GUARD */
+
 /**
  * VELORA Signature Experience System — configuration contract.
  *
@@ -37,7 +44,7 @@ export type SignatureMusicConfigV1 = {
    * Curated VELORA track key.
    * It is intentionally not treated as an arbitrary public URL here.
    */
-  track?: string;
+  track?: SignatureMusicTrackKey | "";
 
   /**
    * Normalized 0..1.
@@ -63,7 +70,7 @@ export type ResolvedSignatureExperienceConfigV1 = {
   atmosphere: SignatureAtmospherePreset;
   music: {
     enabled: boolean;
-    track: string;
+    track: SignatureMusicTrackKey | "";
     volume: number;
     loop: boolean;
     player_visible: boolean;
@@ -161,8 +168,8 @@ export function resolveSignatureExperienceConfig(
           ? music.enabled
           : DEFAULT_SIGNATURE_EXPERIENCE_CONFIG.music.enabled,
       track:
-        typeof music.track === "string"
-          ? music.track.trim()
+        isSignatureMusicTrackKey(music.track)
+          ? music.track
           : DEFAULT_SIGNATURE_EXPERIENCE_CONFIG.music.track,
       volume: clampVolume(music.volume),
       loop:
