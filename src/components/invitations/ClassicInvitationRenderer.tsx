@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 
 import PublicRsvpFlow from "@/components/invitations/PublicRsvpFlow";
 import VeloraQrCode from "@/components/invitations/VeloraQrCode";
+import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitation-media";
 
 import type {
   InvitationSectionKey,
@@ -1083,18 +1084,7 @@ function getTemplateVisualPreset(
 
 
 function createPublicMediaResolver(mediaAssets: PublicMediaAsset[]) {
-  const map = new Map(
-    mediaAssets
-      .filter((asset) => asset.id)
-      .map((asset) => [asset.id, asset.url || null] as const)
-  );
-
-  return (value: string | null | undefined) => {
-    if (!value) return "";
-    const assetId = mediaIdFromRef(value);
-    if (!assetId) return value;
-    return map.get(assetId) || `/api/public/media/${assetId}`;
-  };
+  return createPublicInvitationMediaResolver(mediaAssets);
 }
 
 function getGalleryMediaRefs(document: VeloraInvitationDocumentV1) {

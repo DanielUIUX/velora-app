@@ -1036,6 +1036,35 @@ export const BLOOM_SIGNATURE_V2_CSS = String.raw`
   font-weight:600;
   color:var(--b2-rose-dark);
 }
+.bloom2-book-qr{
+  position:relative;
+  z-index:2;
+  display:flex;
+  width:min(58%,210px);
+  flex-direction:column;
+  align-items:center;
+  gap:11px;
+  padding:18px 18px 14px;
+  border:1px solid rgba(125,84,82,.18);
+  border-radius:22px;
+  background:rgba(255,253,249,.94);
+  box-shadow:0 18px 44px rgba(80,56,48,.12);
+}
+.bloom2-book-qr-code{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1;
+}
+.bloom2-book-qr span{
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.14em;
+  line-height:1.4;
+  text-align:center;
+  text-transform:uppercase;
+  color:rgba(75,59,51,.60);
+}
 .bloom2-guestbook-copy{max-width:470px}
 
 /* LINKS */
@@ -1162,15 +1191,36 @@ export const BLOOM_SIGNATURE_V2_CSS = String.raw`
 
 /* BRANDING */
 .bloom2-signature{
-  padding:28px 20px 32px;
+  min-height:150px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:34px 24px 38px;
   text-align:center;
-  font-size:7px;
-  font-weight:700;
-  letter-spacing:.20em;
+  color:#c9c2bc;
+  background:#171717;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.bloom2-signature-prefix{
+  font-family:"DM Sans",sans-serif;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.14em;
   text-transform:uppercase;
-  color:rgba(75,59,51,.45);
-  background:#f2e6dd;
-  border-top:1px solid var(--b2-line);
+  color:#c9c2bc;
+}
+.bloom2-signature-brand{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:31px;
+  font-weight:500;
+  line-height:1;
+  letter-spacing:-.025em;
+  color:#fffdf9;
+  text-transform:none;
+}
+.bloom2-signature-brand span{
+  color:#b77d79;
 }
 
 /* ==========================================================
@@ -1328,6 +1378,10 @@ export const BLOOM_SIGNATURE_V2_CSS = String.raw`
 .bloom2-root.device-mobile .bloom2-location-card,
 .bloom2-root.device-mobile .bloom2-map,
 .bloom2-root.device-mobile .bloom2-guestbook-book{min-height:370px}
+.bloom2-root.device-mobile .bloom2-book-qr{width:min(62%,190px);padding:15px 15px 12px}
+.bloom2-root.device-mobile .bloom2-signature{min-height:126px;padding:30px 18px 32px}
+.bloom2-root.device-mobile .bloom2-signature-prefix{font-size:10px}
+.bloom2-root.device-mobile .bloom2-signature-brand{font-size:27px}
 .bloom2-root.device-mobile.bloom2-motion .bloom2-reveal[data-b2-kind="left"],
 .bloom2-root.device-mobile.bloom2-motion .bloom2-reveal[data-b2-kind="right"]{
   transform:translate3d(0,30px,0);

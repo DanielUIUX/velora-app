@@ -11,6 +11,8 @@ import {
 } from "react";
 
 import PublicRsvpFlow from "@/components/invitations/PublicRsvpFlow";
+import VeloraQrCode from "@/components/invitations/VeloraQrCode";
+import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitation-media";
 import type { PublicInvitationRendererProps } from "@/components/invitations/ClassicInvitationRenderer";
 import { BLOOM_SIGNATURE_V2_CSS } from "@/lib/velora/bloom-signature-v2";
 
@@ -193,55 +195,39 @@ export default function BloomSignatureExperience({
   const rootRef = useRef<HTMLDivElement | null>(null);
   const introTimersRef = useRef<number[]>([]);
 
-  const resolveMedia = useMemo(() => {
-    const byId = new Map(
-      mediaAssets.map((asset) => [asset.id, asset.url || ""])
-    );
+  /* VELORA STEP 5.1C.3 — EXACT GUESTBOOK QR */
+  const [guestbookQrUrl, setGuestbookQrUrl] = useState("");
 
-    return (raw?: string | null) => {
+  useEffect(() => {
+    if (!slug) {
+      setGuestbookQrUrl("");
+      return;
+    }
+
+    setGuestbookQrUrl(
+      `${window.location.origin}/e/${encodeURIComponent(slug)}/guestbook`
+    );
+  }, [slug]);
+
+  const sharedResolveMedia = useMemo(
+    () =>
+      createPublicInvitationMediaResolver(mediaAssets, {
+        legacyPrefixes: true,
+      }),
+    [mediaAssets]
+  );
+
+  const resolveMedia = useMemo(
+    () => (raw?: string | null) => {
       const value = raw?.trim() || "";
+
       if (!value) return "";
       if (isAbsoluteMedia(value)) return value;
 
-      /*
-       * VELORA STEP 5 STABILITY — LIVE MEDIA PARITY
-       *
-       * Builder-ul persistă imaginile ca `velora-media:<assetId>`.
-       * Signature Bloom trebuie să rezolve același format și în LIVE.
-       */
-      /*
-       * VELORA STEP 5 LIVE — PUBLIC MEDIA FALLBACK
-       *
-       * În Builder/Final Preview avem de regulă mediaAssets cu URL direct.
-       * În invitația publică lista poate fi goală sau incompletă.
-       *
-       * Renderer-ul Classic rezolvă deja situația prin
-       * /api/public/media/:assetId. Bloom trebuie să respecte același contract.
-       */
-      if (value.startsWith("velora-media:")) {
-        const assetId = value.slice("velora-media:".length);
-        return (
-          byId.get(assetId) ||
-          `/api/public/media/${encodeURIComponent(assetId)}`
-        );
-      }
-
-      const normalized = value.replace(/^(?:media|asset):/i, "");
-      const resolved =
-        byId.get(value) ||
-        byId.get(normalized);
-
-      if (resolved) {
-        return resolved;
-      }
-
-      if (normalized !== value && normalized) {
-        return `/api/public/media/${encodeURIComponent(normalized)}`;
-      }
-
-      return "";
-    };
-  }, [mediaAssets]);
+      return sharedResolveMedia(value);
+    },
+    [sharedResolveMedia]
+  );
 
   const storyImage = resolveMedia(story.image);
   const galleryImages = (gallery.images || [])
@@ -404,11 +390,19 @@ export default function BloomSignatureExperience({
     introTimersRef.current.push(heroTimer, finishTimer);
   }
 
+  /* VELORA STEP 5.1C.4 — HERO RSVP SCROLL */
+  function scrollToRsvpSection() {
+    window.document
+      .getElementById("rsvp")
+      ?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+  }
+
   function openRsvp() {
     if (previewMode || !slug) {
-      window.document
-        .getElementById("rsvp")
-        ?.scrollIntoView({ behavior: "smooth" });
+      scrollToRsvpSection();
       return;
     }
 
@@ -665,7 +659,17 @@ export default function BloomSignatureExperience({
             className="bloom2-guestbook-book bloom2-reveal"
             data-b2-kind="image"
           >
-            <div className="bloom2-book-monogram">{monogram}</div>
+            {guestbookQrUrl ? (
+              <div className="bloom2-book-qr">
+                <VeloraQrCode
+                  value={guestbookQrUrl}
+                  className="bloom2-book-qr-code"
+                />
+                <span>Scanează pentru Guestbook</span>
+              </div>
+            ) : (
+              <div className="bloom2-book-monogram">{monogram}</div>
+            )}
           </div>
 
           <div
@@ -880,7 +884,7 @@ export default function BloomSignatureExperience({
             <button
               type="button"
               className="bloom2-primary"
-              onClick={openRsvp}
+              onClick={scrollToRsvpSection}
             >
               {document.hero.button_text}
             </button>
@@ -893,7 +897,10 @@ export default function BloomSignatureExperience({
 
         {document.branding.show_velora_signature && (
           <footer className="bloom2-signature">
-            VELORA · Signature Invitation Experience
+            <span className="bloom2-signature-prefix">CREAT CU</span>
+            <strong className="bloom2-signature-brand">
+              VELORA<span>.</span>
+            </strong>
           </footer>
         )}
       </div>
