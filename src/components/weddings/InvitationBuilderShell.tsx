@@ -29,6 +29,13 @@ import {
   type TemplateTier,
 } from "@/lib/velora/invitation-themes";
 import { BLOOM_SIGNATURE_CSS } from "@/lib/velora/bloom-theme";
+import {
+  resolveSignatureExperienceConfig,
+  type SignatureAtmospherePreset,
+  type SignatureExperienceConfigV1,
+  type SignatureMotionPreset,
+  type SignatureOpeningMode,
+} from "@/lib/velora/signature-experience";
 
 type DeviceType =
   | "desktop"
@@ -56,6 +63,7 @@ type BuilderPanel =
   | "content"
   | "templates"
   | "theme"
+  | "experience"
   | "media";
 
 type TemplatePanelTab =
@@ -5114,6 +5122,45 @@ export default function InvitationBuilderShell({
     setSaveState("pending");
   }
 
+  /*
+   * VELORA STEP 5.1D.2A — SIGNATURE EXPERIENCE CONTROLS
+   * Persistă doar contractul neutru Experience.
+   */
+  function commitSignatureExperience(
+    patch: Partial<SignatureExperienceConfigV1>
+  ) {
+    setDraftDocument((currentDocument) => {
+      const template = getTemplateDefinition(
+        currentDocument.template.key as TemplateKey
+      );
+
+      if (template.collection !== "signature") {
+        return currentDocument;
+      }
+
+      const currentStyle =
+        currentDocument.template.style as ExtendedTemplateStyle;
+
+      return {
+        ...currentDocument,
+        template: {
+          ...currentDocument.template,
+          style: {
+            ...currentStyle,
+            experience: {
+              ...(currentStyle.experience || {}),
+              version: 1,
+              ...patch,
+            },
+          },
+        },
+      };
+    });
+
+    setEditRevision((current) => current + 1);
+    setSaveState("pending");
+  }
+
   function enableGlobalThemeOverride() {
     const templateKey =
       draftDocument.template.key as TemplateKey;
@@ -8673,6 +8720,30 @@ export default function InvitationBuilderShell({
                 <Icon name="palette" />
               </button>
 
+              {getTemplateDefinition(
+                draftDocument.template.key as TemplateKey
+              ).collection === "signature" && (
+                <button
+                  type="button"
+                  onClick={() => openBuilderPanel("experience")}
+                  className={`flex min-h-[42px] items-center justify-between rounded-[11px] px-3 text-left text-[11px] font-bold transition ${
+                    builderPanel === "experience"
+                      ? "bg-[#282622] text-white"
+                      : "text-[#6f6962] hover:bg-[#f8f5f0]"
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    Experiență
+                    <small className="rounded-full bg-[#efe5d7] px-2 py-0.5 text-[7px] font-black uppercase tracking-[0.08em] text-[#8d704b]">
+                      Signature
+                    </small>
+                  </span>
+                  <span aria-hidden="true" className="text-[15px] leading-none">
+                    ✦
+                  </span>
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => {
@@ -10095,6 +10166,264 @@ export default function InvitationBuilderShell({
                     Preview-ul folosește acum palete, contraste, suprafețe și decoruri diferite pentru Sage, Rose Garden, Pearl Editorial și Noir Héritage. În PASUL 7C conectăm imaginile reale prin Media Library + Supabase Storage.
                   </p>
                 </div>
+              </div>
+            ) : builderPanel ===
+              "experience" ? (
+              <div className="mt-5 grid gap-4">
+                {(() => {
+                  const template = getTemplateDefinition(
+                    draftDocument.template.key as TemplateKey
+                  );
+
+                  if (template.collection !== "signature") {
+                    return (
+                      <div className="rounded-[14px] border border-[#e4ddd3] bg-white p-4">
+                        <span className="text-[8px] font-black uppercase tracking-[0.14em] text-[#9a8f82]">
+                          VELORA Signature
+                        </span>
+                        <b className="mt-2 block font-serif text-[21px] text-[#2d2925]">
+                          Experiența este disponibilă pentru Signature
+                        </b>
+                        <p className="mt-2 text-[9px] leading-5 text-[#786f66]">
+                          Alege Bloom sau alt template Signature pentru Opening, Motion și Atmosphere.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => openBuilderPanel("templates")}
+                          className="mt-4 min-h-10 w-full rounded-[10px] bg-[#171717] px-3 text-[9px] font-black text-white"
+                        >
+                          Vezi Signature
+                        </button>
+                      </div>
+                    );
+                  }
+
+                  const experience =
+                    resolveSignatureExperienceConfig(
+                      draftDocument.template.style.experience
+                    );
+
+                  const openingItems: Array<{
+                    key: SignatureOpeningMode;
+                    label: string;
+                    note: string;
+                  }> = [
+                    {
+                      key: "template",
+                      label: "Template",
+                      note: "Deschiderea originală creată pentru design.",
+                    },
+                    {
+                      key: "direct",
+                      label: "Direct",
+                      note: "Intră direct în invitație.",
+                    },
+                  ];
+
+                  const motionItems: Array<{
+                    key: SignatureMotionPreset;
+                    label: string;
+                    note: string;
+                  }> = [
+                    {
+                      key: "template",
+                      label: "Template",
+                      note: "Mișcarea originală a experienței.",
+                    },
+                    {
+                      key: "soft",
+                      label: "Soft",
+                      note: "Tranziții discrete.",
+                    },
+                    {
+                      key: "cinematic",
+                      label: "Cinematic",
+                      note: "Ritm mai amplu.",
+                    },
+                    {
+                      key: "reduced",
+                      label: "Reduced",
+                      note: "Minimizează animațiile.",
+                    },
+                  ];
+
+                  const atmosphereItems: Array<{
+                    key: SignatureAtmospherePreset;
+                    label: string;
+                    note: string;
+                  }> = [
+                    {
+                      key: "template",
+                      label: "Template",
+                      note: "Direcția artistică originală.",
+                    },
+                    {
+                      key: "airy",
+                      label: "Airy",
+                      note: "Luminos și aerisit.",
+                    },
+                    {
+                      key: "romantic",
+                      label: "Romantic",
+                      note: "Cald și poetic.",
+                    },
+                    {
+                      key: "editorial",
+                      label: "Editorial",
+                      note: "Curat și fashion.",
+                    },
+                    {
+                      key: "nocturne",
+                      label: "Nocturne",
+                      note: "Profund și dramatic.",
+                    },
+                  ];
+
+                  const optionClass = (active: boolean) =>
+                    `rounded-[12px] border p-3 text-left transition ${
+                      active
+                        ? "border-[#b99b67] bg-[#fffaf0] ring-2 ring-[#b99b67]/10"
+                        : "border-[#e3dcd2] bg-white hover:border-[#cfc3b4]"
+                    }`;
+
+                  return (
+                    <>
+                      <div className="overflow-hidden rounded-[16px] border border-[#ded3c4] bg-[linear-gradient(145deg,#fffaf0,#f7efe3)] p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <span className="text-[8px] font-black uppercase tracking-[0.16em] text-[#9a7745]">
+                              VELORA Signature
+                            </span>
+                            <b className="mt-1 block font-serif text-[22px] leading-tight text-[#2f2924]">
+                              Experiența invitației
+                            </b>
+                          </div>
+                          <span className="rounded-full bg-[#171717] px-2.5 py-1 text-[7px] font-black uppercase tracking-[0.09em] text-white">
+                            {template.name}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-[9px] leading-5 text-[#776d62]">
+                          Conținutul rămâne portabil. Aici controlezi felul în care invitația Signature este trăită.
+                        </p>
+                      </div>
+
+                      <div className="rounded-[14px] border border-[#e5ddd3] bg-[#fbfaf8] p-4">
+                        <span className="text-[8px] font-black uppercase tracking-[0.13em] text-[#9a8a78]">
+                          Opening
+                        </span>
+                        <b className="mt-1 block text-[11px] text-[#332e29]">
+                          Cum începe invitația
+                        </b>
+                        <div className="mt-3 grid grid-cols-2 gap-2">
+                          {openingItems.map((item) => (
+                            <button
+                              key={item.key}
+                              type="button"
+                              onClick={() =>
+                                commitSignatureExperience({
+                                  opening: item.key,
+                                })
+                              }
+                              className={optionClass(
+                                experience.opening === item.key
+                              )}
+                            >
+                              <b className="block text-[9px] text-[#3b342d]">
+                                {item.label}
+                              </b>
+                              <span className="mt-1 block text-[8px] leading-4 text-[#81776d]">
+                                {item.note}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-[14px] border border-[#e5ddd3] bg-[#fbfaf8] p-4">
+                        <span className="text-[8px] font-black uppercase tracking-[0.13em] text-[#9a8a78]">
+                          Motion
+                        </span>
+                        <b className="mt-1 block text-[11px] text-[#332e29]">
+                          Ritmul animațiilor
+                        </b>
+                        <div className="mt-3 grid grid-cols-2 gap-2">
+                          {motionItems.map((item) => (
+                            <button
+                              key={item.key}
+                              type="button"
+                              onClick={() =>
+                                commitSignatureExperience({
+                                  motion: item.key,
+                                })
+                              }
+                              className={optionClass(
+                                experience.motion === item.key
+                              )}
+                            >
+                              <b className="block text-[9px] text-[#3b342d]">
+                                {item.label}
+                              </b>
+                              <span className="mt-1 block text-[8px] leading-4 text-[#81776d]">
+                                {item.note}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-[14px] border border-[#e5ddd3] bg-[#fbfaf8] p-4">
+                        <span className="text-[8px] font-black uppercase tracking-[0.13em] text-[#9a8a78]">
+                          Atmosphere
+                        </span>
+                        <b className="mt-1 block text-[11px] text-[#332e29]">
+                          Tonul experienței
+                        </b>
+                        <div className="mt-3 grid grid-cols-2 gap-2">
+                          {atmosphereItems.map((item) => (
+                            <button
+                              key={item.key}
+                              type="button"
+                              onClick={() =>
+                                commitSignatureExperience({
+                                  atmosphere: item.key,
+                                })
+                              }
+                              className={optionClass(
+                                experience.atmosphere === item.key
+                              )}
+                            >
+                              <b className="block text-[9px] text-[#3b342d]">
+                                {item.label}
+                              </b>
+                              <span className="mt-1 block text-[8px] leading-4 text-[#81776d]">
+                                {item.note}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-[14px] border border-dashed border-[#d8cbbb] bg-[#f8f3ec] p-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <span className="text-[8px] font-black uppercase tracking-[0.13em] text-[#9b8060]">
+                              Music
+                            </span>
+                            <b className="mt-1 block text-[11px] text-[#3c342d]">
+                              Soundtrack Signature
+                            </b>
+                            <p className="mt-1 text-[8px] leading-4 text-[#827568]">
+                              Audio rămâne dezactivat până conectăm player-ul și pornirea după gestul utilizatorului.
+                            </p>
+                          </div>
+                          <span className="rounded-full bg-white px-2 py-1 text-[7px] font-black uppercase tracking-[0.08em] text-[#9a8060] ring-1 ring-[#dfd2c2]">
+                            Urmează
+                          </span>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
               </div>
             ) : builderPanel ===
               "theme" ? (
