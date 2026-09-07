@@ -16,6 +16,10 @@ import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitat
 import type { PublicInvitationRendererProps } from "@/components/invitations/ClassicInvitationRenderer";
 import { BLOOM_SIGNATURE_V2_CSS } from "@/lib/velora/bloom-signature-v2";
 import { resolveSignatureExperienceConfig } from "@/lib/velora/signature-experience";
+import {
+  getSignatureMusicTrack,
+  resolvePlayableSignatureMusicTrack,
+} from "@/lib/velora/signature-music";
 
 type GalleryExperience =
   PublicInvitationRendererProps["document"]["sections"]["gallery"] & {
@@ -208,6 +212,25 @@ export default function BloomSignatureExperience({
       ? ""
       : `bloom2-atmosphere-${signatureExperience.atmosphere}`;
 
+  /*
+   * VELORA STEP 5.1D.4C — BLOOM MUSIC RUNTIME
+   *
+   * Configured track metadata may exist while its licensed audio asset is
+   * still pending. Only the playable resolver can unlock actual playback.
+   */
+  const configuredMusicTrack =
+    getSignatureMusicTrack(signatureExperience.music.track);
+
+  const playableMusicTrack =
+    resolvePlayableSignatureMusicTrack(
+      signatureExperience.music.track
+    );
+
+  const musicEnabled =
+    !previewMode &&
+    signatureExperience.music.enabled &&
+    Boolean(configuredMusicTrack);
+
   const [introPhase, setIntroPhase] = useState<IntroPhase>(
     previewMode || directOpening ? "done" : "closed"
   );
@@ -221,6 +244,9 @@ export default function BloomSignatureExperience({
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const introTimersRef = useRef<number[]>([]);
+  const musicAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicBlocked, setMusicBlocked] = useState(false);
 
   /* VELORA STEP 5.1C.3 — EXACT GUESTBOOK QR */
   const [guestbookQrUrl, setGuestbookQrUrl] = useState("");
@@ -412,6 +438,93 @@ export default function BloomSignatureExperience({
   }, [introPhase, signatureExperience.motion]);
 
   useEffect(() => {
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+
+    audio.volume = signatureExperience.music.volume;
+    audio.loop = signatureExperience.music.loop;
+  }, [
+    playableMusicTrack?.src,
+    signatureExperience.music.loop,
+    signatureExperience.music.volume,
+  ]);
+
+  useEffect(() => {
+    const audio = musicAudioRef.current;
+
+    setMusicPlaying(false);
+    setMusicBlocked(false);
+
+    if (!audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+    audio.load();
+
+    return () => {
+      audio.pause();
+    };
+  }, [
+    playableMusicTrack?.src,
+    signatureExperience.music.enabled,
+  ]);
+
+  async function requestSignatureMusicPlay() {
+    if (
+      previewMode ||
+      !signatureExperience.music.enabled ||
+      !playableMusicTrack
+    ) {
+      return;
+    }
+
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+
+    audio.volume = signatureExperience.music.volume;
+    audio.loop = signatureExperience.music.loop;
+
+    try {
+      await audio.play();
+      setMusicPlaying(true);
+      setMusicBlocked(false);
+    } catch {
+      setMusicPlaying(false);
+      setMusicBlocked(true);
+    }
+  }
+
+  function toggleSignatureMusic() {
+    const audio = musicAudioRef.current;
+
+    if (!audio || !playableMusicTrack) {
+      return;
+    }
+
+    if (!audio.paused) {
+      audio.pause();
+      setMusicPlaying(false);
+      return;
+    }
+
+    void requestSignatureMusicPlay();
+  }
+
+  useEffect(() => {
+    if (!signatureExperience.music.enabled) {
+      const audio = musicAudioRef.current;
+
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+
+      setMusicPlaying(false);
+      setMusicBlocked(false);
+    }
+  }, [signatureExperience.music.enabled]);
+
+  useEffect(() => {
     if (lightboxIndex === null) return;
 
     const previousOverflow = window.document.body.style.overflow;
@@ -430,6 +543,12 @@ export default function BloomSignatureExperience({
 
   function openInvitation() {
     if (introPhase !== "closed") return;
+
+    /*
+     * The seal click is a real user gesture. If the selected curated track
+     * is ready, this is the only automatic start attempt we make.
+     */
+    void requestSignatureMusicPlay();
 
     setIntroPhase("opening");
 
@@ -919,6 +1038,73 @@ export default function BloomSignatureExperience({
         data-slug={slug || undefined}
         className={`bloom2-root template-bloom signature-experience signature-bloom-v2 ${deviceClass} ${atmosphereClass}`}
       >
+        {musicEnabled && playableMusicTrack && (
+          <audio
+            ref={musicAudioRef}
+            src={playableMusicTrack.src}
+            preload="metadata"
+            loop={signatureExperience.music.loop}
+            onPlay={() => {
+              setMusicPlaying(true);
+              setMusicBlocked(false);
+            }}
+            onPause={() => setMusicPlaying(false)}
+            onEnded={() => setMusicPlaying(false)}
+          />
+        )}
+
+        {musicEnabled &&
+          signatureExperience.music.player_visible &&
+          introPhase === "done" &&
+          configuredMusicTrack && (
+            <div
+              className={`bloom2-music-player ${
+                playableMusicTrack
+                  ? ""
+                  : "is-pending"
+              } ${musicPlaying ? "is-playing" : ""}`}
+              aria-live="polite"
+            >
+              <button
+                type="button"
+                className="bloom2-music-player-button"
+                onClick={toggleSignatureMusic}
+                disabled={!playableMusicTrack}
+                aria-label={
+                  playableMusicTrack
+                    ? musicPlaying
+                      ? "Pauză soundtrack"
+                      : "Pornește soundtrack"
+                    : "Soundtrack în pregătire"
+                }
+              >
+                <span aria-hidden="true">
+                  {playableMusicTrack
+                    ? musicPlaying
+                      ? "Ⅱ"
+                      : "▶"
+                    : "♪"}
+                </span>
+              </button>
+
+              <div className="bloom2-music-player-copy">
+                <span className="bloom2-music-player-kicker">
+                  Soundtrack
+                </span>
+                <strong>{configuredMusicTrack.title}</strong>
+                <small>
+                  {!playableMusicTrack
+                    ? "Audio în pregătire"
+                    : musicBlocked
+                      ? "Apasă Play pentru audio"
+                      : musicPlaying
+                        ? "Se redă"
+                        : "Apasă pentru Play"}
+                </small>
+              </div>
+            </div>
+          )}
+
         <section
           id="hero"
           className={`bloom2-hero ${heroAwake ? "is-awake" : ""}`}

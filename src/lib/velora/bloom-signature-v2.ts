@@ -2916,4 +2916,138 @@ export const BLOOM_SIGNATURE_V2_CSS = String.raw`
   border-color:rgba(244,236,228,.13);
 }
 
+/* ==========================================================
+   VELORA STEP 5.1D.4C — BLOOM MUSIC PLAYER
+   Fixed, compact and atmosphere-aware.
+   ========================================================== */
+
+.bloom2-music-player{
+  position:fixed;
+  right:max(16px,env(safe-area-inset-right));
+  bottom:max(16px,env(safe-area-inset-bottom));
+  z-index:48;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:min(310px,calc(100vw - 32px));
+  padding:9px 12px 9px 9px;
+  border:1px solid var(--b2-line);
+  border-radius:999px;
+  background:color-mix(in srgb,var(--b2-white) 90%,transparent);
+  box-shadow:0 18px 54px rgba(55,40,31,.18);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  color:var(--b2-ink);
+}
+
+.bloom2-music-player-button{
+  display:grid;
+  place-items:center;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid color-mix(in srgb,var(--b2-ink) 16%,transparent);
+  border-radius:999px;
+  background:var(--b2-ink);
+  color:var(--b2-white);
+  cursor:pointer;
+  transition:transform .22s ease,opacity .22s ease;
+}
+
+.bloom2-music-player-button:hover{
+  transform:scale(1.04);
+}
+
+.bloom2-music-player-button:focus-visible{
+  outline:2px solid var(--b2-rose);
+  outline-offset:3px;
+}
+
+.bloom2-music-player-button:disabled{
+  cursor:not-allowed;
+  opacity:.46;
+  transform:none;
+}
+
+.bloom2-music-player-button span{
+  display:block;
+  font-size:13px;
+  line-height:1;
+  transform:translateX(.5px);
+}
+
+.bloom2-music-player.is-playing .bloom2-music-player-button span{
+  transform:none;
+  font-size:12px;
+  letter-spacing:-.18em;
+  padding-right:2px;
+}
+
+.bloom2-music-player-copy{
+  min-width:0;
+  display:grid;
+  gap:1px;
+  padding-right:2px;
+}
+
+.bloom2-music-player-kicker{
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.16em;
+  line-height:1.2;
+  text-transform:uppercase;
+  color:var(--b2-rose-dark);
+}
+
+.bloom2-music-player-copy strong{
+  overflow:hidden;
+  max-width:190px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.1;
+  color:var(--b2-ink);
+}
+
+.bloom2-music-player-copy small{
+  overflow:hidden;
+  max-width:190px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:8px;
+  line-height:1.35;
+  color:var(--b2-muted);
+}
+
+.bloom2-music-player.is-pending{
+  opacity:.78;
+}
+
+.bloom2-root.device-mobile .bloom2-music-player{
+  right:max(12px,env(safe-area-inset-right));
+  bottom:max(12px,env(safe-area-inset-bottom));
+  max-width:calc(100vw - 24px);
+  padding:8px 11px 8px 8px;
+}
+
+.bloom2-root.device-mobile .bloom2-music-player-button{
+  flex-basis:36px;
+  width:36px;
+  height:36px;
+}
+
+.bloom2-root.device-mobile .bloom2-music-player-copy strong,
+.bloom2-root.device-mobile .bloom2-music-player-copy small{
+  max-width:160px;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .bloom2-music-player-button{
+    transition:none!important;
+  }
+}
+
 `;
