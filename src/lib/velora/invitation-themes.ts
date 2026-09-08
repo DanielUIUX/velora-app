@@ -16,7 +16,8 @@ export type TemplateKey =
   | "flora"
   | "epoque"
   | "noir"
-  | "bloom";
+  | "bloom"
+  | "maison";
 
 export type TemplateTier =
   | "FREE"
@@ -178,6 +179,25 @@ export const TEMPLATE_DEFINITIONS: TemplateDefinition[] = [
     collection: "signature",
     experience: "animated",
   },
+  {
+    key: "maison",
+    name: "VELORA Maison",
+    theme: "maison",
+    tier: "PRO",
+    category: "illustrated luxury",
+    description:
+      "Experiență Signature de tip heirloom: plic fizic, sigiliu, reveal cinematic și compoziție editorială ivory, powder blue și champagne.",
+    tags: ["Cinematic", "Luxury", "Maison"],
+    accent: "#a88d5f",
+    displayFont: "Cormorant Garamond",
+    bodyFont: "Inter",
+    defaultLayout: "luxury",
+    previewBackground:
+      "radial-gradient(circle at 50% 22%,#fffdf8 0%,#f2eee6 45%,#d8e0e3 100%)",
+    previewText: "#33454f",
+    collection: "signature",
+    experience: "animated",
+  },
 ];
 
 export const UPCOMING_TEMPLATE_DEFINITIONS: UpcomingTemplateDefinition[] = [
@@ -190,18 +210,6 @@ export const UPCOMING_TEMPLATE_DEFINITIONS: UpcomingTemplateDefinition[] = [
     description:
       "Tipografie puternică, fotografie amplă și mișcare subtilă inspirată de revistele premium.",
     tags: ["Editorial", "Modern", "Motion"],
-    experience: "animated",
-    status: "coming-soon",
-  },
-  {
-    id: "maison",
-    name: "VELORA Maison",
-    collection: "signature",
-    tier: "PRO",
-    category: "illustrated luxury",
-    description:
-      "Invitație ilustrată cu locație, grădină și elemente care se revelează progresiv.",
-    tags: ["Illustrated", "Luxury", "Story"],
     experience: "animated",
     status: "coming-soon",
   },

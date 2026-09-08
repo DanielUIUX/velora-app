@@ -4,6 +4,7 @@ import ClassicInvitationRenderer, {
   type PublicInvitationRendererProps,
 } from "@/components/invitations/ClassicInvitationRenderer";
 import BloomSignatureExperience from "@/components/invitations/signature/BloomSignatureExperience";
+import MaisonSignatureExperience from "@/components/invitations/signature/MaisonSignatureExperience";
 
 import type { TemplateKey } from "@/lib/velora/invitation-themes";
 
@@ -16,9 +17,12 @@ export default function SignatureExperienceRenderer(
     case "bloom":
       return <BloomSignatureExperience {...props} />;
 
+    case "maison":
+      return <MaisonSignatureExperience {...props} />;
+
     /**
-     * Editorial / Maison will be added here only when they become
-     * real persisted templates with their own experience components.
+     * Editorial will be added here only when it becomes
+     * a real persisted template with its own experience component.
      */
     default:
       return <ClassicInvitationRenderer {...props} />;

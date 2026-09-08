@@ -709,6 +709,7 @@ const V54_TEMPLATE_ASSETS = {
     flora: "/velora/templates/cards/rose.webp",
     epoque: "/velora/templates/cards/pearl.webp",
     noir: "/velora/templates/cards/noir.webp",
+    maison: "/velora/templates/cards/maison.svg",
   } as Record<TemplateKey, string>,
 
   sage: {
@@ -1367,6 +1368,10 @@ function TemplateCornerDecor({
   }
 
   if (templateKey === "bloom") {
+    return null;
+  }
+
+  if (templateKey === "maison") {
     return null;
   }
 
@@ -9458,7 +9463,7 @@ export default function InvitationBuilderShell({
                         {templateCollection === "essential"
                           ? "Template-urile V54 existente, complet funcționale și compatibile cu invitațiile deja create."
                           : templateCollection === "signature"
-                            ? "Experiențe animate premium. Bloom este disponibil pentru preview/aplicare, iar Editorial și Maison sunt în dezvoltare."
+                            ? "Experiențe animate premium. Bloom și Maison sunt disponibile, iar Editorial este în dezvoltare."
                             : "Colecții de autor cu ilustrații și animații mai complexe, gândite pentru experiențe VELORA de top."}
                       </p>
                     </div>

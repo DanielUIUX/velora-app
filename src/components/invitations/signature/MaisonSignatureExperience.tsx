@@ -1,0 +1,591 @@
+"use client";
+
+/*
+ * VELORA STEP 5.2B — MAISON CINEMATIC OPENING REBUILD
+ *
+ * Reference principle:
+ * - macro physical envelope
+ * - seal is the only opening trigger
+ * - NO visible invitation card inside the envelope
+ * - NO second card flying over the envelope
+ * - envelope scene dissolves into the invitation world
+ *
+ * Art direction and assets are original VELORA Maison.
+ */
+
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
+import ClassicInvitationRenderer, {
+  type PublicInvitationRendererProps,
+} from "@/components/invitations/ClassicInvitationRenderer";
+import { MAISON_SIGNATURE_V2_CSS } from "@/lib/velora/maison-signature-v2";
+import { resolveSignatureExperienceConfig } from "@/lib/velora/signature-experience";
+import {
+  getSignatureMusicTrack,
+  resolvePlayableSignatureMusicTrack,
+} from "@/lib/velora/signature-music";
+
+type IntroPhase = "closed" | "revealing" | "done";
+
+function normalizeCoupleNames(names: string) {
+  const clean = names.replace(/\s+/g, " ").trim();
+
+  if (!clean) {
+    return {
+      full: "Mirii",
+      first: "MIRII",
+      second: "",
+    };
+  }
+
+  const partners = clean
+    .split(/\s*(?:&|și|si|\+)\s*/i)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .slice(0, 2);
+
+  if (partners.length >= 2) {
+    return {
+      full: `${partners[0]} & ${partners[1]}`,
+      first: partners[0],
+      second: partners[1],
+    };
+  }
+
+  return {
+    full: clean,
+    first: clean,
+    second: "",
+  };
+}
+
+function getMonogram(names: string) {
+  const parts = names
+    .split(/\s*(?:&|și|si|\+)\s*/i)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .slice(0, 2);
+
+  if (parts.length >= 2) {
+    return parts
+      .map((part) => part.charAt(0))
+      .join("")
+      .toLocaleUpperCase("ro-RO");
+  }
+
+  const words = names
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean);
+
+  return (
+    words
+      .slice(0, 2)
+      .map((part) => part.charAt(0))
+      .join("")
+      .toLocaleUpperCase("ro-RO") || "V"
+  );
+}
+
+function formatDate(value?: string | null) {
+  if (!value) return "DATA NUNȚII";
+
+  const raw = value.trim();
+  const parsed = new Date(
+    /^\d{4}-\d{2}-\d{2}$/.test(raw)
+      ? `${raw}T12:00:00`
+      : raw
+  );
+
+  if (Number.isNaN(parsed.getTime())) {
+    return raw.toLocaleUpperCase("ro-RO");
+  }
+
+  return new Intl.DateTimeFormat("ro-RO", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  })
+    .format(parsed)
+    .toLocaleUpperCase("ro-RO");
+}
+
+export default function MaisonSignatureExperience(
+  props: PublicInvitationRendererProps
+) {
+  const {
+    document,
+    eventDate = null,
+    slug = null,
+    forcedDevice = null,
+    previewMode = false,
+  } = props;
+
+  const experience =
+    resolveSignatureExperienceConfig(
+      document.template.style.experience
+    );
+
+  const directOpening =
+    !previewMode &&
+    experience.opening === "direct";
+
+  const startsOpen = previewMode || directOpening;
+
+  const [introPhase, setIntroPhase] =
+    useState<IntroPhase>(
+      startsOpen ? "done" : "closed"
+    );
+
+  const [heroAwake, setHeroAwake] =
+    useState(startsOpen);
+
+  const timerRef = useRef<number[]>([]);
+  const musicAudioRef =
+    useRef<HTMLAudioElement | null>(null);
+
+  const [musicPlaying, setMusicPlaying] =
+    useState(false);
+  const [musicBlocked, setMusicBlocked] =
+    useState(false);
+
+  const names = useMemo(
+    () => normalizeCoupleNames(document.hero.names),
+    [document.hero.names]
+  );
+
+  const monogram = useMemo(
+    () => getMonogram(names.full),
+    [names.full]
+  );
+
+  const weddingDate = useMemo(
+    () => formatDate(eventDate),
+    [eventDate]
+  );
+
+  const location = document.sections.location;
+  const venueName =
+    location.venue_name?.trim() ||
+    "LOCAȚIA NUNȚII";
+  const venueAddress =
+    location.venue_address?.trim() || "";
+
+  const configuredMusicTrack =
+    getSignatureMusicTrack(
+      experience.music.track
+    );
+
+  const playableMusicTrack =
+    resolvePlayableSignatureMusicTrack(
+      experience.music.track
+    );
+
+  const musicEnabled =
+    !previewMode &&
+    experience.music.enabled &&
+    Boolean(configuredMusicTrack);
+
+  const deviceClass = forcedDevice
+    ? `device-${forcedDevice}`
+    : "";
+
+  const atmosphereClass =
+    experience.atmosphere === "template"
+      ? ""
+      : `maison2-atmosphere-${experience.atmosphere}`;
+
+  const motionClass =
+    experience.motion === "template"
+      ? ""
+      : `maison2-motion-${experience.motion}`;
+
+  useEffect(() => {
+    if (
+      previewMode ||
+      introPhase === "done"
+    ) {
+      return;
+    }
+
+    const previousOverflow =
+      window.document.body.style.overflow;
+
+    window.document.body.style.overflow =
+      "hidden";
+
+    return () => {
+      window.document.body.style.overflow =
+        previousOverflow;
+    };
+  }, [introPhase, previewMode]);
+
+  useEffect(() => {
+    return () => {
+      timerRef.current.forEach((timer) =>
+        window.clearTimeout(timer)
+      );
+      timerRef.current = [];
+
+      const audio = musicAudioRef.current;
+      if (audio) audio.pause();
+    };
+  }, []);
+
+  useEffect(() => {
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+
+    audio.volume = experience.music.volume;
+    audio.loop = experience.music.loop;
+  }, [
+    playableMusicTrack?.src,
+    experience.music.loop,
+    experience.music.volume,
+  ]);
+
+  useEffect(() => {
+    const audio = musicAudioRef.current;
+
+    setMusicPlaying(false);
+    setMusicBlocked(false);
+
+    if (!audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+    audio.load();
+
+    return () => {
+      audio.pause();
+    };
+  }, [
+    playableMusicTrack?.src,
+    experience.music.enabled,
+  ]);
+
+  async function requestMusicPlay() {
+    if (
+      previewMode ||
+      !experience.music.enabled ||
+      !playableMusicTrack
+    ) {
+      return;
+    }
+
+    const audio = musicAudioRef.current;
+    if (!audio) return;
+
+    audio.volume = experience.music.volume;
+    audio.loop = experience.music.loop;
+
+    try {
+      await audio.play();
+      setMusicPlaying(true);
+      setMusicBlocked(false);
+    } catch {
+      setMusicPlaying(false);
+      setMusicBlocked(true);
+    }
+  }
+
+  function toggleMusic() {
+    const audio = musicAudioRef.current;
+
+    if (!audio || !playableMusicTrack) {
+      return;
+    }
+
+    if (!audio.paused) {
+      audio.pause();
+      setMusicPlaying(false);
+      return;
+    }
+
+    void requestMusicPlay();
+  }
+
+  function openInvitation() {
+    if (introPhase !== "closed") return;
+
+    /*
+     * Music never starts on link load.
+     * For Template opening, the seal click is the user gesture.
+     */
+    void requestMusicPlay();
+
+    setIntroPhase("revealing");
+
+    const reduced =
+      experience.motion === "reduced" ||
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+    if (reduced) {
+      setHeroAwake(true);
+
+      const done = window.setTimeout(() => {
+        setIntroPhase("done");
+      }, 160);
+
+      timerRef.current.push(done);
+      return;
+    }
+
+    /*
+     * The Hero wakes UNDER the envelope scene.
+     * The intro becomes translucent afterwards, so the same paper field
+     * visually turns into the invitation world.
+     */
+    const hero = window.setTimeout(() => {
+      setHeroAwake(true);
+    }, 760);
+
+    const done = window.setTimeout(() => {
+      setIntroPhase("done");
+    }, 2620);
+
+    timerRef.current.push(hero, done);
+  }
+
+  function scrollIntoInvitation() {
+    const firstSection =
+      window.document.getElementById("story") ||
+      window.document.getElementById("schedule") ||
+      window.document.getElementById("location") ||
+      window.document.getElementById("rsvp");
+
+    firstSection?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
+
+  return (
+    <>
+      <style>{MAISON_SIGNATURE_V2_CSS}</style>
+
+      {!previewMode && !directOpening && (
+        <div
+          className={`maison2-intro ${
+            introPhase === "revealing"
+              ? "is-revealing"
+              : ""
+          } ${
+            introPhase === "done"
+              ? "is-done"
+              : ""
+          } ${motionClass}`}
+          aria-hidden={introPhase === "done"}
+        >
+          <div
+            className="maison2-envelope-macro"
+            aria-hidden="true"
+          />
+
+          <div
+            className="maison2-paper-light"
+            aria-hidden="true"
+          />
+
+          <div
+            className="maison2-seal-aura"
+            aria-hidden="true"
+          />
+
+          <button
+            type="button"
+            className="maison2-seal"
+            onClick={openInvitation}
+            aria-label="Deschide invitația Maison"
+          >
+            <span className="maison2-seal-outer" />
+            <span className="maison2-seal-inner" />
+            <span className="maison2-seal-grain" />
+            <strong>{monogram}</strong>
+            <small>VELORA</small>
+          </button>
+
+          <button
+            type="button"
+            className="maison2-open-hint"
+            onClick={openInvitation}
+          >
+            <span>DESCHIDE INVITAȚIA</span>
+            <b>Atinge sigiliul</b>
+          </button>
+        </div>
+      )}
+
+      <main
+        className={`maison2-root signature-experience signature-maison-v2 ${deviceClass} ${atmosphereClass} ${motionClass}`}
+        data-preview-mode={
+          previewMode ? "builder" : "live"
+        }
+        data-slug={slug || undefined}
+      >
+        {musicEnabled && playableMusicTrack && (
+          <audio
+            ref={musicAudioRef}
+            src={playableMusicTrack.src}
+            preload="metadata"
+            loop={experience.music.loop}
+            onPlay={() => {
+              setMusicPlaying(true);
+              setMusicBlocked(false);
+            }}
+            onPause={() =>
+              setMusicPlaying(false)
+            }
+            onEnded={() =>
+              setMusicPlaying(false)
+            }
+          />
+        )}
+
+        {musicEnabled &&
+          experience.music.player_visible &&
+          introPhase === "done" &&
+          configuredMusicTrack && (
+            <div
+              className={`maison2-music-player ${
+                musicPlaying ? "is-playing" : ""
+              }`}
+              aria-live="polite"
+            >
+              <button
+                type="button"
+                onClick={toggleMusic}
+                disabled={!playableMusicTrack}
+                aria-label={
+                  playableMusicTrack
+                    ? musicPlaying
+                      ? "Pauză soundtrack"
+                      : "Pornește soundtrack"
+                    : "Soundtrack indisponibil"
+                }
+              >
+                {playableMusicTrack
+                  ? musicPlaying
+                    ? "Ⅱ"
+                    : "▶"
+                  : "♪"}
+              </button>
+
+              <div>
+                <span>MAISON SOUNDTRACK</span>
+                <b>{configuredMusicTrack.title}</b>
+                <small>
+                  {!playableMusicTrack
+                    ? "Audio indisponibil"
+                    : musicBlocked
+                      ? "Apasă Play pentru audio"
+                      : musicPlaying
+                        ? "Se redă"
+                        : "Play"}
+                </small>
+              </div>
+            </div>
+          )}
+
+        <section
+          className={`maison2-hero ${
+            heroAwake ? "is-awake" : ""
+          }`}
+        >
+          <div
+            className="maison2-world-art"
+            aria-hidden="true"
+          />
+
+          <div
+            className="maison2-world-glow"
+            aria-hidden="true"
+          />
+
+          <div className="maison2-hero-content">
+            <span className="maison2-kicker">
+              THE WEDDING OF
+            </span>
+
+            <h1>
+              <span>{names.first}</span>
+
+              {names.second && (
+                <>
+                  <i>&</i>
+                  <span>{names.second}</span>
+                </>
+              )}
+            </h1>
+
+            <div
+              className="maison2-rule"
+              aria-hidden="true"
+            >
+              <span />
+              <b>◇</b>
+              <span />
+            </div>
+
+            <time>{weddingDate}</time>
+
+            <div className="maison2-venue">
+              <b>{venueName}</b>
+              {venueAddress && (
+                <span>{venueAddress}</span>
+              )}
+            </div>
+
+            <p>
+              Cu bucurie vă invităm să luați parte
+              la povestea unei zile pe care vrem
+              să o păstrăm pentru totdeauna.
+            </p>
+
+            <button
+              type="button"
+              onClick={scrollIntoInvitation}
+              className="maison2-enter"
+            >
+              DESCOPERĂ POVESTEA
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+
+          <div
+            className="maison2-bottom-mark"
+            aria-hidden="true"
+          >
+            <span>{monogram}</span>
+          </div>
+        </section>
+
+        <div
+          className="maison2-section-bridge"
+          aria-hidden="true"
+        >
+          <span />
+          <b>VELORA MAISON</b>
+          <span />
+        </div>
+
+        {/*
+         * Step 5.2B focuses on the opening + hero world.
+         * Existing public sections stay functional until the next Maison
+         * section-by-section rebuild.
+         */}
+        <div className="maison2-classic-handoff">
+          <ClassicInvitationRenderer {...props} />
+        </div>
+      </main>
+    </>
+  );
+}

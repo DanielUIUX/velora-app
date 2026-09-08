@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf8f2"/>
+      <stop offset=".64" stop-color="#f7f2ea"/>
+      <stop offset="1" stop-color="#efe9df"/>
+    </linearGradient>
+    <linearGradient id="drapeL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c6d2da"/>
+      <stop offset=".62" stop-color="#9fb2bf"/>
+      <stop offset="1" stop-color="#8298a7"/>
+    </linearGradient>
+    <linearGradient id="drapeR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d0dae0"/>
+      <stop offset=".6" stop-color="#a8bbc7"/>
+      <stop offset="1" stop-color="#879da9"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8d0c4"/>
+      <stop offset="1" stop-color="#b7ada0"/>
+    </linearGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="2" seed="14"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .055"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+    <radialGradient id="flowerPink">
+      <stop offset="0" stop-color="#e7c9bd"/>
+      <stop offset=".72" stop-color="#d4ad9e"/>
+      <stop offset="1" stop-color="#b8897e"/>
+    </radialGradient>
+    <radialGradient id="flowerCream">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".72" stop-color="#eadfc8"/>
+      <stop offset="1" stop-color="#cbb998"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1800" height="1200" fill="url(#bg)"/>
+  <rect width="1800" height="1200" filter="url(#grain)"/>
+
+  <!-- Original Maison drapery, deliberately different from reference composition -->
+  <path d="M0 0H330C265 117 241 252 271 407c17 90 19 182-24 272-30 64-82 114-149 151L0 861Z" fill="url(#drapeL)" opacity=".90"/>
+  <path d="M1800 0H1470c65 117 89 252 59 407-17 90-19 182 24 272 30 64 82 114 149 151l98 31Z" fill="url(#drapeR)" opacity=".90"/>
+  <path d="M271 0c-32 126-26 257 18 390 32 97 36 190 11 279" fill="none" stroke="#eef4f7" stroke-opacity=".46" stroke-width="5"/>
+  <path d="M1529 0c32 126 26 257-18 390-32 97-36 190-11 279" fill="none" stroke="#eef4f7" stroke-opacity=".46" stroke-width="5"/>
+
+  <!-- Warm floral masses -->
+  <g opacity=".90">
+    <g transform="translate(180 690)">
+      <circle cx="0" cy="0" r="68" fill="url(#flowerPink)"/>
+      <circle cx="75" cy="-24" r="53" fill="url(#flowerCream)"/>
+      <circle cx="118" cy="47" r="61" fill="url(#flowerPink)"/>
+      <circle cx="37" cy="69" r="50" fill="url(#flowerCream)"/>
+      <path d="M10 130c45-100 74-185 89-250M85 142c29-104 72-176 128-224" fill="none" stroke="#829184" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="102" cy="-98" rx="20" ry="48" fill="#9aa596" transform="rotate(24 102 -98)"/>
+      <ellipse cx="165" cy="-55" rx="19" ry="44" fill="#8d9b8f" transform="rotate(48 165 -55)"/>
+    </g>
+    <g transform="translate(1620 690) scale(-1 1)">
+      <circle cx="0" cy="0" r="68" fill="url(#flowerPink)"/>
+      <circle cx="75" cy="-24" r="53" fill="url(#flowerCream)"/>
+      <circle cx="118" cy="47" r="61" fill="url(#flowerPink)"/>
+      <circle cx="37" cy="69" r="50" fill="url(#flowerCream)"/>
+      <path d="M10 130c45-100 74-185 89-250M85 142c29-104 72-176 128-224" fill="none" stroke="#829184" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="102" cy="-98" rx="20" ry="48" fill="#9aa596" transform="rotate(24 102 -98)"/>
+      <ellipse cx="165" cy="-55" rx="19" ry="44" fill="#8d9b8f" transform="rotate(48 165 -55)"/>
+    </g>
+  </g>
+
+  <!-- Original manor illustration: central cupola + two low wings, not copied castle -->
+  <g transform="translate(900 820)" opacity=".91">
+    <path d="M-470 228H470" stroke="#9d917f" stroke-opacity=".34" stroke-width="3"/>
+    <path d="M-340 210V72h156v138M184 210V72h156v138" fill="#d2c9bd" stroke="#9d917f" stroke-width="3"/>
+    <path d="M-190 210V20H190v190" fill="url(#stone)" stroke="#988b79" stroke-width="3"/>
+    <path d="M-126 20c12-92 240-92 252 0Z" fill="#b7c6cf" stroke="#7b929f" stroke-width="4"/>
+    <path d="M-48-38 0-112 48-38" fill="#8ea4b0" stroke="#6f8794" stroke-width="4"/>
+    <rect x="-32" y="-40" width="64" height="62" fill="#cfd7db" stroke="#8296a1" stroke-width="3"/>
+    <circle cx="0" cy="-10" r="11" fill="#e7dcc7" stroke="#a79068" stroke-width="3"/>
+    <path d="M-210 72h-150l75-58 75 58ZM210 72h150l-75-58-75 58Z" fill="#acbec8" stroke="#7b929f" stroke-width="3"/>
+    <path d="M-486 72h146l-73-45-73 45ZM340 72h146l-73-45-73 45Z" fill="#c0ccd3" stroke="#8799a3" stroke-width="3"/>
+    <g fill="#efe8da" stroke="#9f917e" stroke-width="2">
+      <rect x="-148" y="70" width="45" height="62"/>
+      <rect x="-65" y="70" width="45" height="62"/>
+      <rect x="20" y="70" width="45" height="62"/>
+      <rect x="103" y="70" width="45" height="62"/>
+      <rect x="-306" y="105" width="38" height="55"/>
+      <rect x="-242" y="105" width="38" height="55"/>
+      <rect x="204" y="105" width="38" height="55"/>
+      <rect x="268" y="105" width="38" height="55"/>
+    </g>
+    <path d="M-40 210v-58c0-43 80-43 80 0v58" fill="#b4a58d" stroke="#8c7a62" stroke-width="3"/>
+    <path d="M-430 210c63-37 117-43 168-18M430 210c-63-37-117-43-168-18" fill="none" stroke="#819081" stroke-width="9" stroke-linecap="round" opacity=".62"/>
+  </g>
+
+  <!-- Soft atmospheric flower clouds -->
+  <g filter="url(#blur12)" opacity=".20">
+    <circle cx="430" cy="900" r="120" fill="#d8b6aa"/>
+    <circle cx="1370" cy="900" r="120" fill="#d8b6aa"/>
+    <circle cx="900" cy="1080" r="180" fill="#d8c7ac"/>
+  </g>
+
+  <!-- Fine champagne frame -->
+  <rect x="26" y="26" width="1748" height="1148" rx="2" fill="none" stroke="#b39a69" stroke-opacity=".18" stroke-width="2"/>
+</svg>

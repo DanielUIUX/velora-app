@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dce7ed"/>
+      <stop offset=".52" stop-color="#f8f4ec"/>
+      <stop offset="1" stop-color="#efe6d9"/>
+    </linearGradient>
+    <radialGradient id="seal">
+      <stop offset="0" stop-color="#f5ead4"/>
+      <stop offset=".72" stop-color="#dbc6a3"/>
+      <stop offset="1" stop-color="#b49b72"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1152" height="772" fill="none" stroke="#b39a69" stroke-opacity=".32"/>
+  <path d="M0 820V328l600 252 600-252v492Z" fill="#c6d5de" opacity=".84"/>
+  <path d="M0 328 600 580 1200 328" fill="none" stroke="#f1f6f8" stroke-width="3" opacity=".7"/>
+  <path d="M236 278c124-56 231-62 364 66 133-128 240-122 364-66" fill="none" stroke="#eff6f8" stroke-width="18" opacity=".8"/>
+  <circle cx="600" cy="388" r="84" fill="url(#seal)"/>
+  <circle cx="600" cy="388" r="65" fill="none" stroke="#967a51" stroke-opacity=".44"/>
+  <text x="600" y="406" text-anchor="middle" font-family="Georgia,serif" font-size="42" font-style="italic" font-weight="700" fill="#92764f">M</text>
+  <text x="600" y="688" text-anchor="middle" font-family="Georgia,serif" font-size="70" font-style="italic" fill="#607a89">Maison</text>
+  <text x="600" y="735" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="5" fill="#8b795d">VELORA SIGNATURE</text>
+</svg>
