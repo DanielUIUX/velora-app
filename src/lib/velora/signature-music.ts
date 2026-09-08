@@ -44,7 +44,7 @@ export const SIGNATURE_MUSIC_TRACKS: readonly SignatureMusicTrackDefinition[] = 
     label: "Pian intim · romantic",
     mood: "romantic",
     src: "/velora/audio/signature/bloom-piano.mp3",
-    status: "pending",
+    status: "ready",
   },
   {
     key: "garden-vows",
@@ -52,7 +52,7 @@ export const SIGNATURE_MUSIC_TRACKS: readonly SignatureMusicTrackDefinition[] = 
     label: "Ambient luminos · airy",
     mood: "airy",
     src: "/velora/audio/signature/garden-vows.mp3",
-    status: "pending",
+    status: "ready",
   },
   {
     key: "nocturne-strings",
@@ -60,7 +60,7 @@ export const SIGNATURE_MUSIC_TRACKS: readonly SignatureMusicTrackDefinition[] = 
     label: "Strings cinematic · nocturne",
     mood: "nocturne",
     src: "/velora/audio/signature/nocturne-strings.mp3",
-    status: "pending",
+    status: "ready",
   },
 ] as const;
 
