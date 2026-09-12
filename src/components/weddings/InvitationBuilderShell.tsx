@@ -28,6 +28,7 @@ import {
   type TemplateKey,
   type TemplateTier,
 } from "@/lib/velora/invitation-themes";
+import MaisonSignatureExperience from "@/components/invitations/signature/MaisonSignatureExperience";
 import { BLOOM_SIGNATURE_CSS } from "@/lib/velora/bloom-theme";
 import {
   resolveSignatureExperienceConfig,
@@ -4123,9 +4124,14 @@ export default function InvitationBuilderShell({
   useEffect(() => {
     const syncedCoupleName = coupleName.trim();
 
+    /* VELORA STEP 5.2E1 — SIGNATURE COUPLE IDENTITY SYNC */
+    const shouldSyncSignatureIdentity =
+      draftDocument.template.key === "bloom" ||
+      draftDocument.template.key === "maison";
+
     if (
       !syncedCoupleName ||
-      draftDocument.template.key !== "bloom" ||
+      !shouldSyncSignatureIdentity ||
       draftDocument.hero.names.trim() === syncedCoupleName
     ) {
       return;
@@ -6798,6 +6804,101 @@ export default function InvitationBuilderShell({
 
     const isTemplatePreview =
       previewTemplateKey !== null;
+
+    /*
+     * VELORA STEP 5.2E1 — MAISON BUILDER PREVIEW PARITY
+     *
+     * Maison does NOT use the legacy generic canvas. It renders the exact
+     * Maison Hero component used by LIVE, with a bounded builderMode.
+     * This intentionally avoids the old full PublicInvitationRenderer
+     * experiment that caused scroll/media instability in the Builder.
+     */
+    if (effectiveTemplateKey === "maison") {
+      const maisonPreviewDocument =
+        effectiveTemplateKey === persistedTemplateKey
+          ? draftDocument
+          : ({
+              ...draftDocument,
+              template: {
+                ...draftDocument.template,
+                key: effectiveTemplateKey,
+                name: activeTemplate.name,
+                theme: activeTemplate.theme,
+              },
+            } as BuilderInvitationDocument);
+
+      /*
+       * VELORA STEP 5.2E2 — MAISON BUILDER FULL CONTENT EDITING
+       *
+       * Hero + secțiunile canonice sunt vizibile în același canvas.
+       * Click pe o secțiune deschide inspectorul existent al Builder-ului.
+       * Nu duplicăm editorul și nu schimbăm documentul/publish contract.
+       */
+      const maisonEditableSections = [
+        "hero",
+        "story",
+        "schedule",
+        "gallery",
+        "location",
+        "rsvp",
+        "guestbook",
+      ] as const;
+
+      return (
+        <div
+          id="velora-maison-builder-preview"
+          data-device={renderDevice}
+          data-selected-section={selectedSection || ""}
+          className="relative w-full"
+          style={{
+            minHeight:
+              renderDevice === "mobile"
+                ? "610px"
+                : renderDevice === "tablet"
+                  ? "650px"
+                  : "690px",
+          }}
+          onClickCapture={(event) => {
+            const target = event.target as HTMLElement;
+            const section =
+              target.closest<HTMLElement>(
+                '[data-builder-section="hero"], section[id]'
+              );
+
+            if (!section) return;
+
+            const sectionId =
+              section.dataset.builderSection ||
+              section.id;
+
+            if (
+              !maisonEditableSections.includes(
+                sectionId as (typeof maisonEditableSections)[number]
+              )
+            ) {
+              return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            openSectionEditor(
+              sectionId as InvitationSectionKey | "hero"
+            );
+          }}
+        >
+          <MaisonSignatureExperience
+            document={maisonPreviewDocument}
+            eventDate={eventDateLabel}
+            slug={publicSlug}
+            mediaAssets={mediaAssets}
+            forcedDevice={renderDevice}
+            previewMode
+            builderMode
+          />
+        </div>
+      );
+    }
 
     const activeVariant =
       isTemplatePreview

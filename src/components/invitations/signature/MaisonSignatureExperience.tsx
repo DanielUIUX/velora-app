@@ -32,6 +32,12 @@ import {
 
 type IntroPhase = "closed" | "revealing" | "done";
 
+/* VELORA STEP 5.2E1 — SAFE BUILDER PREVIEW MODE */
+type MaisonSignatureExperienceProps =
+  PublicInvitationRendererProps & {
+    builderMode?: boolean;
+  };
+
 function normalizeCoupleNames(names: string) {
   const clean = names.replace(/\s+/g, " ").trim();
 
@@ -117,7 +123,7 @@ function formatDate(value?: string | null) {
 }
 
 export default function MaisonSignatureExperience(
-  props: PublicInvitationRendererProps
+  props: MaisonSignatureExperienceProps
 ) {
   const {
     document,
@@ -125,6 +131,7 @@ export default function MaisonSignatureExperience(
     slug = null,
     forcedDevice = null,
     previewMode = false,
+    builderMode = false,
   } = props;
 
   const experience =
@@ -132,11 +139,17 @@ export default function MaisonSignatureExperience(
       document.template.style.experience
     );
 
+  /*
+   * VELORA STEP 5.2E3 — FINAL PREVIEW OPENING PARITY
+   *
+   * previewMode keeps public flows safe, but must NOT suppress
+   * Maison's visual opening. Only Builder canvas skips it.
+   */
   const directOpening =
-    !previewMode &&
     experience.opening === "direct";
 
-  const startsOpen = previewMode || directOpening;
+  const startsOpen =
+    builderMode || directOpening;
 
   const [introPhase, setIntroPhase] =
     useState<IntroPhase>(
@@ -188,7 +201,7 @@ export default function MaisonSignatureExperience(
     );
 
   const musicEnabled =
-    !previewMode &&
+    !builderMode &&
     experience.music.enabled &&
     Boolean(configuredMusicTrack);
 
@@ -208,7 +221,7 @@ export default function MaisonSignatureExperience(
 
   useEffect(() => {
     if (
-      previewMode ||
+      builderMode ||
       introPhase === "done"
     ) {
       return;
@@ -224,7 +237,7 @@ export default function MaisonSignatureExperience(
       window.document.body.style.overflow =
         previousOverflow;
     };
-  }, [introPhase, previewMode]);
+  }, [introPhase, builderMode]);
 
   useEffect(() => {
     return () => {
@@ -272,7 +285,7 @@ export default function MaisonSignatureExperience(
 
   async function requestMusicPlay() {
     if (
-      previewMode ||
+      builderMode ||
       !experience.music.enabled ||
       !playableMusicTrack
     ) {
@@ -344,13 +357,29 @@ export default function MaisonSignatureExperience(
      * The intro becomes translucent afterwards, so the same paper field
      * visually turns into the invitation world.
      */
+    const motionPreset = experience.motion;
+
+    const heroDelay =
+      motionPreset === "cinematic"
+        ? 1180
+        : motionPreset === "soft"
+          ? 760
+          : 980;
+
+    const doneDelay =
+      motionPreset === "cinematic"
+        ? 3520
+        : motionPreset === "soft"
+          ? 2550
+          : 3150;
+
     const hero = window.setTimeout(() => {
       setHeroAwake(true);
-    }, 760);
+    }, heroDelay);
 
     const done = window.setTimeout(() => {
       setIntroPhase("done");
-    }, 2620);
+    }, doneDelay);
 
     timerRef.current.push(hero, done);
   }
@@ -372,7 +401,7 @@ export default function MaisonSignatureExperience(
     <>
       <style>{MAISON_SIGNATURE_V2_CSS}</style>
 
-      {!previewMode && !directOpening && (
+      {!builderMode && !directOpening && (
         <div
           className={`maison2-intro ${
             introPhase === "revealing"
@@ -425,9 +454,13 @@ export default function MaisonSignatureExperience(
       )}
 
       <main
-        className={`maison2-root signature-experience signature-maison-v2 ${deviceClass} ${atmosphereClass} ${motionClass}`}
+        className={`maison2-root signature-experience signature-maison-v2 ${builderMode ? "is-builder-preview" : ""} ${deviceClass} ${atmosphereClass} ${motionClass}`}
         data-preview-mode={
-          previewMode ? "builder" : "live"
+          builderMode
+            ? "builder-canvas"
+            : previewMode
+              ? "preview"
+              : "live"
         }
         data-slug={slug || undefined}
       >
@@ -496,6 +529,8 @@ export default function MaisonSignatureExperience(
           )}
 
         <section
+          id="hero"
+          data-builder-section="hero"
           className={`maison2-hero ${
             heroAwake ? "is-awake" : ""
           }`}
@@ -582,7 +617,11 @@ export default function MaisonSignatureExperience(
          * Existing public sections stay functional until the next Maison
          * section-by-section rebuild.
          */}
-        <div className="maison2-classic-handoff">
+        <div
+          className={`maison2-classic-handoff ${
+            builderMode ? "is-builder-handoff" : ""
+          }`}
+        >
           <ClassicInvitationRenderer {...props} />
         </div>
       </main>

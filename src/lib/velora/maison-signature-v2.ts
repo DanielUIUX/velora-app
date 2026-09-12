@@ -210,75 +210,103 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
  * the entire intro fades through the same pale paper tone.
  */
 .maison2-intro.is-revealing .maison2-seal{
-  animation:m2SealLift 1.28s cubic-bezier(.18,.72,.16,1) forwards;
+  animation:m2SealLift 1.46s cubic-bezier(.16,.74,.14,1) forwards;
 }
 .maison2-intro.is-revealing .maison2-seal-aura{
-  animation:m2AuraOut 1.4s ease forwards;
+  animation:m2AuraOut 1.62s cubic-bezier(.18,.7,.2,1) forwards;
 }
 .maison2-intro.is-revealing .maison2-envelope-macro{
-  animation:m2EnvelopeWorld 2.55s cubic-bezier(.18,.7,.18,1) forwards;
+  animation:m2EnvelopeWorld 3.04s cubic-bezier(.16,.72,.16,1) forwards;
 }
 .maison2-intro.is-revealing .maison2-paper-light{
-  animation:m2PaperBloom 2.4s ease forwards;
+  animation:m2PaperBloom 2.82s cubic-bezier(.2,.68,.18,1) forwards;
 }
 .maison2-intro.is-revealing .maison2-open-hint{
-  animation:m2HintOut .38s ease forwards;
+  animation:m2HintOut .30s ease forwards;
 }
 .maison2-intro.is-revealing{
-  animation:m2IntroReveal 1.1s ease 1.52s forwards;
+  animation:m2IntroReveal 1.30s cubic-bezier(.22,.66,.2,1) 1.85s forwards;
 }
 
 @keyframes m2SealLift{
   0%{
-    transform:translate(-50%,-48%) scale(1);
+    transform:translate(-50%,-48%) scale(1) rotate(0deg);
     opacity:1;
-    filter:blur(0);
+    filter:
+      drop-shadow(0 16px 18px rgba(63,75,82,.18))
+      drop-shadow(0 3px 3px rgba(255,255,255,.32))
+      blur(0);
   }
-  24%{
-    transform:translate(-50%,-51%) scale(1.035);
+  12%{
+    transform:translate(-50%,-46.5%) scale(.975) rotate(-.6deg);
     opacity:1;
   }
-  68%{
-    transform:translate(-50%,-78%) scale(.92);
-    opacity:.78;
+  28%{
+    transform:translate(-50%,-51%) scale(1.025) rotate(.9deg);
+    opacity:1;
+  }
+  58%{
+    transform:translate(-50%,-68%) scale(.97) rotate(1.7deg);
+    opacity:.94;
+  }
+  82%{
+    transform:translate(-50%,-97%) scale(.84) rotate(2.6deg);
+    opacity:.50;
   }
   100%{
-    transform:translate(-50%,-118%) scale(.72);
+    transform:translate(-50%,-126%) scale(.72) rotate(3.2deg);
     opacity:0;
-    filter:blur(4px);
+    filter:
+      drop-shadow(0 6px 10px rgba(63,75,82,.08))
+      blur(4px);
   }
 }
 @keyframes m2AuraOut{
-  to{opacity:0;transform:translate(-50%,-52%) scale(1.18)}
+  0%{opacity:1;transform:translate(-50%,-46%) scale(1)}
+  38%{opacity:.58;transform:translate(-50%,-48%) scale(1.08)}
+  100%{opacity:0;transform:translate(-50%,-54%) scale(1.26)}
 }
 @keyframes m2EnvelopeWorld{
   0%{
-    transform:scale(1.015);
+    transform:translate3d(0,0,0) scale(1.015);
     opacity:1;
-    filter:saturate(.94) contrast(1.01) blur(0);
+    filter:saturate(.92) contrast(1.015) brightness(1.005) blur(0);
   }
-  52%{
-    transform:scale(1.055);
+  24%{
+    transform:translate3d(0,-.15%,0) scale(1.024);
     opacity:1;
-    filter:saturate(.89) contrast(1) blur(.15px);
+    filter:saturate(.92) contrast(1.012) brightness(1.008) blur(0);
+  }
+  56%{
+    transform:translate3d(0,-.45%,0) scale(1.062);
+    opacity:.98;
+    filter:saturate(.89) contrast(1.006) brightness(1.018) blur(.18px);
+  }
+  78%{
+    transform:translate3d(0,-.7%,0) scale(1.095);
+    opacity:.60;
+    filter:saturate(.82) contrast(.995) brightness(1.035) blur(.55px);
   }
   100%{
-    transform:scale(1.105);
-    opacity:.08;
-    filter:saturate(.72) contrast(.96) blur(1.4px);
+    transform:translate3d(0,-1%,0) scale(1.135);
+    opacity:.035;
+    filter:saturate(.72) contrast(.96) brightness(1.055) blur(1.65px);
   }
 }
 @keyframes m2PaperBloom{
-  0%{opacity:.08}
-  48%{opacity:.34}
-  100%{opacity:.88}
+  0%{opacity:.08;transform:scale(1)}
+  28%{opacity:.16;transform:scale(1.006)}
+  60%{opacity:.48;transform:scale(1.014)}
+  100%{opacity:.94;transform:scale(1.026)}
 }
 @keyframes m2HintOut{
   to{opacity:0;transform:translate(-50%,7px)}
 }
 @keyframes m2IntroReveal{
-  from{opacity:1}
-  to{opacity:0;visibility:hidden}
+  0%{opacity:1;visibility:visible}
+  34%{opacity:.92}
+  68%{opacity:.42}
+  100%{opacity:0;visibility:hidden}
 }
 
 /* ----------------------------- HERO WORLD ----------------------------- */
@@ -748,6 +776,274 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
 @media(max-width:720px){
   .maison2-seal{width:clamp(124px,33vw,158px)}
   .maison2-seal:hover{transform:translate(-50%,-48%)}
+}
+
+
+/* ==========================================================
+   VELORA STEP 5.2D — PREMIUM OPENING CHOREOGRAPHY
+   Seal press -> wax peel -> camera push -> paper dissolve.
+   No visible card, no flap/card overlay, no page-load autoplay.
+   ========================================================== */
+
+.maison2-intro,
+.maison2-envelope-macro,
+.maison2-paper-light,
+.maison2-seal,
+.maison2-seal-aura{
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+
+.maison2-intro.is-revealing::before{
+  animation:m2VignetteRelease 2.72s cubic-bezier(.18,.7,.18,1) forwards;
+}
+.maison2-intro.is-revealing::after{
+  animation:m2FiberDissolve 2.68s ease forwards;
+}
+
+.maison2-intro.is-revealing .maison2-seal::before{
+  animation:m2SealReliefPress .72s cubic-bezier(.2,.75,.2,1) forwards;
+}
+.maison2-intro.is-revealing .maison2-seal::after{
+  animation:m2SealHighlightRelease .78s ease forwards;
+}
+.maison2-intro.is-revealing .maison2-seal strong,
+.maison2-intro.is-revealing .maison2-seal small{
+  animation:m2SealImprintLift 1.02s cubic-bezier(.18,.7,.18,1) forwards;
+}
+
+@keyframes m2VignetteRelease{
+  0%{opacity:1}
+  38%{opacity:.76}
+  72%{opacity:.28}
+  100%{opacity:0}
+}
+@keyframes m2FiberDissolve{
+  0%{opacity:.28}
+  52%{opacity:.20}
+  100%{opacity:0}
+}
+@keyframes m2SealReliefPress{
+  0%{transform:scale(1);opacity:1}
+  18%{transform:scale(.96);opacity:.92}
+  46%{transform:scale(1.015);opacity:.72}
+  100%{transform:scale(1.04);opacity:.10}
+}
+@keyframes m2SealHighlightRelease{
+  0%{opacity:1;transform:scale(1)}
+  45%{opacity:.72;transform:scale(1.04)}
+  100%{opacity:.08;transform:scale(1.12)}
+}
+@keyframes m2SealImprintLift{
+  0%{opacity:1;filter:blur(0)}
+  62%{opacity:.96;filter:blur(0)}
+  100%{opacity:.20;filter:blur(.35px)}
+}
+
+/* SOFT: gentler and shorter. */
+.maison2-intro.maison2-motion-soft.is-revealing .maison2-seal{
+  animation-duration:1.06s;
+}
+.maison2-intro.maison2-motion-soft.is-revealing .maison2-seal-aura{
+  animation-duration:1.15s;
+}
+.maison2-intro.maison2-motion-soft.is-revealing .maison2-envelope-macro{
+  animation:m2EnvelopeWorldSoft 2.42s cubic-bezier(.2,.7,.2,1) forwards;
+}
+.maison2-intro.maison2-motion-soft.is-revealing .maison2-paper-light{
+  animation-duration:2.25s;
+}
+.maison2-intro.maison2-motion-soft.is-revealing{
+  animation-duration:.92s;
+  animation-delay:1.63s;
+}
+@keyframes m2EnvelopeWorldSoft{
+  0%{transform:scale(1.015);opacity:1;filter:saturate(.92) contrast(1.015) blur(0)}
+  60%{transform:scale(1.035);opacity:.86;filter:saturate(.89) contrast(1.005) blur(.12px)}
+  100%{transform:scale(1.065);opacity:.04;filter:saturate(.80) contrast(.98) blur(.8px)}
+}
+
+/* CINEMATIC: slower lens push and later dissolve. */
+.maison2-intro.maison2-motion-cinematic.is-revealing .maison2-seal{
+  animation-duration:1.66s;
+}
+.maison2-intro.maison2-motion-cinematic.is-revealing .maison2-seal-aura{
+  animation-duration:1.82s;
+}
+.maison2-intro.maison2-motion-cinematic.is-revealing .maison2-envelope-macro{
+  animation:m2EnvelopeWorldCinematic 3.42s cubic-bezier(.14,.72,.14,1) forwards;
+}
+.maison2-intro.maison2-motion-cinematic.is-revealing .maison2-paper-light{
+  animation-duration:3.18s;
+}
+.maison2-intro.maison2-motion-cinematic.is-revealing{
+  animation-duration:1.37s;
+  animation-delay:2.15s;
+}
+@keyframes m2EnvelopeWorldCinematic{
+  0%{transform:translate3d(0,0,0) scale(1.015);opacity:1;filter:saturate(.92) contrast(1.015) blur(0)}
+  22%{transform:translate3d(0,-.1%,0) scale(1.024);opacity:1}
+  54%{transform:translate3d(0,-.35%,0) scale(1.058);opacity:.99;filter:saturate(.90) contrast(1.006) blur(.1px)}
+  78%{transform:translate3d(0,-.7%,0) scale(1.105);opacity:.66;filter:saturate(.84) contrast(.995) blur(.5px)}
+  100%{transform:translate3d(0,-1.1%,0) scale(1.155);opacity:.03;filter:saturate(.72) contrast(.96) brightness(1.06) blur(1.7px)}
+}
+
+/* Hero reveal is more editorial and deliberate. */
+.maison2-hero.is-awake .maison2-world-art{
+  animation:m2WorldWakePremium 2.24s cubic-bezier(.16,.72,.16,1) forwards;
+}
+.maison2-hero.is-awake .maison2-world-glow{
+  animation:m2GlowWakePremium 1.72s ease .22s forwards;
+}
+.maison2-hero.is-awake .maison2-hero-content{
+  animation:m2HeroCopyWakePremium 1.52s cubic-bezier(.18,.72,.18,1) .62s forwards;
+}
+
+@keyframes m2WorldWakePremium{
+  0%{opacity:0;transform:scale(1.055);filter:blur(1.4px)}
+  38%{opacity:.28;transform:scale(1.036);filter:blur(.75px)}
+  72%{opacity:.74;transform:scale(1.014);filter:blur(.2px)}
+  100%{opacity:1;transform:scale(1);filter:blur(0)}
+}
+@keyframes m2GlowWakePremium{
+  0%{opacity:0}
+  56%{opacity:.68}
+  100%{opacity:1}
+}
+@keyframes m2HeroCopyWakePremium{
+  0%{opacity:0;transform:translateY(12px)}
+  34%{opacity:.15;transform:translateY(8px)}
+  100%{opacity:1;transform:none}
+}
+
+/* Reduced motion still wins. */
+.maison2-intro.maison2-motion-reduced.is-revealing,
+.maison2-intro.maison2-motion-reduced.is-revealing .maison2-seal,
+.maison2-intro.maison2-motion-reduced.is-revealing .maison2-seal-aura,
+.maison2-intro.maison2-motion-reduced.is-revealing .maison2-envelope-macro,
+.maison2-intro.maison2-motion-reduced.is-revealing .maison2-paper-light,
+.maison2-intro.maison2-motion-reduced.is-revealing .maison2-open-hint,
+.maison2-intro.maison2-motion-reduced.is-revealing::before,
+.maison2-intro.maison2-motion-reduced.is-revealing::after{
+  animation:none!important;
+}
+.maison2-intro.maison2-motion-reduced.is-revealing{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+
+@media(max-width:720px){
+  .maison2-intro.is-revealing .maison2-seal{
+    animation-name:m2SealLiftMobile;
+  }
+  @keyframes m2SealLiftMobile{
+    0%{transform:translate(-50%,-48%) scale(1) rotate(0deg);opacity:1}
+    14%{transform:translate(-50%,-46.5%) scale(.975) rotate(-.5deg);opacity:1}
+    32%{transform:translate(-50%,-51%) scale(1.018) rotate(.8deg);opacity:1}
+    68%{transform:translate(-50%,-78%) scale(.91) rotate(1.7deg);opacity:.84}
+    100%{transform:translate(-50%,-112%) scale(.73) rotate(2.5deg);opacity:0;filter:blur(3px)}
+  }
+}
+
+
+/* ==========================================================
+   VELORA STEP 5.2E1 — MAISON BUILDER CANVAS
+   Same Maison Hero art direction, bounded to Builder canvas.
+   No envelope, soundtrack or Classic handoff in builderMode.
+   ========================================================== */
+.maison2-root.is-builder-preview{
+  min-height:0;
+  height:auto;
+  overflow:visible;
+  isolation:isolate;
+}
+.maison2-root.is-builder-preview .maison2-hero{
+  min-height:690px;
+  height:690px;
+  overflow:hidden;
+}
+.maison2-root.is-builder-preview.device-tablet .maison2-hero{
+  min-height:650px;
+  height:650px;
+}
+.maison2-root.is-builder-preview.device-mobile .maison2-hero{
+  min-height:610px;
+  height:610px;
+}
+.maison2-root.is-builder-preview .maison2-section-bridge{
+  display:grid;
+}
+.maison2-root.is-builder-preview .maison2-enter{
+  cursor:pointer;
+}
+.maison2-root.is-builder-preview .maison2-world-art,
+.maison2-root.is-builder-preview .maison2-world-glow,
+.maison2-root.is-builder-preview .maison2-hero-content,
+.maison2-root.is-builder-preview .maison2-bottom-mark{
+  opacity:1;
+  transform:none;
+  filter:none;
+  animation:none!important;
+}
+
+
+/* ==========================================================
+   VELORA STEP 5.2E2 — MAISON BUILDER FULL CONTENT EDITING
+   Full current LIVE flow in Builder, with safe section editing.
+   ========================================================== */
+
+.maison2-root.is-builder-preview .maison2-classic-handoff{
+  display:block;
+  position:relative;
+  overflow:visible;
+}
+
+.maison2-root.is-builder-preview .maison2-classic-handoff #velora-invitation-canvas{
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+
+.maison2-root.is-builder-preview [data-builder-section="hero"],
+.maison2-root.is-builder-preview .maison2-classic-handoff section[id]{
+  cursor:pointer;
+  outline:1px solid transparent;
+  outline-offset:-1px;
+  transition:outline-color 160ms ease, box-shadow 160ms ease;
+}
+
+.maison2-root.is-builder-preview [data-builder-section="hero"]:hover,
+.maison2-root.is-builder-preview .maison2-classic-handoff section[id]:hover{
+  outline-color:rgba(168,141,95,.48);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+}
+
+#velora-maison-builder-preview[data-selected-section="hero"] [data-builder-section="hero"],
+#velora-maison-builder-preview[data-selected-section="story"] #story,
+#velora-maison-builder-preview[data-selected-section="schedule"] #schedule,
+#velora-maison-builder-preview[data-selected-section="gallery"] #gallery,
+#velora-maison-builder-preview[data-selected-section="location"] #location,
+#velora-maison-builder-preview[data-selected-section="rsvp"] #rsvp,
+#velora-maison-builder-preview[data-selected-section="guestbook"] #guestbook{
+  outline:2px solid rgba(168,141,95,.82)!important;
+  outline-offset:-2px!important;
+}
+
+.maison2-root.is-builder-preview .maison2-classic-handoff a,
+.maison2-root.is-builder-preview .maison2-classic-handoff button,
+.maison2-root.is-builder-preview .maison2-enter{
+  cursor:pointer;
+}
+
+.maison2-root.is-builder-preview .maison2-classic-handoff [class*="reveal"],
+.maison2-root.is-builder-preview .maison2-classic-handoff [data-reveal]{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+  clip-path:none!important;
+  animation:none!important;
+  transition:none!important;
 }
 
 `;
