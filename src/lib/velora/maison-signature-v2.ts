@@ -1046,4 +1046,524 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
   transition:none!important;
 }
 
+
+/* ==========================================================
+   VELORA STEP 5.2F1 — MAISON ANNOUNCEMENT + STORY
+   Native editorial Story experience. No Classic card styling.
+   ========================================================== */
+
+.maison2-story{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 14% 16%,rgba(176,145,93,.08),transparent 30%),
+    radial-gradient(circle at 86% 82%,rgba(176,145,93,.06),transparent 28%),
+    linear-gradient(180deg,#f7f1e7 0%,#f3ebde 54%,#eee4d4 100%);
+  color:#2f2922;
+  padding:clamp(84px,9vw,138px) clamp(24px,7vw,112px) clamp(100px,11vw,156px);
+  border-top:1px solid rgba(139,111,72,.18);
+  border-bottom:1px solid rgba(139,111,72,.18);
+}
+
+.maison2-story::before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  z-index:-1;
+  pointer-events:none;
+  border:1px solid rgba(145,117,76,.20);
+}
+
+.maison2-story::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  opacity:.42;
+  background-image:
+    linear-gradient(rgba(92,72,48,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(92,72,48,.018) 1px,transparent 1px);
+  background-size:5px 5px;
+  mix-blend-mode:multiply;
+}
+
+.maison2-story-ornament{
+  position:absolute;
+  width:clamp(150px,18vw,270px);
+  aspect-ratio:1;
+  pointer-events:none;
+  opacity:.26;
+  border:1px solid rgba(147,117,74,.42);
+  border-radius:50%;
+}
+
+.maison2-story-ornament::before,
+.maison2-story-ornament::after{
+  content:"";
+  position:absolute;
+  inset:15%;
+  border:1px solid rgba(147,117,74,.34);
+  transform:rotate(45deg);
+}
+
+.maison2-story-ornament::after{
+  inset:30%;
+  border-radius:50%;
+  transform:none;
+}
+
+.maison2-story-ornament-left{
+  left:clamp(-115px,-6vw,-54px);
+  top:clamp(120px,16vw,220px);
+}
+
+.maison2-story-ornament-right{
+  right:clamp(-120px,-7vw,-60px);
+  bottom:clamp(70px,10vw,150px);
+}
+
+.maison2-announcement{
+  width:min(820px,100%);
+  margin:0 auto clamp(92px,10vw,138px);
+  text-align:center;
+  position:relative;
+}
+
+.maison2-story-kicker,
+.maison2-story-overline{
+  display:block;
+  color:#9b7f55;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+}
+
+.maison2-announcement-rule{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  width:min(220px,70%);
+  margin:25px auto 28px;
+  color:#9b7f55;
+}
+
+.maison2-announcement-rule span{
+  height:1px;
+  flex:1;
+  background:linear-gradient(90deg,transparent,rgba(155,127,85,.72));
+}
+
+.maison2-announcement-rule span:last-child{
+  background:linear-gradient(90deg,rgba(155,127,85,.72),transparent);
+}
+
+.maison2-announcement-rule b{
+  font-size:13px;
+  font-weight:400;
+}
+
+.maison2-announcement>p:not(.maison2-announcement-copy){
+  margin:0;
+  color:#746958;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.22em;
+}
+
+.maison2-announcement h2{
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:.12em .22em;
+  margin:24px auto 22px;
+  color:#342c23;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(48px,7vw,92px);
+  font-weight:500;
+  line-height:.88;
+  letter-spacing:-.035em;
+}
+
+.maison2-announcement h2 i{
+  color:#a88959;
+  font-size:.56em;
+  font-weight:400;
+}
+
+.maison2-announcement-meta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  color:#625748;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.maison2-announcement-meta time,
+.maison2-announcement-meta b{
+  font:inherit;
+  font-weight:650;
+}
+
+.maison2-announcement-meta>span{
+  color:#aa8b5e;
+}
+
+.maison2-announcement-copy{
+  width:min(540px,100%);
+  margin:27px auto 0;
+  color:#6e6252;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(18px,2vw,23px);
+  font-style:italic;
+  line-height:1.55;
+}
+
+.maison2-story-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.92fr) minmax(330px,1.08fr);
+  align-items:center;
+  gap:clamp(54px,8vw,124px);
+  width:min(1180px,100%);
+  margin:0 auto;
+}
+
+.maison2-story-copy{
+  position:relative;
+  max-width:510px;
+  padding-left:clamp(0px,2vw,26px);
+}
+
+.maison2-story-index{
+  position:absolute;
+  top:-52px;
+  left:-12px;
+  color:rgba(151,120,76,.11);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:140px;
+  font-weight:500;
+  line-height:1;
+  pointer-events:none;
+}
+
+.maison2-story-overline{
+  position:relative;
+  z-index:1;
+  margin-bottom:21px;
+}
+
+.maison2-story-copy h3{
+  position:relative;
+  z-index:1;
+  margin:0;
+  color:#352e26;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(46px,5vw,76px);
+  font-weight:500;
+  line-height:.98;
+  letter-spacing:-.03em;
+}
+
+.maison2-story-divider{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:150px;
+  margin:27px 0 28px;
+  color:#aa8b5e;
+}
+
+.maison2-story-divider span{
+  width:80px;
+  height:1px;
+  background:rgba(151,120,76,.46);
+}
+
+.maison2-story-divider b{
+  font-size:10px;
+  font-weight:400;
+}
+
+.maison2-story-copy>p{
+  margin:0;
+  color:#62584b;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(19px,2vw,24px);
+  line-height:1.72;
+  white-space:pre-line;
+}
+
+.maison2-story-signature{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:35px;
+}
+
+.maison2-story-signature>span{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(154,125,83,.42);
+  border-radius:50%;
+  color:#8d7048;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:16px;
+  font-weight:600;
+}
+
+.maison2-story-signature small{
+  color:#8d806d;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.22em;
+}
+
+.maison2-story-portrait{
+  position:relative;
+  width:min(100%,540px);
+  aspect-ratio:4/5;
+  margin:0 0 0 auto;
+  padding:clamp(15px,1.6vw,22px);
+  background:#f8f2e7;
+  box-shadow:
+    0 32px 70px rgba(67,50,30,.14),
+    0 4px 15px rgba(67,50,30,.07);
+  transform:rotate(1.2deg);
+}
+
+.maison2-story-frame{
+  position:absolute;
+  inset:9px;
+  z-index:3;
+  pointer-events:none;
+  border:1px solid rgba(157,127,83,.42);
+}
+
+.maison2-story-portrait::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:42%;
+  height:28px;
+  left:29%;
+  top:-12px;
+  background:rgba(184,160,121,.22);
+  transform:rotate(-2deg);
+}
+
+.maison2-story-portrait img,
+.maison2-story-placeholder{
+  width:100%;
+  height:calc(100% - 56px);
+  object-fit:cover;
+  display:block;
+}
+
+.maison2-story-portrait img{
+  filter:saturate(.86) contrast(.96) sepia(.05);
+}
+
+.maison2-story-placeholder{
+  display:grid;
+  place-items:center;
+  align-content:center;
+  gap:12px;
+  background:
+    radial-gradient(circle at 50% 40%,rgba(188,162,121,.16),transparent 38%),
+    linear-gradient(145deg,#ddd0bc,#c7b49a 48%,#e7ddcd);
+  color:#6f5a3e;
+}
+
+.maison2-story-placeholder span{
+  display:grid;
+  place-items:center;
+  width:96px;
+  height:96px;
+  border:1px solid rgba(110,83,50,.35);
+  border-radius:50%;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:36px;
+  font-weight:500;
+}
+
+.maison2-story-placeholder small{
+  font-family:Inter,system-ui,sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.28em;
+}
+
+.maison2-story-portrait figcaption{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:56px;
+  padding:14px 4px 0;
+  color:#655947;
+  border-top:1px solid rgba(151,120,76,.18);
+}
+
+.maison2-story-portrait figcaption span{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:17px;
+  font-style:italic;
+}
+
+.maison2-story-portrait figcaption small{
+  font-family:Inter,system-ui,sans-serif;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-align:right;
+}
+
+.maison2-root.is-builder-preview .maison2-story{
+  cursor:pointer;
+}
+
+.maison2-root.is-builder-preview .maison2-story:hover{
+  outline:1px solid rgba(168,141,95,.48);
+  outline-offset:-1px;
+}
+
+#velora-maison-builder-preview[data-selected-section="story"] .maison2-story{
+  outline:2px solid rgba(168,141,95,.82)!important;
+  outline-offset:-2px!important;
+}
+
+.maison2-root.maison2-atmosphere-nocturne .maison2-story{
+  background:
+    radial-gradient(circle at 16% 14%,rgba(167,138,91,.08),transparent 30%),
+    linear-gradient(180deg,#e8dfd1,#ded2c1);
+}
+
+@media(max-width:900px){
+  .maison2-story{
+    padding-left:clamp(22px,5vw,52px);
+    padding-right:clamp(22px,5vw,52px);
+  }
+
+  .maison2-story-layout{
+    grid-template-columns:1fr;
+    gap:58px;
+  }
+
+  .maison2-story-copy{
+    max-width:680px;
+    margin:0 auto;
+    padding-left:0;
+    text-align:center;
+  }
+
+  .maison2-story-index{
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  .maison2-story-divider{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .maison2-story-signature{
+    justify-content:center;
+  }
+
+  .maison2-story-portrait{
+    width:min(100%,520px);
+    margin:0 auto;
+    transform:rotate(.55deg);
+  }
+}
+
+@media(max-width:720px){
+  .maison2-story{
+    padding:
+      clamp(70px,18vw,92px)
+      22px
+      clamp(82px,20vw,108px);
+  }
+
+  .maison2-story::before{
+    inset:10px;
+  }
+
+  .maison2-announcement{
+    margin-bottom:78px;
+  }
+
+  .maison2-announcement h2{
+    flex-direction:column;
+    align-items:center;
+    gap:0;
+    font-size:clamp(48px,16vw,72px);
+  }
+
+  .maison2-announcement h2 i{
+    margin:.03em 0;
+  }
+
+  .maison2-announcement-meta{
+    flex-direction:column;
+    gap:7px;
+  }
+
+  .maison2-announcement-meta>span{
+    display:none;
+  }
+
+  .maison2-story-layout{
+    gap:48px;
+  }
+
+  .maison2-story-copy h3{
+    font-size:clamp(44px,14vw,62px);
+  }
+
+  .maison2-story-copy>p{
+    font-size:20px;
+    line-height:1.62;
+  }
+
+  .maison2-story-index{
+    top:-38px;
+    font-size:112px;
+  }
+
+  .maison2-story-portrait{
+    padding:14px;
+    box-shadow:
+      0 22px 46px rgba(67,50,30,.13),
+      0 4px 12px rgba(67,50,30,.06);
+  }
+
+  .maison2-story-portrait img,
+  .maison2-story-placeholder{
+    height:calc(100% - 52px);
+  }
+
+  .maison2-story-portrait figcaption{
+    min-height:52px;
+  }
+
+  .maison2-story-ornament{
+    opacity:.17;
+  }
+}
+
 `;

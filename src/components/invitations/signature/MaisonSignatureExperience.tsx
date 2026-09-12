@@ -25,6 +25,7 @@ import ClassicInvitationRenderer, {
 } from "@/components/invitations/ClassicInvitationRenderer";
 import { MAISON_SIGNATURE_V2_CSS } from "@/lib/velora/maison-signature-v2";
 import { resolveSignatureExperienceConfig } from "@/lib/velora/signature-experience";
+import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitation-media";
 import {
   getSignatureMusicTrack,
   resolvePlayableSignatureMusicTrack,
@@ -129,6 +130,7 @@ export default function MaisonSignatureExperience(
     document,
     eventDate = null,
     slug = null,
+    mediaAssets = [],
     forcedDevice = null,
     previewMode = false,
     builderMode = false,
@@ -189,6 +191,43 @@ export default function MaisonSignatureExperience(
     "LOCAȚIA NUNȚII";
   const venueAddress =
     location.venue_address?.trim() || "";
+
+  /*
+   * VELORA STEP 5.2F1 — MAISON ANNOUNCEMENT + STORY
+   *
+   * Story remains backed by the canonical invitation document.
+   * Builder, Final Preview and LIVE therefore share the same data.
+   */
+  const story = document.sections.story;
+
+  const resolveMediaSource = useMemo(
+    () => createPublicInvitationMediaResolver(mediaAssets),
+    [mediaAssets]
+  );
+
+  const storyImage = useMemo(
+    () => resolveMediaSource(story.image),
+    [resolveMediaSource, story.image]
+  );
+
+  /*
+   * Classic remains the temporary runtime for later sections only.
+   * Disable Story in the delegated document so we never render duplicate
+   * DOM ids/content after Maison gains its own native Story section.
+   */
+  const classicHandoffDocument = useMemo(
+    () => ({
+      ...document,
+      sections: {
+        ...document.sections,
+        story: {
+          ...document.sections.story,
+          enabled: false,
+        },
+      },
+    }),
+    [document]
+  );
 
   const configuredMusicTrack =
     getSignatureMusicTrack(
@@ -612,17 +651,137 @@ export default function MaisonSignatureExperience(
           <span />
         </div>
 
+        {story.enabled && (
+          <section
+            id="story"
+            data-builder-section="story"
+            className="maison2-story"
+          >
+            <div
+              className="maison2-story-ornament maison2-story-ornament-left"
+              aria-hidden="true"
+            />
+            <div
+              className="maison2-story-ornament maison2-story-ornament-right"
+              aria-hidden="true"
+            />
+
+            <div className="maison2-announcement">
+              <span className="maison2-story-kicker">
+                A CELEBRATION OF LOVE
+              </span>
+
+              <div
+                className="maison2-announcement-rule"
+                aria-hidden="true"
+              >
+                <span />
+                <b>◇</b>
+                <span />
+              </div>
+
+              <p>ÎMPREUNĂ CU FAMILIILE NOASTRE</p>
+
+              <h2>
+                {names.first}
+                {names.second && (
+                  <>
+                    <i>&</i>
+                    {names.second}
+                  </>
+                )}
+              </h2>
+
+              <div className="maison2-announcement-meta">
+                <time>{weddingDate}</time>
+                <span aria-hidden="true">•</span>
+                <b>{venueName}</b>
+              </div>
+
+              <p className="maison2-announcement-copy">
+                vă invită să celebrați începutul unui nou capitol,
+                într-o zi creată pentru amintiri care rămân.
+              </p>
+            </div>
+
+            <div className="maison2-story-layout">
+              <div className="maison2-story-copy">
+                <span className="maison2-story-index">I</span>
+                <span className="maison2-story-overline">
+                  OUR STORY
+                </span>
+
+                <h3>{story.title}</h3>
+
+                <div
+                  className="maison2-story-divider"
+                  aria-hidden="true"
+                >
+                  <span />
+                  <b>✦</b>
+                </div>
+
+                <p>{story.text}</p>
+
+                <div
+                  className="maison2-story-signature"
+                  aria-hidden="true"
+                >
+                  <span>{monogram}</span>
+                  <small>MAISON · VELORA</small>
+                </div>
+              </div>
+
+              <figure
+                className={`maison2-story-portrait ${
+                  storyImage ? "has-image" : "is-placeholder"
+                }`}
+              >
+                <div
+                  className="maison2-story-frame"
+                  aria-hidden="true"
+                />
+
+                {storyImage ? (
+                  <img
+                    src={storyImage}
+                    alt={story.title || "Povestea noastră"}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    className="maison2-story-placeholder"
+                    aria-hidden="true"
+                  >
+                    <span>{monogram}</span>
+                    <small>OUR STORY</small>
+                  </div>
+                )}
+
+                <figcaption>
+                  <span>{names.full}</span>
+                  <small>{weddingDate}</small>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+        )}
+
         {/*
-         * Step 5.2B focuses on the opening + hero world.
-         * Existing public sections stay functional until the next Maison
-         * section-by-section rebuild.
+         * VELORA 5.2F1:
+         * Classic handoff now begins after native Maison Story.
+         * Schedule / Gallery / Location / RSVP / Guestbook remain functional
+         * until their own Maison rebuild steps.
          */}
         <div
           className={`maison2-classic-handoff ${
             builderMode ? "is-builder-handoff" : ""
           }`}
         >
-          <ClassicInvitationRenderer {...props} />
+          <ClassicInvitationRenderer
+            {...props}
+            document={classicHandoffDocument}
+          />
         </div>
       </main>
     </>
