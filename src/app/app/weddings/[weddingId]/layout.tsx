@@ -163,6 +163,18 @@ export default async function WeddingLayout({
     <main className="velora-wedding-dashboard-root min-h-screen overflow-x-hidden bg-[#f4f1eb]">
       <style>{iconPolishCss}</style>
 
+      {/* VELORA BUILDER 2.0 — STEP 5A2B.2 FULL WORKSPACE V2 */}
+      <style>{`
+        @media (min-width: 961px) {
+          .velora-wedding-dashboard-root:has(#velora-builder-dashboard-focus-menu)
+            .velora-wedding-dashboard-content {
+            margin-left: 0 !important;
+            width: 100% !important;
+            min-width: 0 !important;
+          }
+        }
+      `}</style>
+
       <div className="min-h-screen">
         <WeddingDashboardSidebar
           weddingId={wedding.id}
@@ -174,7 +186,9 @@ export default async function WeddingLayout({
           featureAccess={featureAccess}
         />
 
-        <div className="min-w-0 min-[961px]:ml-[318px]">{children}</div>
+        <div className="velora-wedding-dashboard-content min-w-0 min-[961px]:ml-[318px]">
+          {children}
+        </div>
       </div>
     </main>
   );
