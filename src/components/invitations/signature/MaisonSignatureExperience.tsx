@@ -199,6 +199,7 @@ export default function MaisonSignatureExperience(
    * Builder, Final Preview and LIVE therefore share the same data.
    */
   const story = document.sections.story;
+  const schedule = document.sections.schedule;
 
   const resolveMediaSource = useMemo(
     () => createPublicInvitationMediaResolver(mediaAssets),
@@ -222,6 +223,10 @@ export default function MaisonSignatureExperience(
         ...document.sections,
         story: {
           ...document.sections.story,
+          enabled: false,
+        },
+        schedule: {
+          ...document.sections.schedule,
           enabled: false,
         },
       },
@@ -767,10 +772,77 @@ export default function MaisonSignatureExperience(
           </section>
         )}
 
+        {/* VELORA MAISON STORY REBUILD — CHAPTER II SCHEDULE V1.2 */}
+        {schedule.enabled && (
+          <section
+            id="schedule"
+            data-builder-section="schedule"
+            className="maison2-schedule"
+          >
+            <div className="maison2-schedule-ornament" aria-hidden="true" />
+
+            <div className="maison2-schedule-layout">
+              <header className="maison2-schedule-intro">
+                <span className="maison2-schedule-index" aria-hidden="true">
+                  II
+                </span>
+
+                <span className="maison2-schedule-overline">
+                  L&apos;ORDRE DU JOUR
+                </span>
+
+                <h2>{schedule.title}</h2>
+
+                <div className="maison2-schedule-divider" aria-hidden="true">
+                  <span />
+                  <b>◇</b>
+                </div>
+
+                {schedule.description && <p>{schedule.description}</p>}
+
+                <div className="maison2-schedule-signature" aria-hidden="true">
+                  <span>{monogram}</span>
+                  <small>THE WEDDING DAY · MAISON</small>
+                </div>
+              </header>
+
+              <div
+                className="maison2-schedule-program"
+                aria-label={schedule.title || "Programul evenimentului"}
+              >
+                {schedule.items.map((item, index) => (
+                  <article
+                    key={`${item.time}-${item.title}-${index}`}
+                    className="maison2-schedule-item"
+                  >
+                    <time>{item.time || "—"}</time>
+
+                    <div className="maison2-schedule-rail" aria-hidden="true">
+                      <span />
+                    </div>
+
+                    <div className="maison2-schedule-event">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <h3>{item.title}</h3>
+                      {item.note && <p>{item.note}</p>}
+                    </div>
+                  </article>
+                ))}
+
+                <div className="maison2-schedule-closing" aria-hidden="true">
+                  <span />
+                  <b>MAISON · VELORA</b>
+                  <span />
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/*
-         * VELORA 5.2F1:
-         * Classic handoff now begins after native Maison Story.
-         * Schedule / Gallery / Location / RSVP / Guestbook remain functional
+         * VELORA MAISON STORY REBUILD:
+         * Classic handoff now begins after native Maison Story + Schedule.
+         * Gallery / Location / RSVP / Guestbook remain functional
          * until their own Maison rebuild steps.
          */}
         <div

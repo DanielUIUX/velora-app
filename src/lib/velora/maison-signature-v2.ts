@@ -1566,4 +1566,458 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
   }
 }
 
+
+/* ==========================================================
+   VELORA MAISON STORY REBUILD — CHAPTER II SCHEDULE V1.2
+   Native Maison "L'Ordre du Jour".
+   ========================================================== */
+
+.maison2-schedule{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#302921;
+  background:
+    radial-gradient(circle at 86% 14%,rgba(168,136,87,.075),transparent 26%),
+    radial-gradient(circle at 10% 88%,rgba(168,136,87,.055),transparent 25%),
+    linear-gradient(180deg,#eee4d4 0%,#f7f1e8 38%,#f4ede2 100%);
+  padding:clamp(108px,11vw,172px) clamp(24px,7vw,112px) clamp(118px,12vw,184px);
+  border-bottom:1px solid rgba(139,111,72,.18);
+}
+
+.maison2-schedule::before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  z-index:-1;
+  pointer-events:none;
+  border:1px solid rgba(145,117,76,.18);
+}
+
+.maison2-schedule::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  opacity:.32;
+  background-image:
+    linear-gradient(rgba(92,72,48,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(92,72,48,.014) 1px,transparent 1px);
+  background-size:6px 6px;
+  mix-blend-mode:multiply;
+}
+
+.maison2-schedule-ornament{
+  position:absolute;
+  right:clamp(-140px,-7vw,-72px);
+  top:clamp(74px,8vw,128px);
+  width:clamp(210px,22vw,340px);
+  aspect-ratio:1;
+  pointer-events:none;
+  border:1px solid rgba(147,117,74,.22);
+  border-radius:50%;
+}
+
+.maison2-schedule-ornament::before,
+.maison2-schedule-ornament::after{
+  content:"";
+  position:absolute;
+  inset:17%;
+  border:1px solid rgba(147,117,74,.20);
+  transform:rotate(45deg);
+}
+
+.maison2-schedule-ornament::after{
+  inset:34%;
+  border-radius:50%;
+  transform:none;
+}
+
+.maison2-schedule-layout{
+  display:grid;
+  grid-template-columns:minmax(260px,.76fr) minmax(420px,1.24fr);
+  gap:clamp(64px,9vw,148px);
+  align-items:start;
+  width:min(1180px,100%);
+  margin:0 auto;
+}
+
+.maison2-schedule-intro{
+  position:relative;
+  max-width:410px;
+  padding-top:24px;
+}
+
+.maison2-schedule-index{
+  position:absolute;
+  top:-88px;
+  left:-18px;
+  color:rgba(151,120,76,.10);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(122px,12vw,184px);
+  font-weight:500;
+  line-height:1;
+  pointer-events:none;
+}
+
+.maison2-schedule-overline{
+  position:relative;
+  z-index:1;
+  display:block;
+  color:#9b7f55;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+}
+
+.maison2-schedule-intro h2{
+  position:relative;
+  z-index:1;
+  max-width:390px;
+  margin:22px 0 0;
+  color:#352e26;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(50px,5.8vw,82px);
+  font-weight:500;
+  line-height:.92;
+  letter-spacing:-.035em;
+}
+
+.maison2-schedule-divider{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:160px;
+  margin:31px 0 29px;
+  color:#aa8b5e;
+}
+
+.maison2-schedule-divider span{
+  width:92px;
+  height:1px;
+  background:rgba(151,120,76,.46);
+}
+
+.maison2-schedule-divider b{
+  font-size:11px;
+  font-weight:400;
+}
+
+.maison2-schedule-intro>p{
+  max-width:360px;
+  margin:0;
+  color:#6d6254;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(18px,1.8vw,22px);
+  font-style:italic;
+  line-height:1.62;
+}
+
+.maison2-schedule-signature{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-top:40px;
+}
+
+.maison2-schedule-signature>span{
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid rgba(154,125,83,.40);
+  border-radius:50%;
+  color:#8d7048;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:16px;
+  font-weight:600;
+}
+
+.maison2-schedule-signature small{
+  color:#8d806d;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.18em;
+}
+
+.maison2-schedule-program{
+  position:relative;
+  width:100%;
+  padding-top:3px;
+}
+
+.maison2-schedule-item{
+  display:grid;
+  grid-template-columns:92px 28px minmax(0,1fr);
+  align-items:start;
+  min-height:116px;
+  padding:22px 0 25px;
+  border-bottom:1px solid rgba(145,117,76,.18);
+}
+
+.maison2-schedule-item:first-child{
+  padding-top:0;
+}
+
+.maison2-schedule-item time{
+  padding-top:4px;
+  color:#8f714b;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:28px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-.02em;
+}
+
+.maison2-schedule-rail{
+  position:relative;
+  align-self:stretch;
+  min-height:68px;
+}
+
+.maison2-schedule-rail::before{
+  content:"";
+  position:absolute;
+  top:14px;
+  bottom:-40px;
+  left:50%;
+  width:1px;
+  background:linear-gradient(180deg,rgba(154,125,83,.42),rgba(154,125,83,.08));
+}
+
+.maison2-schedule-item:last-of-type .maison2-schedule-rail::before{
+  bottom:50%;
+}
+
+.maison2-schedule-rail span{
+  position:absolute;
+  top:7px;
+  left:50%;
+  width:8px;
+  height:8px;
+  border:1px solid rgba(142,108,66,.62);
+  background:#f5eee3;
+  transform:translateX(-50%) rotate(45deg);
+}
+
+.maison2-schedule-event{
+  padding-left:20px;
+}
+
+.maison2-schedule-event>span{
+  display:block;
+  margin-bottom:7px;
+  color:#ab9069;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.24em;
+}
+
+.maison2-schedule-event h3{
+  margin:0;
+  color:#332c24;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(25px,2.5vw,34px);
+  font-weight:500;
+  line-height:1.06;
+  letter-spacing:-.02em;
+}
+
+.maison2-schedule-event p{
+  max-width:520px;
+  margin:9px 0 0;
+  color:#796d5e;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:11px;
+  line-height:1.65;
+}
+
+.maison2-schedule-closing{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:14px;
+  margin-top:36px;
+  color:#9b8058;
+}
+
+.maison2-schedule-closing span{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(155,128,88,.35));
+}
+
+.maison2-schedule-closing span:last-child{
+  background:linear-gradient(90deg,rgba(155,128,88,.35),transparent);
+}
+
+.maison2-schedule-closing b{
+  font-family:Inter,system-ui,sans-serif;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.22em;
+}
+
+.maison2-root.is-builder-preview .maison2-schedule{
+  cursor:pointer;
+}
+
+.maison2-root.is-builder-preview .maison2-schedule:hover{
+  outline:1px solid rgba(168,141,95,.48);
+  outline-offset:-1px;
+}
+
+#velora-maison-builder-preview[data-selected-section="schedule"] .maison2-schedule{
+  outline:2px solid rgba(168,141,95,.82)!important;
+  outline-offset:-2px!important;
+}
+
+.maison2-root.maison2-atmosphere-nocturne .maison2-schedule{
+  background:
+    radial-gradient(circle at 86% 14%,rgba(167,138,91,.07),transparent 28%),
+    linear-gradient(180deg,#e2d8c9,#eee6da 55%,#e6dccd);
+}
+
+@media(max-width:900px){
+  .maison2-schedule{
+    padding-left:clamp(22px,5vw,52px);
+    padding-right:clamp(22px,5vw,52px);
+  }
+
+  .maison2-schedule-layout{
+    grid-template-columns:1fr;
+    gap:68px;
+  }
+
+  .maison2-schedule-intro{
+    max-width:680px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .maison2-schedule-index{
+    left:50%;
+    transform:translateX(-50%);
+  }
+
+  .maison2-schedule-intro h2,
+  .maison2-schedule-intro>p{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .maison2-schedule-divider{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .maison2-schedule-signature{
+    justify-content:center;
+  }
+
+  .maison2-schedule-program{
+    width:min(720px,100%);
+    margin:0 auto;
+  }
+}
+
+@media(max-width:720px){
+  .maison2-schedule{
+    padding:clamp(82px,19vw,108px) 22px clamp(96px,22vw,124px);
+  }
+
+  .maison2-schedule::before{
+    inset:10px;
+  }
+
+  .maison2-schedule-ornament{
+    width:190px;
+    right:-108px;
+    top:52px;
+    opacity:.72;
+  }
+
+  .maison2-schedule-index{
+    top:-62px;
+    font-size:118px;
+  }
+
+  .maison2-schedule-overline{
+    font-size:8px;
+    letter-spacing:.30em;
+  }
+
+  .maison2-schedule-intro h2{
+    margin-top:18px;
+    font-size:clamp(48px,14vw,68px);
+  }
+
+  .maison2-schedule-intro>p{
+    font-size:18px;
+    line-height:1.58;
+  }
+
+  .maison2-schedule-signature{
+    margin-top:32px;
+  }
+
+  .maison2-schedule-layout{
+    gap:58px;
+  }
+
+  .maison2-schedule-item{
+    grid-template-columns:70px 20px minmax(0,1fr);
+    min-height:102px;
+    padding:19px 0 22px;
+  }
+
+  .maison2-schedule-item time{
+    padding-top:3px;
+    font-size:21px;
+  }
+
+  .maison2-schedule-event{
+    padding-left:12px;
+  }
+
+  .maison2-schedule-event>span{
+    margin-bottom:6px;
+    font-size:7px;
+  }
+
+  .maison2-schedule-event h3{
+    font-size:24px;
+  }
+
+  .maison2-schedule-event p{
+    margin-top:7px;
+    font-size:10px;
+    line-height:1.55;
+  }
+
+  .maison2-schedule-rail span{
+    top:6px;
+    width:7px;
+    height:7px;
+  }
+
+  .maison2-schedule-rail::before{
+    top:13px;
+  }
+
+  .maison2-schedule-closing{
+    margin-top:30px;
+  }
+
+  .maison2-schedule-closing b{
+    font-size:7px;
+    letter-spacing:.16em;
+  }
+}
+
+
 `;
