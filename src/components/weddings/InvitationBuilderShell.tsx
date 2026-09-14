@@ -3486,6 +3486,7 @@ export default function InvitationBuilderShell({
   function openSectionEditor(
     section: InvitationSectionKey | "hero"
   ) {
+    setBuilder2InspectorOpen(true);
     if (isReadOnlyDevicePreview()) {
       showHistoryMessage(
         "Acesta este doar preview. Revino la Telefon pentru editare."
@@ -3506,6 +3507,7 @@ export default function InvitationBuilderShell({
   function openBuilderPanel(
     panel: BuilderPanel
   ) {
+    setBuilder2InspectorOpen(panel !== "content");
     if (isReadOnlyDevicePreview()) {
       returnToMobileEditing(false);
       showHistoryMessage("Am revenit la Telefon pentru editare.");
@@ -3588,6 +3590,7 @@ export default function InvitationBuilderShell({
   function openExtraSectionEditor(
     id: string
   ) {
+    setBuilder2InspectorOpen(true);
     if (isReadOnlyDevicePreview()) {
       showHistoryMessage(
         "Acesta este doar preview. Revino la Telefon pentru editare."
@@ -6759,6 +6762,10 @@ export default function InvitationBuilderShell({
         )
       : 1;
 
+  /* VELORA BUILDER 2.0 — STEP 5A2B FOCUS MODE */
+  const [builder2InspectorOpen, setBuilder2InspectorOpen] =
+    useState(false);
+
   function renderInvitationPreview(renderDevice: DeviceType = device) {
     const story =
       draftDocument.sections.story;
@@ -8595,13 +8602,19 @@ export default function InvitationBuilderShell({
         {/* DESKTOP TOP BAR */}
         <header className="relative z-30 hidden h-[72px] shrink-0 items-center justify-between gap-4 border-b border-[#e5dfd7] bg-white px-4 min-[961px]:flex">
           <div className="flex min-w-0 items-center gap-3">
-            <Link
-              href={weddingBase}
-              className="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] border border-[#e5dfd7] text-[#4d4842] transition hover:bg-[#f7f4ef]"
-              title="Înapoi la Dashboard"
+            <button
+              type="button"
+              onClick={() =>
+                window.document
+                  .getElementById("velora-dashboard-focus-open-trigger")
+                  ?.click()
+              }
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-[11px] border border-[#e5dfd7] bg-white text-[#4d4842] transition hover:bg-[#f7f4ef]"
+              title="Deschide meniul VELORA"
+              aria-label="Deschide meniul VELORA"
             >
-              <Icon name="back" />
-            </Link>
+              <Icon name="menu" />
+            </button>
 
             <div className="min-w-0">
               <div className="truncate text-[12px] text-[#777068]">
@@ -8636,9 +8649,6 @@ export default function InvitationBuilderShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <span className="hidden rounded-full bg-[#f1ede6] px-3 py-2 text-[9px] font-black tracking-[0.06em] text-[#6e655c] md:inline-flex">
-              {plan}
-            </span>
 
             <div className="hidden overflow-hidden rounded-[11px] border border-[#ded8cf] bg-white md:flex">
               <button
@@ -8687,15 +8697,15 @@ export default function InvitationBuilderShell({
               }
             </span>
 
-            {currentInvitationStatus === "published" && publicInvitationPath && (
+
+
+            {builder2InspectorOpen && (
               <button
                 type="button"
-                onClick={openPublicInvitation}
-                className="hidden min-h-10 items-center gap-2 rounded-[11px] border border-[#c9ddce] bg-[#f3f8f4] px-3 text-[11px] font-black text-[#54745c] transition hover:bg-[#eaf3ec] lg:inline-flex"
-                title="Deschide invitația LIVE"
+                onClick={() => setBuilder2InspectorOpen(false)}
+                className="hidden min-h-10 items-center rounded-[11px] border border-[#ded8cf] bg-[#faf8f4] px-3 text-[11px] font-black text-[#665f57] transition hover:bg-white md:inline-flex"
               >
-                <Icon name="external" className="h-[16px] w-[16px]" />
-                LIVE
+                Gata
               </button>
             )}
 
@@ -8711,25 +8721,7 @@ export default function InvitationBuilderShell({
               </span>
             </button>
 
-            <button
-              type="button"
-              disabled
-              title="VELORA salvează automat modificările."
-              className="hidden min-h-10 cursor-default items-center gap-2 rounded-[11px] border border-[#dedbd4] bg-[#f7f6f2] px-3 text-[12px] font-bold text-[#657068] md:inline-flex"
-            >
-              <Icon name="save" />
 
-              {saveState ===
-              "saving"
-                ? "Salvare..."
-                : saveState ===
-                    "pending"
-                  ? "Modificat"
-                  : saveState ===
-                      "error"
-                    ? "Eroare"
-                    : "Salvat"}
-            </button>
 
             <button
               type="button"
@@ -8747,7 +8739,15 @@ export default function InvitationBuilderShell({
           </div>
         </header>
 
-        <div className="min-h-0 overflow-visible min-[961px]:grid min-[961px]:h-[calc(100dvh-72px)] min-[961px]:overflow-hidden min-[961px]:grid-cols-[220px_minmax(380px,1fr)_290px]">
+        <div
+          data-builder2-focus-shell
+          data-inspector-open={builder2InspectorOpen ? "true" : "false"}
+          className={`min-h-0 overflow-visible min-[961px]:grid min-[961px]:h-[calc(100dvh-72px)] min-[961px]:overflow-hidden ${
+            builder2InspectorOpen
+              ? "min-[961px]:grid-cols-[220px_minmax(380px,1fr)_290px]"
+              : "min-[961px]:grid-cols-[220px_minmax(420px,1fr)]"
+          }`}
+        >
           {/* LEFT BUILDER MENU */}
           <aside
             className={`fixed inset-y-0 left-0 z-[130] h-[100dvh] w-[min(310px,88vw)] overflow-y-auto overscroll-contain border-r border-[#e5dfd7] bg-white px-3 pb-[84px] pt-3 shadow-[18px_0_55px_rgba(0,0,0,.14)] transition-transform duration-[240ms] ease-out [touch-action:pan-y] [-webkit-overflow-scrolling:touch] min-[961px]:static min-[961px]:z-auto min-[961px]:h-full min-[961px]:w-auto min-[961px]:translate-x-0 min-[961px]:py-4 min-[961px]:shadow-none ${
@@ -9217,7 +9217,7 @@ export default function InvitationBuilderShell({
           {/* INSPECTOR */}
           <aside
             id="velora-builder-inspector"
-            className={`fixed inset-x-0 bottom-0 z-[140] h-[88dvh] max-h-[88dvh] overflow-hidden rounded-t-[22px] border-t border-[#e5dfd7] bg-white p-0 shadow-[0_-18px_48px_rgba(0,0,0,.16)] transition-transform duration-[250ms] ease-out min-[961px]:relative min-[961px]:static min-[961px]:z-auto min-[961px]:h-full min-[961px]:max-h-none min-[961px]:translate-y-0 min-[961px]:rounded-none min-[961px]:border-l min-[961px]:border-t-0 min-[961px]:shadow-none ${
+            className={`fixed inset-x-0 bottom-0 z-[140] h-[88dvh] max-h-[88dvh] overflow-hidden rounded-t-[22px] border-t border-[#e5dfd7] bg-white p-0 shadow-[0_-18px_48px_rgba(0,0,0,.16)] transition-transform duration-[250ms] ease-out min-[961px]:relative min-[961px]:static min-[961px]:z-auto min-[961px]:h-full min-[961px]:max-h-none min-[961px]:translate-y-0 min-[961px]:rounded-none min-[961px]:border-l min-[961px]:border-t-0 min-[961px]:shadow-none ${builder2InspectorOpen ? "min-[961px]:block" : "min-[961px]:hidden"} ${
               mobileInspectorOpen ? "translate-y-0" : "translate-y-full"
             }`}
           >

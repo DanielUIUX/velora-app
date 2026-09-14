@@ -498,6 +498,42 @@ export default function WeddingDashboardSidebar({
     );
   }
 
+
+  /* VELORA BUILDER 2.0 — STEP 5A2B DASHBOARD OVERLAY */
+  if (isBuilderRoute) {
+    return (
+      <>
+        <button
+          id="velora-dashboard-focus-open-trigger"
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="hidden"
+          aria-hidden="true"
+          tabIndex={-1}
+        />
+
+        {mobileOpen && (
+          <button
+            type="button"
+            aria-label="Închide meniul VELORA"
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 z-[24000] bg-black/45 backdrop-blur-[2px]"
+          />
+        )}
+
+        <aside
+          id="velora-builder-dashboard-focus-menu"
+          aria-label="Meniu VELORA"
+          className={`fixed inset-y-0 left-0 z-[24100] h-[100dvh] w-[min(320px,88vw)] overflow-y-auto overscroll-contain bg-[#151513] px-[13px] pb-6 pt-[14px] text-white shadow-[22px_0_70px_rgba(0,0,0,.30)] transition-transform duration-300 ease-out [touch-action:pan-y] [-webkit-overflow-scrolling:touch] ${
+            mobileOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          {sidebarContent(true)}
+        </aside>
+      </>
+    );
+  }
+
   return (
     <>
 
