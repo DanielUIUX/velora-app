@@ -8614,7 +8614,7 @@ export default function InvitationBuilderShell({
                 </span>
 
                 <b className="text-[#282522]">
-                  Invitation Builder
+                  Invitația ta
                 </b>
               </div>
 
@@ -8663,14 +8663,7 @@ export default function InvitationBuilderShell({
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={openTemplateCustomization}
-              className="hidden min-h-10 items-center gap-2 rounded-[11px] border border-[#171717] bg-[#171717] px-3 text-[11px] font-black text-white transition hover:bg-[#2b2926] lg:inline-flex"
-            >
-              <Icon name="sliders" className="h-[16px] w-[16px]" />
-              Personalizează
-            </button>
+
 
             <span
               className={`hidden items-center gap-2 rounded-full px-3 py-2 text-[10px] font-bold lg:inline-flex ${
@@ -8766,7 +8759,7 @@ export default function InvitationBuilderShell({
                 <span className="text-[8px] font-black uppercase tracking-[0.14em] text-[#a18455]">
                   Builder
                 </span>
-                <b className="mt-0.5 block font-serif text-[22px]">Invitation Builder</b>
+                <b className="mt-0.5 block font-serif text-[22px]">Invitația ta</b>
               </div>
               <button
                 type="button"
@@ -8778,106 +8771,106 @@ export default function InvitationBuilderShell({
               </button>
             </div>
 
-            <div className="rounded-[16px] border border-[#e5dfd7] bg-[#faf8f4] p-4">
-              <span className="text-[8px] font-black uppercase tracking-[0.15em] text-[#a18455]">
-                Nunta activă
-              </span>
+            {/* VELORA BUILDER 2.0 — STEP 5A1 SIMPLIFIED SHELL */}
+            <div className="rounded-[16px] border border-[#e5dfd7] bg-[#fbfaf7] px-3.5 py-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="text-[8px] font-black uppercase tracking-[0.16em] text-[#a18455]">
+                    Invitația ta
+                  </span>
+                  <b className="mt-1 block truncate font-serif text-[17px] leading-tight text-[#26231f]">
+                    {coupleName}
+                  </b>
+                  <span className="mt-1 block truncate text-[9px] text-[#8a8178]">
+                    {eventDateLabel}
+                  </span>
+                </div>
 
-              <b className="mt-2 block font-serif text-[20px] leading-tight">
-                {coupleName}
-              </b>
-
-              <small className="mt-1.5 block text-[10px] text-[#837b72]">
-                {eventDateLabel}
-              </small>
-
-              <div className="mt-3 flex items-center gap-2 border-t border-[#e7e0d7] pt-3">
-                <i className="h-2 w-2 rounded-full bg-[#b99b67]" />
-
-                <span className="text-[10px] font-bold text-[#69625a]">
-                  {
-                    draftDocument
-                      .template.name
-                  }
+                <span className="shrink-0 rounded-full border border-[#e2d8c9] bg-white px-2 py-1 text-[7px] font-black uppercase tracking-[0.08em] text-[#8a7352]">
+                  {draftDocument.template.name}
                 </span>
               </div>
             </div>
 
-            <div className="mt-3 grid gap-2">
-              <Link
-                href={weddingBase}
-                className="flex min-h-[44px] items-center gap-3 rounded-[13px] border border-[#e5dfd7] px-3 hover:bg-[#f8f5f0]"
-              >
-                <Icon name="dashboard" />
-
-                <span className="text-[11px] font-bold">
-                  Dashboard
-                </span>
-              </Link>
-
-              <Link
-                href={`${weddingBase}/guests`}
-                className="flex min-h-[44px] items-center gap-3 rounded-[13px] border border-[#e5dfd7] px-3 hover:bg-[#f8f5f0]"
-              >
-                <Icon name="users" />
-
-                <span className="text-[11px] font-bold">
-                  Invitați & RSVP
-                </span>
-              </Link>
+            <div className="mt-5 px-1">
+              <span className="text-[8px] font-black uppercase tracking-[0.16em] text-[#9b938a]">
+                Editează
+              </span>
+              <h2 className="mt-1 font-serif text-[19px] leading-tight text-[#282522]">
+                Ce vrei să modifici?
+              </h2>
+              <p className="mt-1 text-[9px] leading-4 text-[#8a8279]">
+                Conținutul, aspectul și experiența invitației sunt separate ca să găsești rapid ce cauți.
+              </p>
             </div>
 
-            <p className="mb-2 mt-5 px-2 text-[8px] font-black uppercase tracking-[0.15em] text-[#9b938a]">
-              Builder
-            </p>
-
-            <nav className="grid gap-1">
+            <nav className="mt-3 grid gap-2" aria-label="VELORA Builder 2.0">
               <button
                 type="button"
                 onClick={() => openBuilderPanel("content")}
-                className={`flex min-h-[42px] items-center justify-between rounded-[11px] px-3 text-left text-[11px] font-bold transition ${
+                className={`group flex min-h-[58px] items-center gap-3 rounded-[14px] border px-3 text-left transition ${
                   builderPanel === "content"
-                    ? "bg-[#282622] text-white"
-                    : "text-[#6f6962] hover:bg-[#f8f5f0]"
+                    ? "border-[#27231f] bg-[#27231f] text-white shadow-[0_9px_26px_rgba(39,35,31,.12)]"
+                    : "border-[#e7e0d7] bg-white text-[#332f2a] hover:border-[#d7c9b6] hover:bg-[#fcfaf6]"
                 }`}
               >
-                <span>
-                  Conținut invitație
+                <span
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-[11px] ${
+                    builderPanel === "content"
+                      ? "bg-white/10 text-[#ead8b6]"
+                      : "bg-[#f4efe7] text-[#8a6e45]"
+                  }`}
+                >
+                  <Icon name="content" className="h-[17px] w-[17px]" />
                 </span>
-
-                <Icon name="content" />
+                <span className="min-w-0">
+                  <b className="block text-[11px]">Conținut</b>
+                  <small
+                    className={`mt-0.5 block text-[8px] leading-3 ${
+                      builderPanel === "content" ? "text-white/60" : "text-[#918980]"
+                    }`}
+                  >
+                    Nume, poveste, program, locație, RSVP
+                  </small>
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => openBuilderPanel("templates")}
-                className={`flex min-h-[42px] items-center justify-between rounded-[11px] px-3 text-left text-[11px] font-bold transition ${
-                  builderPanel === "templates"
-                    ? "bg-[#282622] text-white"
-                    : "text-[#6f6962] hover:bg-[#f8f5f0]"
+                className={`group flex min-h-[58px] items-center gap-3 rounded-[14px] border px-3 text-left transition ${
+                  builderPanel === "templates" ||
+                  builderPanel === "theme" ||
+                  builderPanel === "media"
+                    ? "border-[#27231f] bg-[#27231f] text-white shadow-[0_9px_26px_rgba(39,35,31,.12)]"
+                    : "border-[#e7e0d7] bg-white text-[#332f2a] hover:border-[#d7c9b6] hover:bg-[#fcfaf6]"
                 }`}
               >
-                <span>
-                  Template-uri
+                <span
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-[11px] ${
+                    builderPanel === "templates" ||
+                    builderPanel === "theme" ||
+                    builderPanel === "media"
+                      ? "bg-white/10 text-[#ead8b6]"
+                      : "bg-[#f4efe7] text-[#8a6e45]"
+                  }`}
+                >
+                  <Icon name="palette" className="h-[17px] w-[17px]" />
                 </span>
-
-                <Icon name="template" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => openBuilderPanel("theme")}
-                className={`flex min-h-[42px] items-center justify-between rounded-[11px] px-3 text-left text-[11px] font-bold transition ${
-                  builderPanel === "theme"
-                    ? "bg-[#282622] text-white"
-                    : "text-[#6f6962] hover:bg-[#f8f5f0]"
-                }`}
-              >
-                <span>
-                  Temă & fonturi
+                <span className="min-w-0">
+                  <b className="block text-[11px]">Design</b>
+                  <small
+                    className={`mt-0.5 block text-[8px] leading-3 ${
+                      builderPanel === "templates" ||
+                      builderPanel === "theme" ||
+                      builderPanel === "media"
+                        ? "text-white/60"
+                        : "text-[#918980]"
+                    }`}
+                  >
+                    Invitație, stil vizual și fotografii
+                  </small>
                 </span>
-
-                <Icon name="palette" />
               </button>
 
               {getTemplateDefinition(
@@ -8886,213 +8879,258 @@ export default function InvitationBuilderShell({
                 <button
                   type="button"
                   onClick={() => openBuilderPanel("experience")}
-                  className={`flex min-h-[42px] items-center justify-between rounded-[11px] px-3 text-left text-[11px] font-bold transition ${
+                  className={`group flex min-h-[58px] items-center gap-3 rounded-[14px] border px-3 text-left transition ${
                     builderPanel === "experience"
-                      ? "bg-[#282622] text-white"
-                      : "text-[#6f6962] hover:bg-[#f8f5f0]"
+                      ? "border-[#27231f] bg-[#27231f] text-white shadow-[0_9px_26px_rgba(39,35,31,.12)]"
+                      : "border-[#e7e0d7] bg-white text-[#332f2a] hover:border-[#d7c9b6] hover:bg-[#fcfaf6]"
                   }`}
                 >
-                  <span className="flex items-center gap-2">
-                    Experiență
-                    <small className="rounded-full bg-[#efe5d7] px-2 py-0.5 text-[7px] font-black uppercase tracking-[0.08em] text-[#8d704b]">
-                      Signature
-                    </small>
-                  </span>
-                  <span aria-hidden="true" className="text-[15px] leading-none">
+                  <span
+                    className={`grid h-9 w-9 shrink-0 place-items-center rounded-[11px] text-[15px] ${
+                      builderPanel === "experience"
+                        ? "bg-white/10 text-[#ead8b6]"
+                        : "bg-[#f4efe7] text-[#8a6e45]"
+                    }`}
+                    aria-hidden="true"
+                  >
                     ✦
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-2">
+                      <b className="block text-[11px]">Experiență</b>
+                      <small
+                        className={`rounded-full px-1.5 py-0.5 text-[6px] font-black uppercase tracking-[0.08em] ${
+                          builderPanel === "experience"
+                            ? "bg-white/10 text-[#ead8b6]"
+                            : "bg-[#efe5d7] text-[#8d704b]"
+                        }`}
+                      >
+                        Signature
+                      </small>
+                    </span>
+                    <small
+                      className={`mt-0.5 block text-[8px] leading-3 ${
+                        builderPanel === "experience" ? "text-white/60" : "text-[#918980]"
+                      }`}
+                    >
+                      Deschidere, animații și muzică
+                    </small>
                   </span>
                 </button>
               )}
-
-              <button
-                type="button"
-                onClick={() => {
-                  setMediaContextTarget(null);
-                  openBuilderPanel("media");
-                }}
-                className={`flex min-h-[42px] items-center justify-between rounded-[11px] px-3 text-left text-[11px] font-bold transition ${
-                  builderPanel === "media"
-                    ? "bg-[#282622] text-white"
-                    : "text-[#6f6962] hover:bg-[#f8f5f0]"
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  Media
-                  <small className="rounded-full bg-[#f1ede6] px-2 py-0.5 text-[7px] font-black text-[#8a7352]">
-                    {mediaUsage.files}/{mediaLimits.files}
-                  </small>
-                </span>
-
-                <Icon name="images" />
-              </button>
-
-              <button
-                type="button"
-                onClick={openBuilderGuide}
-                className="flex min-h-[42px] items-center justify-between rounded-[11px] px-3 text-left text-[11px] font-bold text-[#6f6962] transition hover:bg-[#f8f5f0] hover:text-[#282622]"
-              >
-                <span>
-                  Cum editez?
-                </span>
-
-                <Icon name="help" />
-              </button>
             </nav>
 
+            {(builderPanel === "templates" ||
+              builderPanel === "theme" ||
+              builderPanel === "media") && (
+              <div className="mt-3 rounded-[14px] border border-[#e7e0d7] bg-[#faf8f4] p-2">
+                <div className="grid grid-cols-3 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => openBuilderPanel("templates")}
+                    className={`min-h-9 rounded-[9px] px-2 text-[8px] font-black transition ${
+                      builderPanel === "templates"
+                        ? "bg-white text-[#2d2925] shadow-sm"
+                        : "text-[#877f76] hover:bg-white/70"
+                    }`}
+                  >
+                    Invitații
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openBuilderPanel("theme")}
+                    className={`min-h-9 rounded-[9px] px-2 text-[8px] font-black transition ${
+                      builderPanel === "theme"
+                        ? "bg-white text-[#2d2925] shadow-sm"
+                        : "text-[#877f76] hover:bg-white/70"
+                    }`}
+                  >
+                    Stil
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMediaContextTarget(null);
+                      openBuilderPanel("media");
+                    }}
+                    className={`min-h-9 rounded-[9px] px-2 text-[8px] font-black transition ${
+                      builderPanel === "media"
+                        ? "bg-white text-[#2d2925] shadow-sm"
+                        : "text-[#877f76] hover:bg-white/70"
+                    }`}
+                  >
+                    Media · {mediaUsage.files}/{mediaLimits.files}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={openBuilderGuide}
+              className="mt-3 flex min-h-9 w-full items-center justify-between rounded-[10px] px-2.5 text-left text-[9px] font-bold text-[#8b837a] transition hover:bg-[#f8f5f0] hover:text-[#3a3530]"
+            >
+              <span>Ai nevoie de ajutor?</span>
+              <Icon name="help" className="h-4 w-4" />
+            </button>
+
+            {/* VELORA BUILDER 2.0 — STEP 5A2A FOCUSED CONTENT */}
             {builderPanel === "content" && (
-              <>
-                <p className="mb-2 mt-5 px-2 text-[8px] font-black uppercase tracking-[0.15em] text-[#9b938a]">
-                  Secțiuni
-                </p>
+              <div className="mt-5">
+                <div className="px-1">
+                  <span className="text-[8px] font-black uppercase tracking-[0.15em] text-[#9b938a]">
+                    Conținut
+                  </span>
 
-                <div className="grid gap-2">
-                  <div className="rounded-[12px] border border-[#e6dfd6] bg-[#fbfaf7] p-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div>
-                        <b className="block text-[10px] text-[#292622]">Hero</b>
-                        <span className="mt-0.5 block text-[8px] text-[#8e867d]">Coperta rămâne prima</span>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => openSectionEditor("hero")}
-                        aria-label="Editează Hero"
-                        title="Editează Hero"
-                        className="grid h-8 w-8 place-items-center rounded-[9px] border border-[#ddd5ca] bg-white text-[#5e574f] transition hover:border-[#c8b283] hover:text-[#171717]"
-                      >
-                        <Icon name="pencil" className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
+                  <h3 className="mt-1 font-serif text-[18px] leading-tight text-[#292622]">
+                    Povestea voastră
+                  </h3>
 
-                  {sectionManagerRows.map((section, index) => {
-                    const active =
-                      section.kind === "core"
-                        ? !selectedExtraSectionId &&
-                          selectedSection === section.id
-                        : selectedExtraSectionId === section.id;
-                    const canMoveUp = index > 0;
-                    const canMoveDown =
-                      index < sectionManagerRows.length - 1;
+                  <p className="mt-1 text-[9px] leading-4 text-[#8d857c]">
+                    Alege o secțiune și editează doar ceea ce ai nevoie.
+                  </p>
+                </div>
+
+                <div className="mt-3 grid gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openSectionEditor("hero")}
+                    className="group flex min-h-[58px] w-full items-center gap-3 rounded-[14px] border border-[#e7e0d7] bg-white px-3 text-left transition hover:border-[#d6c5aa] hover:bg-[#fdfbf7]"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-[#f4efe7] text-[14px] text-[#8a6e45]">
+                      ✦
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <b className="block text-[11px] text-[#302c28]">
+                        Nume & data
+                      </b>
+                      <small className="mt-0.5 block truncate text-[8px] text-[#918980]">
+                        Coperta și detaliile principale
+                      </small>
+                    </span>
+
+                    <span aria-hidden="true" className="text-[20px] font-light text-[#b5ada4]">
+                      ›
+                    </span>
+                  </button>
+
+                  {sectionManagerRows.map((section) => {
+                    const hint =
+                      section.id === "story"
+                        ? "Textul și fotografia poveștii voastre"
+                        : section.id === "schedule"
+                          ? "Momentele importante ale zilei"
+                          : section.id === "gallery"
+                            ? "Fotografiile invitației"
+                            : section.id === "location"
+                              ? "Locația și harta"
+                              : section.id === "rsvp"
+                                ? "Confirmarea participării"
+                                : section.id === "guestbook"
+                                  ? "Mesajele invitaților"
+                                  : "Editează această secțiune";
 
                     return (
-                      <div
+                      <button
+                        type="button"
                         key={section.id}
-                        className={`rounded-[12px] border p-2.5 transition ${
-                          active
-                            ? "border-[#cdb783] bg-[#fffaf0]"
-                            : "border-[#e6dfd6] bg-white"
-                        }`}
+                        onClick={() =>
+                          section.kind === "core"
+                            ? openSectionEditor(
+                                section.id as InvitationSectionKey
+                              )
+                            : openExtraSectionEditor(section.id)
+                        }
+                        className="group flex min-h-[58px] w-full items-center gap-3 rounded-[14px] border border-[#e7e0d7] bg-white px-3 text-left transition hover:border-[#d6c5aa] hover:bg-[#fdfbf7]"
                       >
-                        <button
-                          type="button"
-                          onClick={() =>
-                            section.kind === "core"
-                              ? openSectionEditor(
-                                  section.id as InvitationSectionKey
-                                )
-                              : openExtraSectionEditor(section.id)
-                          }
-                          className="flex w-full items-center justify-between gap-2 rounded-[8px] px-1 py-1 text-left transition hover:bg-black/[0.025]"
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            {section.kind === "extra" && (
-                              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[8px] bg-[#f2ede5] text-[11px] font-black text-[#785f3e]">
-                                {section.icon}
-                              </span>
-                            )}
-                            <b className="truncate text-[10px]">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-[#f4efe7] text-[12px] font-black text-[#8a6e45]">
+                          {section.kind === "extra" ? section.icon : "•"}
+                        </span>
+
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-2">
+                            <b className="truncate text-[11px] text-[#302c28]">
                               {section.label}
                             </b>
+
+                            {section.status === "Premium" && (
+                              <small className="rounded-full bg-[#f2e9dc] px-1.5 py-0.5 text-[6px] font-black uppercase tracking-[0.08em] text-[#8b6c42]">
+                                Premium
+                              </small>
+                            )}
                           </span>
 
-                          <span
-                            className={`shrink-0 text-[8px] font-black ${
-                              section.status === "Activ"
-                                ? "text-[#70806a]"
-                                : section.status === "Premium"
-                                  ? "text-[#9b7438]"
-                                  : "text-[#9b938a]"
-                            }`}
-                          >
-                            {section.status}
-                          </span>
-                        </button>
+                          <small className="mt-0.5 block truncate text-[8px] text-[#918980]">
+                            {hint}
+                          </small>
+                        </span>
 
-                        <div className="mt-2 flex items-center gap-1 border-t border-[#eee8df] pt-2">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              section.kind === "core"
-                                ? openSectionEditor(
-                                    section.id as InvitationSectionKey
-                                  )
-                                : openExtraSectionEditor(section.id)
-                            }
-                            aria-label={`Editează ${section.label}`}
-                            title="Editează"
-                            className="grid h-8 w-8 place-items-center rounded-[8px] border border-[#e0d9cf] bg-white text-[#645d55] transition hover:border-[#c8b283] hover:text-[#171717]"
-                          >
-                            <Icon name="pencil" className="h-3.5 w-3.5" />
-                          </button>
+                        <span aria-hidden="true" className="text-[20px] font-light text-[#b5ada4]">
+                          ›
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <details className="mt-3 rounded-[14px] border border-[#e7e0d7] bg-[#faf8f4]">
+                  <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-3 text-[9px] font-bold text-[#766f67]">
+                    <span>Organizează secțiunile</span>
+                    <span aria-hidden="true" className="text-[15px] text-[#aaa198]">⌄</span>
+                  </summary>
+
+                  <div className="border-t border-[#e7e0d7] p-2">
+                    {sectionManagerRows.map((section, index) => {
+                      const canMoveUp = index > 0;
+                      const canMoveDown = index < sectionManagerRows.length - 1;
+
+                      return (
+                        <div
+                          key={`builder2-order-${section.id}`}
+                          className="flex min-h-[44px] items-center gap-2 border-b border-[#eee8df] px-1 last:border-b-0"
+                        >
+                          <span className="min-w-0 flex-1 truncate text-[9px] font-bold text-[#4e4943]">
+                            {section.label}
+                          </span>
 
                           <button
                             type="button"
                             disabled={!canMoveUp}
-                            onClick={() =>
-                              moveInvitationSection(section.id, -1)
-                            }
+                            onClick={() => moveInvitationSection(section.id, -1)}
                             aria-label={`Mută ${section.label} mai sus`}
                             title="Mută mai sus"
-                            className="grid h-8 w-8 place-items-center rounded-[8px] border border-[#e0d9cf] bg-white text-[#645d55] transition hover:border-[#c8b283] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-30"
+                            className="grid h-8 w-8 place-items-center rounded-[8px] border border-[#e0d9cf] bg-white text-[#645d55] disabled:cursor-not-allowed disabled:opacity-25"
                           >
-                            <Icon name="arrow-up" className="h-4 w-4" />
+                            <Icon name="arrow-up" className="h-3.5 w-3.5" />
                           </button>
 
                           <button
                             type="button"
                             disabled={!canMoveDown}
-                            onClick={() =>
-                              moveInvitationSection(section.id, 1)
-                            }
+                            onClick={() => moveInvitationSection(section.id, 1)}
                             aria-label={`Mută ${section.label} mai jos`}
                             title="Mută mai jos"
-                            className="grid h-8 w-8 place-items-center rounded-[8px] border border-[#e0d9cf] bg-white text-[#645d55] transition hover:border-[#c8b283] hover:text-[#171717] disabled:cursor-not-allowed disabled:opacity-30"
+                            className="grid h-8 w-8 place-items-center rounded-[8px] border border-[#e0d9cf] bg-white text-[#645d55] disabled:cursor-not-allowed disabled:opacity-25"
                           >
-                            <Icon name="arrow-down" className="h-4 w-4" />
+                            <Icon name="arrow-down" className="h-3.5 w-3.5" />
                           </button>
-
-                          <span className="ml-auto text-[7px] font-bold uppercase tracking-[0.08em] text-[#aaa198]">
-                            {index + 1}
-                          </span>
-
-                          {section.kind === "extra" && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                removeExtraSection(section.id)
-                              }
-                              aria-label={`Șterge ${section.label}`}
-                              title="Șterge secțiunea"
-                              className="grid h-8 w-8 place-items-center rounded-[8px] border border-[#ead7d4] bg-[#fff8f7] text-[#a5554b] transition hover:bg-[#fff0ee]"
-                            >
-                              <Icon name="trash" className="h-3.5 w-3.5" />
-                            </button>
-                          )}
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
 
-                  <button
-                    type="button"
-                    onClick={openSectionLibrary}
-                    className="mt-1 min-h-11 rounded-[11px] border border-dashed border-[#cdbfae] bg-[#fbfaf7] px-3 text-[10px] font-black text-[#6d655d] transition hover:border-[#b99b67] hover:bg-[#fffaf2] hover:text-[#171717]"
-                  >
-                    + Adaugă o secțiune
-                  </button>
-                </div>
-              </>
+                    <button
+                      type="button"
+                      onClick={openSectionLibrary}
+                      className="mt-2 min-h-10 w-full rounded-[10px] border border-dashed border-[#cdbfae] bg-white px-3 text-[9px] font-black text-[#6d655d]"
+                    >
+                      + Adaugă o secțiune
+                    </button>
+                  </div>
+                </details>
+              </div>
             )}
+
           </aside>
 
           {/* CANVAS */}
