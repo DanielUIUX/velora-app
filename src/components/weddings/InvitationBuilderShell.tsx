@@ -8755,6 +8755,7 @@ export default function InvitationBuilderShell({
         >
           {/* LEFT BUILDER MENU */}
           <aside
+            id="velora-builder-content-sheet"
             className={`fixed inset-x-0 bottom-0 z-[130] h-[min(80dvh,760px)] max-h-[80dvh] w-full overflow-y-auto overscroll-contain rounded-t-[28px] border-t border-[#ebe3da] bg-[#fcfbf8] px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-3 shadow-[0_-24px_70px_rgba(34,28,22,.18)] transition-transform duration-[260ms] ease-out [touch-action:pan-y] [-webkit-overflow-scrolling:touch] min-[961px]:static min-[961px]:z-auto min-[961px]:h-full min-[961px]:max-h-none min-[961px]:w-auto min-[961px]:translate-y-0 min-[961px]:rounded-none min-[961px]:border-r min-[961px]:border-t-0 min-[961px]:bg-white min-[961px]:px-3 min-[961px]:py-4 min-[961px]:shadow-none ${
               mobileBuilderMenuOpen ? "translate-y-0" : "translate-y-full"
             }`}
@@ -9240,7 +9241,7 @@ export default function InvitationBuilderShell({
           >
             <div
               id="velora-builder-inspector-content"
-              className="h-full overflow-y-auto overscroll-contain p-4 pb-[calc(92px+env(safe-area-inset-bottom))] [touch-action:pan-y] [-webkit-overflow-scrolling:touch] min-[961px]:pb-4"
+              className="h-full overflow-y-auto overscroll-contain p-4 pb-[calc(112px+env(safe-area-inset-bottom))] [touch-action:pan-y] [-webkit-overflow-scrolling:touch] min-[961px]:pb-4"
             >
             <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d8d0c7] min-[961px]:hidden" />
 
@@ -13687,7 +13688,7 @@ export default function InvitationBuilderShell({
               </div>
             )}
 
-            <div className="mt-5 border-t border-[#ece6de] pt-4">
+            <div className="mt-5 hidden border-t border-[#ece6de] pt-4 min-[961px]:block">
               <p className="text-[9px] leading-5 text-[#938a80]">
                 Stare invitație:{" "}
                 <b>
@@ -13719,32 +13720,37 @@ export default function InvitationBuilderShell({
 
             </div>
 
-            <div className="absolute inset-x-0 bottom-0 z-[145] grid grid-cols-2 gap-2 border-t border-[#e5dfd7] bg-white/95 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur min-[961px]:hidden">
+            {/* VELORA BUILDER 2.0 — STEP 5A2C.2 MOBILE POLISH V2.1 */}
+            <div className="absolute inset-x-0 bottom-0 z-[145] border-t border-[#ebe4dc] bg-[#fcfbf8]/95 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2.5 backdrop-blur-xl min-[961px]:hidden">
+              <div className="mb-2 flex min-h-5 items-center justify-center gap-1.5 text-[8px] font-bold text-[#8d857c]">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    saveState === "error"
+                      ? "bg-[#b85e5e]"
+                      : saveState === "saving" || saveState === "pending"
+                        ? "bg-[#b99b67]"
+                        : "bg-[#78a98a]"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>
+                  {saveState === "saving"
+                    ? "Se salvează automat..."
+                    : saveState === "pending"
+                      ? "Se pregătesc modificările..."
+                      : saveState === "error"
+                        ? "Salvarea automată a întâmpinat o problemă"
+                        : "Salvat automat"}
+                </span>
+              </div>
+
               <button
                 type="button"
                 onClick={() => setMobileInspectorOpen(false)}
-                className="min-h-12 rounded-[11px] border border-[#ded7ce] bg-white text-[13px] font-black"
+                className="flex min-h-12 w-full items-center justify-center rounded-[14px] bg-[#171717] px-4 text-[12px] font-black text-white shadow-[0_8px_22px_rgba(23,23,23,.16)] transition active:scale-[0.99]"
+                aria-label="Închide inspectorul și revino la invitație"
               >
-                Închide
-              </button>
-              <button
-                type="button"
-                disabled
-                className={`min-h-12 rounded-[11px] text-[13px] font-black ${
-                  saveState === "error"
-                    ? "bg-[#9f4f4f] text-white"
-                    : saveState === "saving" || saveState === "pending"
-                      ? "bg-[#b99b67] text-white"
-                      : "bg-[#171717] text-white"
-                }`}
-              >
-                {saveState === "saving"
-                  ? "Se salvează..."
-                  : saveState === "pending"
-                    ? "Modificări..."
-                    : saveState === "error"
-                      ? "Eroare"
-                      : "Salvat ✓"}
+                Gata
               </button>
             </div>
           </aside>
@@ -13795,6 +13801,11 @@ export default function InvitationBuilderShell({
                 openBuilderPanel("content");
                 setMobileInspectorOpen(false);
                 setMobileBuilderMenuOpen(true);
+                window.requestAnimationFrame(() => {
+                  window.document
+                    .getElementById("velora-builder-content-sheet")
+                    ?.scrollTo({ top: 0, behavior: "auto" });
+                });
               }}
               className={`flex min-h-[58px] flex-col items-center justify-center gap-1 rounded-[17px] px-2 text-[9px] font-black transition active:scale-[0.98] ${
                 builderPanel === "content"
