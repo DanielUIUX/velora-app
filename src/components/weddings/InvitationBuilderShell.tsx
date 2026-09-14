@@ -8739,13 +8739,15 @@ export default function InvitationBuilderShell({
           </div>
         </header>
 
+        {/* VELORA BUILDER 2.0 — STEP 5A2B.3 WIDE EDITOR */}
         <div
           data-builder2-focus-shell
+          data-builder2-wide-editor
           data-inspector-open={builder2InspectorOpen ? "true" : "false"}
           className={`min-h-0 overflow-visible min-[961px]:grid min-[961px]:h-[calc(100dvh-72px)] min-[961px]:overflow-hidden ${
             builder2InspectorOpen
-              ? "min-[961px]:grid-cols-[220px_minmax(380px,1fr)_290px]"
-              : "min-[961px]:grid-cols-[220px_minmax(420px,1fr)]"
+              ? "min-[961px]:grid-cols-[300px_minmax(420px,1fr)_300px]"
+              : "min-[961px]:grid-cols-[300px_minmax(460px,1fr)]"
           }`}
         >
           {/* LEFT BUILDER MENU */}
