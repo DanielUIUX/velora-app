@@ -22,8 +22,8 @@ import {
 
 import { createPortal } from "react-dom";
 
-import ClassicInvitationRenderer, {
-  type PublicInvitationRendererProps,
+import type {
+  PublicInvitationRendererProps,
 } from "@/components/invitations/ClassicInvitationRenderer";
 import PublicRsvpFlow from "@/components/invitations/PublicRsvpFlow";
 import VeloraQrCode from "@/components/invitations/VeloraQrCode";
@@ -42,6 +42,135 @@ type MaisonSignatureExperienceProps =
   PublicInvitationRendererProps & {
     builderMode?: boolean;
   };
+
+
+type MaisonExtraSectionTier = "FREE" | "PREMIUM" | "PRO";
+type MaisonExtraSectionType =
+  | "countdown"
+  | "dresscode"
+  | "accommodation"
+  | "transport"
+  | "faq"
+  | "video"
+  | "quote"
+  | "contacts";
+
+type MaisonExtraSectionInstance = {
+  id: string;
+  type: MaisonExtraSectionType;
+  tier: MaisonExtraSectionTier;
+  title: string;
+  body: string;
+  enabled: boolean;
+  settings: Record<string, unknown>;
+};
+
+type MaisonDocumentWithExtras =
+  MaisonSignatureExperienceProps["document"] & {
+    extra_sections?: MaisonExtraSectionInstance[];
+    section_order?: string[];
+  };
+
+const MAISON_CORE_SECTION_IDS = [
+  "story",
+  "schedule",
+  "gallery",
+  "location",
+  "rsvp",
+  "guestbook",
+] as const;
+
+function getMaisonExtraSections(
+  document: MaisonSignatureExperienceProps["document"]
+) {
+  return (document as MaisonDocumentWithExtras).extra_sections || [];
+}
+
+function getMaisonUnifiedSectionOrder(
+  document: MaisonSignatureExperienceProps["document"]
+) {
+  const publicDocument = document as MaisonDocumentWithExtras;
+  const coreOrder = Array.isArray(document.sections.order)
+    ? document.sections.order.filter((id) =>
+        MAISON_CORE_SECTION_IDS.includes(
+          String(id) as (typeof MAISON_CORE_SECTION_IDS)[number]
+        )
+      )
+    : [...MAISON_CORE_SECTION_IDS];
+
+  const extraIds = getMaisonExtraSections(document).map(
+    (section) => section.id
+  );
+
+  const allowed = new Set<string>([
+    ...coreOrder,
+    ...extraIds,
+  ]);
+
+  const stored = Array.isArray(publicDocument.section_order)
+    ? publicDocument.section_order.filter(
+        (id) =>
+          typeof id === "string" &&
+          allowed.has(id)
+      )
+    : [];
+
+  const result = [...stored];
+
+  [...coreOrder, ...extraIds].forEach((id) => {
+    if (!result.includes(id)) result.push(id);
+  });
+
+  return result;
+}
+
+function getMaisonCountdownParts(eventDate?: string | null) {
+  if (!eventDate) {
+    return [
+      ["—", "ZILE"],
+      ["—", "ORE"],
+      ["—", "MIN"],
+    ] as const;
+  }
+
+  const target = new Date(`${eventDate}T12:00:00`);
+  const now = new Date();
+  const diff = Math.max(0, target.getTime() - now.getTime());
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+
+  return [
+    [String(days).padStart(2, "0"), "ZILE"],
+    [String(hours).padStart(2, "0"), "ORE"],
+    [String(minutes).padStart(2, "0"), "MIN"],
+  ] as const;
+}
+
+function normalizeMaisonVideoUrl(value: unknown) {
+  const url = String(value || "").trim();
+  if (!url) return null;
+
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes("youtube.com")) {
+      const id = parsed.searchParams.get("v");
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+    if (parsed.hostname === "youtu.be") {
+      const id = parsed.pathname.replace(/^\//, "");
+      return id ? `https://www.youtube.com/embed/${id}` : null;
+    }
+    if (parsed.hostname.includes("vimeo.com")) {
+      const id = parsed.pathname.split("/").filter(Boolean).pop();
+      return id ? `https://player.vimeo.com/video/${id}` : null;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
 
 function normalizeCoupleNames(names: string) {
   const clean = names.replace(/\s+/g, " ").trim();
@@ -410,45 +539,6 @@ export default function MaisonSignatureExperience(
           };
 
 
-  /*
-   * Classic remains the temporary runtime for later sections only.
-   * Disable Story in the delegated document so we never render duplicate
-   * DOM ids/content after Maison gains its own native Story section.
-   */
-  const classicHandoffDocument = useMemo(
-    () => ({
-      ...document,
-      sections: {
-        ...document.sections,
-        story: {
-          ...document.sections.story,
-          enabled: false,
-        },
-        schedule: {
-          ...document.sections.schedule,
-          enabled: false,
-        },
-        gallery: {
-          ...document.sections.gallery,
-          enabled: false,
-        },
-        location: {
-          ...document.sections.location,
-          enabled: false,
-        },
-        rsvp: {
-          ...document.sections.rsvp,
-          enabled: false,
-        },
-        guestbook: {
-          ...document.sections.guestbook,
-          enabled: false,
-        },
-      },
-    }),
-    [document]
-  );
-
   const configuredMusicTrack =
     getSignatureMusicTrack(
       experience.music.track
@@ -463,6 +553,40 @@ export default function MaisonSignatureExperience(
     !builderMode &&
     experience.music.enabled &&
     Boolean(configuredMusicTrack);
+
+  const maisonExtraSections = useMemo(() => {
+    const extras = getMaisonExtraSections(document).filter(
+      (section) => section.enabled
+    );
+
+    const order = getMaisonUnifiedSectionOrder(document);
+
+    return [...extras].sort((a, b) => {
+      const aIndex = order.indexOf(a.id);
+      const bIndex = order.indexOf(b.id);
+
+      return (
+        (aIndex === -1 ? Number.MAX_SAFE_INTEGER : aIndex) -
+        (bIndex === -1 ? Number.MAX_SAFE_INTEGER : bIndex)
+      );
+    });
+  }, [document]);
+
+  const maisonCountdownParts =
+    getMaisonCountdownParts(props.eventDate);
+
+  const maisonThemeStyle =
+    document.template.style as
+      typeof document.template.style & {
+        themeLinked?: boolean;
+        branding?: boolean;
+      };
+
+  const maisonShowBranding =
+    maisonThemeStyle.themeLinked !== false
+      ? true
+      : maisonThemeStyle.branding !== false;
+
 
   const deviceClass = forcedDevice
     ? `device-${forcedDevice}`
@@ -1579,23 +1703,268 @@ export default function MaisonSignatureExperience(
             </section>
           )}
 
-        {/*
-         * VELORA MAISON STORY REBUILD:
-         * All six core invitation sections are now native Maison:
-         * Story + Schedule + Gallery + Location + RSVP + Guestbook.
-         * Classic remains temporarily delegated only for later
-         * non-core content/footer until the Maison finale step.
-         */}
-        <div
-          className={`maison2-classic-handoff ${
-            builderMode ? "is-builder-handoff" : ""
-          }`}
-        >
-          <ClassicInvitationRenderer
-            {...props}
-            document={classicHandoffDocument}
-          />
-        </div>
+        {/* VELORA MAISON STORY REBUILD — FINALE V1 */}
+        {maisonExtraSections.length > 0 && (
+          <div className="maison2-extras">
+            {maisonExtraSections.map((section, index) => {
+              const settings = section.settings || {};
+              const colors =
+                (settings.colors as string[] | undefined) || [
+                  "#d8c5b3",
+                  "#a58d76",
+                  "#6d756b",
+                  "#efe6d7",
+                ];
+
+              const videoEmbed =
+                section.type === "video"
+                  ? normalizeMaisonVideoUrl(settings.url)
+                  : null;
+
+              const chapterNumber = String(index + 7).padStart(2, "0");
+
+              return (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className={`maison2-extra maison2-extra-${section.type}`}
+                  data-extra-section={section.type}
+                >
+                  <span
+                    className="maison2-extra-index"
+                    aria-hidden="true"
+                  >
+                    {chapterNumber}
+                  </span>
+
+                  <header className="maison2-extra-heading">
+                    <span className="maison2-extra-overline">
+                      INFORMATIONS
+                    </span>
+                    <h2>{section.title}</h2>
+                    {section.body && <p>{section.body}</p>}
+                  </header>
+
+                  <div className="maison2-extra-content">
+                    {section.type === "countdown" && (
+                      <div className="maison2-extra-countdown">
+                        {maisonCountdownParts.map(([value, label]) => (
+                          <div key={label} className="maison2-extra-time">
+                            <b>{value}</b>
+                            <span>{label}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {section.type === "dresscode" && (
+                      <div className="maison2-extra-dresscode">
+                        <span>PALETA EVENIMENTULUI</span>
+                        <div>
+                          {colors.map((color, colorIndex) => (
+                            <i
+                              key={`${color}-${colorIndex}`}
+                              style={{ backgroundColor: color }}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {section.type === "accommodation" && (
+                      <div className="maison2-extra-card">
+                        <small>CAZARE</small>
+                        <h3>
+                          {String(
+                            settings.hotel || "Hotel / Pensiune"
+                          )}
+                        </h3>
+                        <p>{String(settings.note || "")}</p>
+                      </div>
+                    )}
+
+                    {section.type === "transport" && (
+                      <div className="maison2-extra-routes">
+                        {[
+                          ["01", settings.outbound, settings.outboundNote],
+                          ["02", settings.return, settings.returnNote],
+                        ].map(([routeIndex, title, note]) => (
+                          <div
+                            key={String(routeIndex)}
+                            className="maison2-extra-route"
+                          >
+                            <span>{String(routeIndex)}</span>
+                            <div>
+                              <h3>{String(title || "")}</h3>
+                              <p>{String(note || "")}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {section.type === "faq" && (
+                      <div className="maison2-extra-faq">
+                        {[
+                          [settings.q1, settings.a1],
+                          [settings.q2, settings.a2],
+                        ].map(([question, answer], faqIndex) => (
+                          <article key={faqIndex}>
+                            <span>
+                              {String(faqIndex + 1).padStart(2, "0")}
+                            </span>
+                            <div>
+                              <h3>
+                                {String(question || "Întrebare")}
+                              </h3>
+                              <p>{String(answer || "")}</p>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    )}
+
+                    {section.type === "video" && (
+                      <div className="maison2-extra-video">
+                        {videoEmbed ? (
+                          <iframe
+                            src={videoEmbed}
+                            title={section.title || "Video"}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        ) : (
+                          <div>
+                            <span>PLAY</span>
+                            <small>Adaugă un link YouTube sau Vimeo</small>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {section.type === "quote" && (
+                      <blockquote className="maison2-extra-quote">
+                        <span aria-hidden="true">“</span>
+                        <p>
+                          {String(
+                            settings.quote ||
+                              "Iubirea nu va pieri niciodată."
+                          )}
+                        </p>
+                        {String(settings.author || "") && (
+                          <cite>{String(settings.author)}</cite>
+                        )}
+                      </blockquote>
+                    )}
+
+                    {section.type === "contacts" && (
+                      <div className="maison2-extra-contacts">
+                        {[
+                          [settings.name1, settings.phone1],
+                          [settings.name2, settings.phone2],
+                        ].map(([name, phone], contactIndex) => {
+                          const phoneValue = String(phone || "").trim();
+
+                          return (
+                            <a
+                              key={contactIndex}
+                              href={
+                                phoneValue
+                                  ? `tel:${phoneValue.replace(/\s+/g, "")}`
+                                  : undefined
+                              }
+                              onClick={(event) => {
+                                if (builderMode) {
+                                  event.preventDefault();
+                                }
+                              }}
+                            >
+                              <span>
+                                {String(contactIndex + 1).padStart(2, "0")}
+                              </span>
+                              <div>
+                                <h3>
+                                  {String(
+                                    name || "Persoană de contact"
+                                  )}
+                                </h3>
+                                <p>{phoneValue}</p>
+                              </div>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <footer
+                    className="maison2-extra-footer"
+                    aria-hidden="true"
+                  >
+                    <span>{names.full}</span>
+                    <b>◇</b>
+                    <span>{weddingDate}</span>
+                  </footer>
+                </section>
+              );
+            })}
+          </div>
+        )}
+
+        <section className="maison2-finale">
+          <div
+            className="maison2-finale-word"
+            aria-hidden="true"
+          >
+            MERCI
+          </div>
+
+          <div className="maison2-finale-inner">
+            <span className="maison2-finale-overline">
+              ÉPILOGUE
+            </span>
+
+            <div
+              className="maison2-finale-seal"
+              aria-hidden="true"
+            >
+              <span>{monogram}</span>
+            </div>
+
+            <h2>{names.full}</h2>
+            <p className="maison2-finale-date">{weddingDate}</p>
+
+            <div
+              className="maison2-finale-rule"
+              aria-hidden="true"
+            >
+              <span />
+              <b>◇</b>
+              <span />
+            </div>
+
+            <p className="maison2-finale-copy">
+              Vă așteptăm să scriem împreună următoarea
+              pagină a poveștii noastre.
+            </p>
+
+            <span
+              className="maison2-finale-signature"
+              aria-hidden="true"
+            >
+              À bientôt
+            </span>
+          </div>
+
+          {maisonShowBranding && (
+            <footer className="maison2-branding">
+              <span>CREAT CU</span>
+              <b>
+                VELORA<i>.</i>
+              </b>
+            </footer>
+          )}
+        </section>
 
         {maisonPortalReady && slug
           ? createPortal(

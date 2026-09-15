@@ -5761,4 +5761,694 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
 }
 
 
+
+/* ==========================================================
+   VELORA MAISON STORY REBUILD — FINALE V1
+   Native Extras + Epilogue. No Classic visual handoff.
+   ========================================================== */
+
+.maison2-extras{position:relative}
+
+.maison2-extra{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(108px,11vw,170px) clamp(28px,7vw,112px) clamp(104px,11vw,164px);
+  color:#342d25;
+  background:
+    radial-gradient(circle at 12% 12%,rgba(166,130,82,.07),transparent 26%),
+    linear-gradient(180deg,#f7f1e8,#eee4d7);
+  border-top:1px solid rgba(138,106,66,.14);
+}
+
+.maison2-extra:nth-child(even){
+  background:
+    radial-gradient(circle at 85% 20%,rgba(166,130,82,.065),transparent 26%),
+    linear-gradient(180deg,#eee4d7,#f7f1e8);
+}
+
+.maison2-extra::before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  pointer-events:none;
+  border:1px solid rgba(147,115,74,.13);
+}
+
+.maison2-extra-index{
+  position:absolute;
+  top:35px;
+  right:clamp(28px,5vw,70px);
+  color:rgba(132,99,59,.09);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(100px,14vw,200px);
+  font-weight:500;
+  line-height:.8;
+}
+
+.maison2-extra-heading{
+  position:relative;
+  z-index:2;
+  width:min(760px,100%);
+  margin:0 auto;
+  text-align:center;
+}
+
+.maison2-extra-overline{
+  display:block;
+  color:#9b7d55;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.32em;
+}
+
+.maison2-extra-heading>h2{
+  margin:20px 0 0;
+  color:#342d25;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(50px,6vw,82px);
+  font-weight:500;
+  line-height:.93;
+  letter-spacing:-.04em;
+}
+
+.maison2-extra-heading>p{
+  width:min(520px,100%);
+  margin:21px auto 0;
+  color:#7e7061;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:10px;
+  line-height:1.85;
+}
+
+.maison2-extra-content{
+  position:relative;
+  z-index:2;
+  width:min(840px,100%);
+  margin:48px auto 0;
+}
+
+.maison2-extra-countdown{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  width:min(640px,100%);
+  margin:0 auto;
+}
+
+.maison2-extra-time{
+  padding:28px 14px 24px;
+  text-align:center;
+  border:1px solid rgba(141,108,67,.22);
+  background:rgba(255,252,247,.48);
+}
+
+.maison2-extra-time>b{
+  display:block;
+  color:#3b3329;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(44px,5vw,66px);
+  font-weight:500;
+  line-height:.9;
+}
+
+.maison2-extra-time>span{
+  display:block;
+  margin-top:11px;
+  color:#9b7c54;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.22em;
+}
+
+.maison2-extra-dresscode{
+  width:min(620px,100%);
+  margin:0 auto;
+  text-align:center;
+}
+
+.maison2-extra-dresscode>span{
+  color:#9c805b;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.22em;
+}
+
+.maison2-extra-dresscode>div{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:18px;
+  margin-top:26px;
+}
+
+.maison2-extra-dresscode i{
+  width:62px;
+  height:62px;
+  border:7px solid rgba(255,255,255,.75);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 1px rgba(81,63,42,.14),
+    0 10px 25px rgba(72,53,34,.10);
+}
+
+.maison2-extra-card{
+  width:min(560px,100%);
+  margin:0 auto;
+  padding:37px 39px;
+  text-align:left;
+  border:1px solid rgba(140,108,68,.20);
+  background:rgba(255,252,247,.55);
+}
+
+.maison2-extra-card>h3{
+  margin:12px 0 0;
+  color:#382f27;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:34px;
+  font-weight:500;
+}
+
+.maison2-extra-card>p{
+  margin:10px 0 0;
+  color:#7f7162;
+  font-size:10px;
+  line-height:1.75;
+}
+
+.maison2-extra-routes,
+.maison2-extra-faq{
+  display:grid;
+  gap:12px;
+  width:min(680px,100%);
+  margin:0 auto;
+}
+
+.maison2-extra-route,
+.maison2-extra-faq>article{
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  gap:19px;
+  align-items:start;
+  padding:23px 25px;
+  border:1px solid rgba(141,109,69,.18);
+  background:rgba(255,252,247,.45);
+}
+
+.maison2-extra-route>span,
+.maison2-extra-faq>article>span{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:1px solid rgba(151,119,77,.25);
+  border-radius:50%;
+  color:#987a53;
+  font-size:7px;
+  font-weight:800;
+}
+
+.maison2-extra-route h3,
+.maison2-extra-faq h3{
+  margin:0;
+  color:#3b3229;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:24px;
+  font-weight:500;
+}
+
+.maison2-extra-route p,
+.maison2-extra-faq p{
+  margin:7px 0 0;
+  color:#827365;
+  font-size:9px;
+  line-height:1.7;
+}
+
+.maison2-extra-video{
+  overflow:hidden;
+  width:min(760px,100%);
+  aspect-ratio:16/9;
+  margin:0 auto;
+  border:1px solid rgba(177,144,99,.23);
+  background:#171512;
+  box-shadow:0 22px 54px rgba(70,50,30,.13);
+}
+
+.maison2-extra-video iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.maison2-extra-video>div{
+  display:grid;
+  place-items:center;
+  align-content:center;
+  width:100%;
+  height:100%;
+  color:#d1b68e;
+}
+
+.maison2-extra-video>div>span{
+  display:grid;
+  place-items:center;
+  width:72px;
+  height:72px;
+  border:1px solid rgba(209,182,142,.38);
+  border-radius:50%;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+
+.maison2-extra-video>div>small{
+  margin-top:14px;
+  color:#82786b;
+  font-size:8px;
+}
+
+.maison2-extra-quote{
+  width:min(720px,100%);
+  margin:0 auto;
+  text-align:center;
+}
+
+.maison2-extra-quote>span{
+  display:block;
+  height:62px;
+  color:rgba(142,108,65,.18);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:130px;
+  line-height:.65;
+}
+
+.maison2-extra-quote>p{
+  margin:16px 0 0;
+  color:#3a3128;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(30px,4vw,51px);
+  font-weight:500;
+  font-style:italic;
+  line-height:1.08;
+}
+
+.maison2-extra-quote>cite{
+  display:block;
+  margin-top:21px;
+  color:#957752;
+  font-size:8px;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.maison2-extra-contacts{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  width:min(680px,100%);
+  margin:0 auto;
+}
+
+.maison2-extra-contacts>a{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:16px;
+  align-items:center;
+  padding:22px;
+  color:#3c332a;
+  text-decoration:none;
+  border:1px solid rgba(141,109,69,.19);
+  background:rgba(255,252,247,.49);
+}
+
+.maison2-extra-contacts h3{
+  margin:0;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:24px;
+  font-weight:500;
+}
+
+.maison2-extra-contacts p{
+  margin:4px 0 0;
+  color:#827365;
+  font-size:9px;
+}
+
+.maison2-extra-footer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  margin-top:58px;
+  color:#9a8977;
+  font-size:6px;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+.maison2-finale{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:min(920px,100svh);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(120px,13vw,200px) clamp(24px,7vw,100px) 0;
+  color:#efe4d4;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(181,145,94,.13),transparent 27%),
+    linear-gradient(155deg,#2a2621,#151412 59%,#201c18);
+}
+
+.maison2-finale::before{
+  content:"";
+  position:absolute;
+  inset:22px;
+  z-index:-1;
+  border:1px solid rgba(196,164,117,.14);
+  pointer-events:none;
+}
+
+.maison2-finale-word{
+  position:absolute;
+  left:50%;
+  top:49%;
+  z-index:-1;
+  color:rgba(226,203,169,.035);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(150px,27vw,420px);
+  font-weight:500;
+  letter-spacing:-.08em;
+  line-height:.7;
+  transform:translate(-50%,-50%);
+  white-space:nowrap;
+}
+
+.maison2-finale-inner{
+  position:relative;
+  z-index:2;
+  width:min(720px,100%);
+  margin:auto 0;
+}
+
+.maison2-finale-overline{
+  color:#b99a70;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.35em;
+}
+
+.maison2-finale-seal{
+  display:grid;
+  place-items:center;
+  width:92px;
+  height:92px;
+  margin:32px auto 0;
+  border:1px solid rgba(193,160,115,.34);
+  border-radius:50%;
+}
+
+.maison2-finale-seal>span{
+  display:grid;
+  place-items:center;
+  width:66px;
+  height:66px;
+  border:1px solid rgba(193,160,115,.20);
+  border-radius:50%;
+  color:#c4a579;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:24px;
+  font-weight:600;
+}
+
+.maison2-finale-inner>h2{
+  margin:35px 0 0;
+  color:#f3e8d8;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(58px,7vw,98px);
+  font-weight:500;
+  line-height:.88;
+  letter-spacing:-.045em;
+}
+
+.maison2-finale-date{
+  margin:22px 0 0;
+  color:#ac9d8a;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.21em;
+  text-transform:uppercase;
+}
+
+.maison2-finale-rule{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:15px;
+  width:min(280px,70%);
+  margin:32px auto 0;
+}
+
+.maison2-finale-rule>span{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(184,151,106,.38));
+}
+
+.maison2-finale-rule>span:last-child{
+  background:linear-gradient(90deg,rgba(184,151,106,.38),transparent);
+}
+
+.maison2-finale-copy{
+  width:min(440px,100%);
+  margin:31px auto 0;
+  color:#9d9285;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(18px,2vw,23px);
+  font-style:italic;
+  line-height:1.55;
+}
+
+.maison2-finale-signature{
+  display:block;
+  margin-top:33px;
+  color:#b59870;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:20px;
+  font-style:italic;
+}
+
+.maison2-branding{
+  position:relative;
+  z-index:2;
+  width:100%;
+  margin-top:auto;
+  padding:27px 20px 30px;
+  border-top:1px solid rgba(255,255,255,.055);
+  color:#756d64;
+}
+
+.maison2-branding>span{
+  font-size:6px;
+  font-weight:800;
+  letter-spacing:.19em;
+}
+
+.maison2-branding>b{
+  margin-left:9px;
+  color:#d8c5aa;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:18px;
+  font-weight:600;
+}
+
+.maison2-branding i{
+  color:#b18c5d;
+  font-style:normal;
+}
+
+.maison2-root.is-builder-preview .maison2-extra-video iframe,
+.maison2-root.is-builder-preview .maison2-extra-contacts a{
+  pointer-events:none;
+}
+
+@media(max-width:900px){
+  .maison2-extra{
+    padding-left:40px;
+    padding-right:40px;
+  }
+
+  .maison2-finale{
+    min-height:820px;
+  }
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra{
+  padding:96px 42px 106px;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-finale{
+  min-height:820px;
+  padding-left:42px;
+  padding-right:42px;
+}
+
+@media(max-width:720px){
+  .maison2-extra{
+    padding:84px 18px 94px;
+  }
+
+  .maison2-extra::before{
+    inset:10px;
+  }
+
+  .maison2-extra-index{
+    top:28px;
+    right:13px;
+    font-size:94px;
+  }
+
+  .maison2-extra-heading>h2{
+    margin-top:17px;
+    font-size:clamp(44px,13vw,59px);
+  }
+
+  .maison2-extra-heading>p{
+    margin-top:18px;
+    font-size:9px;
+  }
+
+  .maison2-extra-content{
+    margin-top:37px;
+  }
+
+  .maison2-extra-countdown{
+    gap:7px;
+  }
+
+  .maison2-extra-time{
+    padding:20px 7px 18px;
+  }
+
+  .maison2-extra-time>b{
+    font-size:38px;
+  }
+
+  .maison2-extra-time>span{
+    font-size:5px;
+    letter-spacing:.13em;
+  }
+
+  .maison2-extra-dresscode i{
+    width:49px;
+    height:49px;
+    border-width:5px;
+  }
+
+  .maison2-extra-card{
+    padding:27px 23px;
+  }
+
+  .maison2-extra-route,
+  .maison2-extra-faq>article{
+    grid-template-columns:38px minmax(0,1fr);
+    gap:13px;
+    padding:18px 16px;
+  }
+
+  .maison2-extra-contacts{
+    grid-template-columns:1fr;
+  }
+
+  .maison2-extra-quote>p{
+    font-size:32px;
+  }
+
+  .maison2-finale{
+    min-height:760px;
+    padding:94px 18px 0;
+  }
+
+  .maison2-finale::before{
+    inset:10px;
+  }
+
+  .maison2-finale-word{
+    font-size:145px;
+    writing-mode:vertical-rl;
+  }
+
+  .maison2-finale-seal{
+    width:80px;
+    height:80px;
+  }
+
+  .maison2-finale-seal>span{
+    width:58px;
+    height:58px;
+    font-size:21px;
+  }
+
+  .maison2-finale-inner>h2{
+    font-size:clamp(50px,15vw,68px);
+  }
+
+  .maison2-finale-copy{
+    font-size:18px;
+  }
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:84px 18px 94px!important;
+  overflow:hidden!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra-heading,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra-content{
+  width:100%!important;
+  max-width:100%!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra-contacts{
+  grid-template-columns:1fr!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-finale{
+  width:100%!important;
+  max-width:100%!important;
+  min-height:760px;
+  padding:94px 18px 0!important;
+  overflow:hidden!important;
+}
+
+@media(max-width:390px){
+  .maison2-extra{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  .maison2-extra-heading>h2{
+    font-size:42px;
+  }
+
+  .maison2-extra-time>b{
+    font-size:34px;
+  }
+
+  .maison2-finale-inner>h2{
+    font-size:48px;
+  }
+}
+
+
 `;
