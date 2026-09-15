@@ -2020,4 +2020,384 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
 }
 
 
+
+/* ==========================================================
+   VELORA MAISON RESPONSIVE PARITY — STORY + SCHEDULE V1
+
+   LIVE/public responsiveness continues to use the existing media queries.
+   Builder device previews run inside a desktop browser, so viewport-based
+   media queries do not represent the emulated device width. These explicit
+   device classes mirror the tablet/mobile layouts when forcedDevice is used.
+   ========================================================== */
+
+.maison2-story,
+.maison2-schedule,
+.maison2-story *,
+.maison2-schedule *{
+  min-width:0;
+}
+
+.maison2-story img,
+.maison2-schedule img{
+  max-width:100%;
+}
+
+.maison2-story-copy,
+.maison2-story-portrait,
+.maison2-schedule-intro,
+.maison2-schedule-program,
+.maison2-schedule-event{
+  overflow-wrap:anywhere;
+}
+
+/* ---------- TABLET PREVIEW PARITY ---------- */
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story{
+  padding-left:clamp(28px,5vw,52px);
+  padding-right:clamp(28px,5vw,52px);
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-layout{
+  grid-template-columns:1fr;
+  gap:58px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-copy{
+  max-width:680px;
+  margin:0 auto;
+  padding-left:0;
+  text-align:center;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-index{
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-divider{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-signature{
+  justify-content:center;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-portrait{
+  width:min(100%,520px);
+  margin:0 auto;
+  transform:rotate(.55deg);
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule{
+  padding-left:clamp(28px,5vw,52px);
+  padding-right:clamp(28px,5vw,52px);
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-layout{
+  grid-template-columns:1fr;
+  gap:68px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-intro{
+  max-width:680px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-index{
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-intro h2,
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-intro>p{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-divider{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-signature{
+  justify-content:center;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-program{
+  width:min(720px,100%);
+  margin:0 auto;
+}
+
+/* ---------- MOBILE PREVIEW PARITY ---------- */
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story{
+  padding:clamp(70px,18vw,92px) 22px clamp(82px,20vw,108px);
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story::before{
+  inset:10px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-ornament{
+  width:170px;
+  opacity:.20;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-ornament-left{
+  left:-112px;
+  top:116px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-ornament-right{
+  right:-118px;
+  bottom:92px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-announcement{
+  width:100%;
+  margin-bottom:72px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-announcement h2{
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+  font-size:clamp(48px,16vw,68px);
+  line-height:.88;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-announcement h2 i{
+  margin:.03em 0;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-announcement-meta{
+  flex-direction:column;
+  gap:7px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-announcement-copy{
+  width:min(100%,420px);
+  font-size:18px;
+  line-height:1.55;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-layout{
+  grid-template-columns:1fr;
+  gap:52px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-copy{
+  max-width:100%;
+  margin:0 auto;
+  padding-left:0;
+  text-align:center;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-index{
+  top:-44px;
+  left:50%;
+  font-size:112px;
+  transform:translateX(-50%);
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-overline{
+  margin-bottom:17px;
+  font-size:8px;
+  letter-spacing:.28em;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-copy h3{
+  font-size:clamp(46px,14vw,64px);
+  line-height:.94;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-divider{
+  margin:24px auto 25px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-copy>p{
+  font-size:18px;
+  line-height:1.62;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-signature{
+  justify-content:center;
+  margin-top:30px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-portrait{
+  width:100%;
+  max-width:430px;
+  margin:0 auto;
+  padding:14px;
+  transform:rotate(.35deg);
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-portrait img,
+.maison2-root.is-builder-preview.device-mobile .maison2-story-placeholder{
+  height:calc(100% - 52px);
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-portrait figcaption{
+  min-height:52px;
+  padding-top:12px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-portrait figcaption span{
+  font-size:15px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-portrait figcaption small{
+  font-size:7px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule{
+  padding:clamp(82px,19vw,108px) 22px clamp(96px,22vw,124px);
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule::before{
+  inset:10px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-ornament{
+  width:190px;
+  right:-108px;
+  top:52px;
+  opacity:.72;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-layout{
+  grid-template-columns:1fr;
+  gap:58px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-intro{
+  max-width:100%;
+  margin:0 auto;
+  padding-top:18px;
+  text-align:center;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-index{
+  top:-62px;
+  left:50%;
+  font-size:118px;
+  transform:translateX(-50%);
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-overline{
+  font-size:8px;
+  letter-spacing:.30em;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-intro h2{
+  max-width:100%;
+  margin:18px auto 0;
+  font-size:clamp(46px,14vw,66px);
+  line-height:.92;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-divider{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-intro>p{
+  max-width:380px;
+  margin-left:auto;
+  margin-right:auto;
+  font-size:18px;
+  line-height:1.58;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-signature{
+  justify-content:center;
+  margin-top:32px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-program{
+  width:100%;
+  margin:0 auto;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-item{
+  grid-template-columns:66px 18px minmax(0,1fr);
+  min-height:102px;
+  padding:19px 0 22px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-item time{
+  padding-top:3px;
+  font-size:20px;
+  white-space:nowrap;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-event{
+  padding-left:11px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-event>span{
+  margin-bottom:6px;
+  font-size:7px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-event h3{
+  font-size:23px;
+  line-height:1.06;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-event p{
+  margin-top:7px;
+  font-size:10px;
+  line-height:1.55;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-rail span{
+  top:6px;
+  width:7px;
+  height:7px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-rail::before{
+  top:13px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-closing{
+  margin-top:30px;
+  gap:10px;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-closing b{
+  font-size:7px;
+  letter-spacing:.14em;
+  white-space:nowrap;
+}
+
+@media(max-width:390px){
+  .maison2-story,
+  .maison2-schedule{
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  .maison2-schedule-item{
+    grid-template-columns:58px 16px minmax(0,1fr);
+  }
+
+  .maison2-schedule-item time{
+    font-size:18px;
+  }
+
+  .maison2-schedule-event{
+    padding-left:9px;
+  }
+
+  .maison2-schedule-event h3{
+    font-size:21px;
+  }
+}
+
+
 `;
