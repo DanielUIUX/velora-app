@@ -2400,4 +2400,330 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
 }
 
 
+
+/* ==========================================================
+   VELORA MAISON BUILDER FIT + LABEL CLEANUP V1.1
+
+   The public invitation already has the correct wide composition.
+   Builder desktop/tablet use a narrower working canvas, so their
+   internal layout must adapt explicitly instead of squeezing
+   desktop typography until words break.
+   ========================================================== */
+
+.maison2-root.is-builder-preview{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+.maison2-root.is-builder-preview .maison2-story,
+.maison2-root.is-builder-preview .maison2-schedule{
+  box-sizing:border-box;
+}
+
+.maison2-root.is-builder-preview .maison2-story *,
+.maison2-root.is-builder-preview .maison2-schedule *{
+  box-sizing:border-box;
+  min-width:0;
+}
+
+/* Theme identity is visual, not a visible product label. */
+.maison2-root .maison2-section-bridge{
+  grid-template-columns:1fr auto 1fr;
+}
+
+.maison2-root .maison2-section-bridge b{
+  font-size:11px;
+  line-height:1;
+  letter-spacing:0;
+}
+
+/* ==========================================================
+   DESKTOP BUILDER
+   ========================================================== */
+
+.maison2-root.is-builder-preview.device-desktop .maison2-story{
+  padding:
+    clamp(72px,7vw,98px)
+    clamp(24px,4vw,48px)
+    clamp(86px,8vw,116px);
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-announcement{
+  width:min(680px,100%);
+  margin-bottom:72px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-announcement h2{
+  font-size:clamp(44px,5.2vw,66px);
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-announcement-copy{
+  width:min(500px,100%);
+  font-size:18px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-story-layout{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(26px,4vw,46px);
+  width:100%;
+  max-width:100%;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-story-copy{
+  max-width:none;
+  padding-left:0;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-story-index{
+  top:-38px;
+  left:-4px;
+  font-size:92px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-story-copy h3{
+  font-size:clamp(38px,4.1vw,54px);
+  line-height:.98;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-story-copy>p{
+  font-size:17px;
+  line-height:1.6;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-story-portrait{
+  width:min(100%,360px);
+  max-width:360px;
+  margin-left:auto;
+  padding:14px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule{
+  padding:
+    clamp(76px,7vw,104px)
+    clamp(24px,4vw,48px)
+    clamp(88px,8vw,118px);
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-layout{
+  grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);
+  gap:clamp(28px,4vw,50px);
+  width:100%;
+  max-width:100%;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-intro{
+  max-width:none;
+  padding-top:12px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-index{
+  top:-50px;
+  left:-6px;
+  font-size:100px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-intro h2{
+  max-width:100%;
+  font-size:clamp(38px,4.3vw,56px);
+  line-height:.94;
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-intro>p{
+  font-size:17px;
+  line-height:1.55;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-signature{
+  margin-top:28px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-item{
+  grid-template-columns:58px 18px minmax(0,1fr);
+  min-height:90px;
+  padding:15px 0 18px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-item time{
+  padding-top:2px;
+  font-size:20px;
+  white-space:nowrap;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-event{
+  padding-left:10px;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-event h3{
+  font-size:clamp(20px,2.4vw,27px);
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-desktop .maison2-schedule-event p{
+  font-size:10px;
+  line-height:1.5;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+
+/* ==========================================================
+   TABLET BUILDER
+   ========================================================== */
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story,
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule{
+  overflow:hidden;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story{
+  padding-top:82px;
+  padding-bottom:96px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:48px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-copy{
+  width:100%;
+  max-width:620px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-copy h3{
+  font-size:clamp(42px,7vw,60px);
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-copy>p{
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-story-portrait{
+  width:min(100%,440px);
+  max-width:440px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule{
+  padding-top:88px;
+  padding-bottom:104px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:52px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-intro{
+  width:100%;
+  max-width:620px;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-intro h2{
+  font-size:clamp(44px,7vw,62px);
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-intro>p{
+  overflow-wrap:normal;
+  word-break:normal;
+  hyphens:none;
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-program{
+  width:min(100%,660px);
+}
+
+.maison2-root.is-builder-preview.device-tablet .maison2-schedule-item{
+  grid-template-columns:76px 22px minmax(0,1fr);
+}
+
+/* ==========================================================
+   MOBILE BUILDER
+   ========================================================== */
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-layout,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-layout{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-copy,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-intro,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-program{
+  width:100%!important;
+  max-width:100%!important;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-story-copy h3,
+.maison2-root.is-builder-preview.device-mobile .maison2-story-copy>p,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-intro h2,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-intro>p,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-event h3,
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-event p{
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  hyphens:none!important;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-item{
+  display:grid!important;
+  grid-template-columns:62px 18px minmax(0,1fr)!important;
+  width:100%!important;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-item time{
+  white-space:nowrap;
+}
+
+.maison2-root.is-builder-preview.device-mobile .maison2-schedule-event{
+  min-width:0!important;
+}
+
+/* Real public invitation narrow-phone safeguard. */
+@media(max-width:480px){
+  .maison2-story-copy h3,
+  .maison2-story-copy>p,
+  .maison2-schedule-intro h2,
+  .maison2-schedule-intro>p,
+  .maison2-schedule-event h3,
+  .maison2-schedule-event p{
+    overflow-wrap:normal;
+    word-break:normal;
+    hyphens:none;
+  }
+
+  .maison2-schedule-item{
+    grid-template-columns:62px 18px minmax(0,1fr);
+  }
+}
+
+
 `;

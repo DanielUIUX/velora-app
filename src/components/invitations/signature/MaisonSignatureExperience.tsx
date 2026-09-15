@@ -557,7 +557,7 @@ export default function MaisonSignatureExperience(
               </button>
 
               <div>
-                <span>MAISON SOUNDTRACK</span>
+                <span>SOUNDTRACK</span>
                 <b>{configuredMusicTrack.title}</b>
                 <small>
                   {!playableMusicTrack
@@ -652,7 +652,7 @@ export default function MaisonSignatureExperience(
           aria-hidden="true"
         >
           <span />
-          <b>VELORA MAISON</b>
+          <b aria-hidden="true">◇</b>
           <span />
         </div>
 
@@ -733,7 +733,7 @@ export default function MaisonSignatureExperience(
                   aria-hidden="true"
                 >
                   <span>{monogram}</span>
-                  <small>MAISON · VELORA</small>
+
                 </div>
               </div>
 
@@ -802,7 +802,7 @@ export default function MaisonSignatureExperience(
 
                 <div className="maison2-schedule-signature" aria-hidden="true">
                   <span>{monogram}</span>
-                  <small>THE WEDDING DAY · MAISON</small>
+                  <small>THE WEDDING DAY</small>
                 </div>
               </header>
 
@@ -831,7 +831,7 @@ export default function MaisonSignatureExperience(
 
                 <div className="maison2-schedule-closing" aria-hidden="true">
                   <span />
-                  <b>MAISON · VELORA</b>
+                  <b aria-hidden="true">◇</b>
                   <span />
                 </div>
               </div>
