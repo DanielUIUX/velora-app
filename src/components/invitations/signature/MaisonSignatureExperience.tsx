@@ -200,6 +200,12 @@ export default function MaisonSignatureExperience(
    */
   const story = document.sections.story;
   const schedule = document.sections.schedule;
+  const gallery = document.sections.gallery as typeof document.sections.gallery & {
+    images?: string[];
+    mode?: "grid" | "slider" | "masonry";
+    ratio?: "original" | "square" | "portrait" | "landscape";
+    lightbox?: boolean;
+  };
 
   const resolveMediaSource = useMemo(
     () => createPublicInvitationMediaResolver(mediaAssets),
@@ -210,6 +216,45 @@ export default function MaisonSignatureExperience(
     () => resolveMediaSource(story.image),
     [resolveMediaSource, story.image]
   );
+
+  const galleryMediaRefs = useMemo(
+    () =>
+      Array.isArray(gallery.images)
+        ? gallery.images.filter(
+            (value): value is string =>
+              typeof value === "string" && value.trim().length > 0
+          )
+        : [],
+    [gallery.images]
+  );
+
+  const gallerySources = useMemo(
+    () =>
+      galleryMediaRefs
+        .map(resolveMediaSource)
+        .filter((value): value is string => Boolean(value)),
+    [galleryMediaRefs, resolveMediaSource]
+  );
+
+  const galleryMode =
+    gallery.mode || "grid";
+  const galleryRatio =
+    gallery.ratio || "portrait";
+  const galleryGap =
+    gallery.gap === "small"
+      ? "small"
+      : gallery.gap === "large"
+        ? "large"
+        : "medium";
+  const galleryLayout = Math.max(
+    2,
+    Math.min(4, Number(gallery.layout) || 3)
+  );
+
+  const gallerySliderRef =
+    useRef<HTMLDivElement | null>(null);
+  const [galleryLightboxIndex, setGalleryLightboxIndex] =
+    useState<number | null>(null);
 
   /*
    * Classic remains the temporary runtime for later sections only.
@@ -227,6 +272,10 @@ export default function MaisonSignatureExperience(
         },
         schedule: {
           ...document.sections.schedule,
+          enabled: false,
+        },
+        gallery: {
+          ...document.sections.gallery,
           enabled: false,
         },
       },
@@ -839,10 +888,151 @@ export default function MaisonSignatureExperience(
           </section>
         )}
 
+        {/* VELORA MAISON STORY REBUILD — CHAPTER III GALLERY V1 */}
+        {gallery.enabled && (
+          <section
+            id="gallery"
+            data-builder-section="gallery"
+            data-gallery-mode={galleryMode}
+            data-gallery-ratio={galleryRatio}
+            data-gallery-gap={galleryGap}
+            data-gallery-layout={galleryLayout}
+            className="maison2-gallery"
+          >
+            <div className="maison2-gallery-orbit" aria-hidden="true">
+              <span />
+              <span />
+            </div>
+
+            <header className="maison2-gallery-heading">
+              <span className="maison2-gallery-index" aria-hidden="true">
+                III
+              </span>
+              <span className="maison2-gallery-overline">
+                LES IMAGES
+              </span>
+              <h2>{gallery.title}</h2>
+              {gallery.description && (
+                <p>{gallery.description}</p>
+              )}
+              <div
+                className="maison2-gallery-heading-rule"
+                aria-hidden="true"
+              >
+                <span />
+                <b>◇</b>
+                <span />
+              </div>
+            </header>
+
+            <div className="maison2-gallery-stage">
+              {galleryMode === "slider" && gallerySources.length > 1 && (
+                <div className="maison2-gallery-controls">
+                  <button
+                    type="button"
+                    aria-label="Fotografia anterioară"
+                    onClick={() =>
+                      gallerySliderRef.current?.scrollBy({
+                        left: -Math.max(
+                          260,
+                          gallerySliderRef.current.clientWidth * 0.78
+                        ),
+                        behavior: "smooth",
+                      })
+                    }
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Fotografia următoare"
+                    onClick={() =>
+                      gallerySliderRef.current?.scrollBy({
+                        left: Math.max(
+                          260,
+                          gallerySliderRef.current.clientWidth * 0.78
+                        ),
+                        behavior: "smooth",
+                      })
+                    }
+                  >
+                    →
+                  </button>
+                </div>
+              )}
+
+              <div
+                ref={galleryMode === "slider" ? gallerySliderRef : undefined}
+                className="maison2-gallery-spread"
+              >
+                {(gallerySources.length > 0
+                  ? gallerySources
+                  : Array.from({ length: 5 }, (_, index) => `placeholder-${index}`)
+                ).map((source, index) => {
+                  const real = gallerySources.length > 0;
+
+                  return (
+                    <button
+                      type="button"
+                      key={`${real ? "media" : "placeholder"}-${index}`}
+                      className={`maison2-gallery-photo maison2-gallery-photo-${(index % 6) + 1}`}
+                      onClick={() => {
+                        if (
+                          !builderMode &&
+                          real &&
+                          gallery.lightbox !== false
+                        ) {
+                          setGalleryLightboxIndex(index);
+                        }
+                      }}
+                      disabled={!real || builderMode}
+                      aria-label={
+                        real
+                          ? `Deschide fotografia ${index + 1}`
+                          : `Spațiu fotografie ${index + 1}`
+                      }
+                    >
+                      {real ? (
+                        <img
+                          src={source}
+                          alt={`Galerie ${index + 1}`}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="maison2-gallery-placeholder">
+                          <b>{String(index + 1).padStart(2, "0")}</b>
+                          <small>PHOTOGRAPHIE</small>
+                        </span>
+                      )}
+
+                      <span
+                        className="maison2-gallery-photo-number"
+                        aria-hidden="true"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                className="maison2-gallery-caption"
+                aria-hidden="true"
+              >
+                <span>{weddingDate}</span>
+                <b>{monogram}</b>
+                <span>{gallerySources.length || 5} PHOTOGRAPHIES</span>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/*
          * VELORA MAISON STORY REBUILD:
-         * Classic handoff now begins after native Maison Story + Schedule.
-         * Gallery / Location / RSVP / Guestbook remain functional
+         * Classic handoff now begins after native Maison
+         * Story + Schedule + Gallery.
+         * Location / RSVP / Guestbook remain functional
          * until their own Maison rebuild steps.
          */}
         <div
@@ -855,6 +1045,76 @@ export default function MaisonSignatureExperience(
             document={classicHandoffDocument}
           />
         </div>
+
+        {galleryLightboxIndex !== null &&
+          gallerySources[galleryLightboxIndex] && (
+            <div
+              className="maison2-gallery-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Fotografie galerie"
+              onClick={() => setGalleryLightboxIndex(null)}
+            >
+              <button
+                type="button"
+                className="maison2-gallery-lightbox-close"
+                aria-label="Închide"
+                onClick={() => setGalleryLightboxIndex(null)}
+              >
+                ×
+              </button>
+
+              {gallerySources.length > 1 && (
+                <button
+                  type="button"
+                  className="maison2-gallery-lightbox-prev"
+                  aria-label="Anterior"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setGalleryLightboxIndex((current) =>
+                      current === null
+                        ? 0
+                        : (current - 1 + gallerySources.length) %
+                          gallerySources.length
+                    );
+                  }}
+                >
+                  ←
+                </button>
+              )}
+
+              <figure onClick={(event) => event.stopPropagation()}>
+                <img
+                  src={gallerySources[galleryLightboxIndex]}
+                  alt={`Galerie ${galleryLightboxIndex + 1}`}
+                />
+                <figcaption>
+                  <span>
+                    {String(galleryLightboxIndex + 1).padStart(2, "0")}
+                  </span>
+                  <b>{names.full}</b>
+                </figcaption>
+              </figure>
+
+              {gallerySources.length > 1 && (
+                <button
+                  type="button"
+                  className="maison2-gallery-lightbox-next"
+                  aria-label="Următor"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setGalleryLightboxIndex((current) =>
+                      current === null
+                        ? 0
+                        : (current + 1) % gallerySources.length
+                    );
+                  }}
+                >
+                  →
+                </button>
+              )}
+            </div>
+          )}
       </main>
     </>
   );
