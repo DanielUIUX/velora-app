@@ -5081,4 +5081,684 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
 }
 
 
+
+/* ==========================================================
+   VELORA MAISON STORY REBUILD — CHAPTER VI GUESTBOOK V1
+   "Le Livre d’Or" — memory-book editorial chapter.
+   PC + tablet + mobile + forced-device parity.
+   ========================================================== */
+
+.maison2-guestbook{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(118px,12vw,186px) clamp(28px,7vw,112px) clamp(112px,12vw,178px);
+  color:#eee5d8;
+  background:
+    radial-gradient(circle at 76% 34%,rgba(173,138,90,.12),transparent 27%),
+    linear-gradient(145deg,#26231f 0%,#171614 54%,#211e1a 100%);
+  border-top:1px solid rgba(255,255,255,.055);
+  border-bottom:1px solid rgba(255,255,255,.055);
+}
+
+.maison2-guestbook::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  opacity:.16;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:9px 9px;
+}
+
+.maison2-guestbook::after{
+  content:"";
+  position:absolute;
+  right:-15%;
+  bottom:-38%;
+  width:58vw;
+  height:58vw;
+  z-index:-1;
+  pointer-events:none;
+  border:1px solid rgba(179,145,98,.11);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 54px rgba(179,145,98,.025),
+    0 0 0 108px rgba(179,145,98,.014);
+}
+
+.maison2-guestbook-number{
+  position:absolute;
+  top:clamp(54px,6vw,86px);
+  left:clamp(22px,4vw,58px);
+  color:rgba(232,215,190,.08);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(110px,15vw,220px);
+  font-weight:500;
+  line-height:.75;
+  pointer-events:none;
+  user-select:none;
+}
+
+.maison2-guestbook-layout{
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(390px,1.12fr);
+  align-items:center;
+  gap:clamp(56px,7vw,118px);
+  width:min(1180px,100%);
+  margin:0 auto;
+}
+
+.maison2-guestbook-copy{
+  position:relative;
+  z-index:2;
+  max-width:520px;
+}
+
+.maison2-guestbook-overline{
+  display:block;
+  color:#b69a72;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+}
+
+.maison2-guestbook-copy>h2{
+  max-width:560px;
+  margin:24px 0 0;
+  color:#f1e7d9;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(58px,6.8vw,92px);
+  font-weight:500;
+  line-height:.89;
+  letter-spacing:-.045em;
+}
+
+.maison2-guestbook-description{
+  max-width:465px;
+  margin:25px 0 0;
+  color:#aaa094;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:11px;
+  line-height:1.9;
+}
+
+.maison2-guestbook-rule{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:min(280px,76%);
+  margin-top:30px;
+  color:#ae9168;
+}
+
+.maison2-guestbook-rule>span{
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,rgba(181,150,106,.5),transparent);
+}
+
+.maison2-guestbook-rule>b{
+  font-size:11px;
+  font-weight:400;
+}
+
+.maison2-guestbook-state{
+  margin-top:39px;
+}
+
+.maison2-guestbook-badge{
+  display:inline-flex;
+  align-items:center;
+  min-height:25px;
+  padding:0 10px;
+  border:1px solid rgba(182,153,112,.32);
+  border-radius:999px;
+  color:#c6aa82;
+  background:rgba(182,153,112,.06);
+  font-family:Inter,system-ui,sans-serif;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+
+.maison2-guestbook-state>h3{
+  margin:17px 0 0;
+  color:#f1e7d9;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(26px,2.7vw,38px);
+  font-weight:500;
+  line-height:1;
+}
+
+.maison2-guestbook-state>p{
+  max-width:430px;
+  margin:13px 0 0;
+  color:#9e958a;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:10px;
+  line-height:1.75;
+}
+
+.maison2-guestbook-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:17px;
+  min-height:48px;
+  margin-top:24px;
+  padding:0 21px;
+  border:1px solid #b39367;
+  border-radius:999px;
+  color:#191714;
+  background:#c2a174;
+  box-shadow:0 12px 30px rgba(0,0,0,.16);
+  font-family:Inter,system-ui,sans-serif;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-decoration:none;
+  transition:transform .24s ease,background .24s ease,box-shadow .24s ease;
+}
+
+.maison2-guestbook-button:hover:not(.is-disabled){
+  transform:translateY(-2px);
+  background:#ccb082;
+  box-shadow:0 15px 34px rgba(0,0,0,.21);
+}
+
+.maison2-guestbook-button.is-disabled{
+  pointer-events:none;
+  opacity:.48;
+}
+
+.maison2-guestbook-signature{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:38px;
+  color:#81776d;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:6px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+
+.maison2-guestbook-signature>b{
+  display:grid;
+  place-items:center;
+  width:31px;
+  height:31px;
+  border:1px solid rgba(183,153,112,.25);
+  border-radius:50%;
+  color:#b09369;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:10px;
+  font-weight:600;
+}
+
+.maison2-guestbook-object{
+  position:relative;
+  min-height:570px;
+}
+
+.maison2-guestbook-book{
+  position:absolute;
+  left:2%;
+  top:4%;
+  width:min(390px,66%);
+  aspect-ratio:.76;
+  transform:rotate(-6deg);
+  filter:drop-shadow(0 32px 34px rgba(0,0,0,.28));
+}
+
+.maison2-guestbook-book-spine{
+  position:absolute;
+  inset:0 auto 0 0;
+  width:14%;
+  z-index:2;
+  border-radius:8px 0 0 8px;
+  background:linear-gradient(90deg,#6e5b43 0%,#927554 35%,#5a4937 100%);
+  box-shadow:inset -1px 0 rgba(255,255,255,.11);
+}
+
+.maison2-guestbook-book-cover{
+  position:absolute;
+  inset:0 0 0 11%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:42px 30px;
+  border:1px solid rgba(218,192,152,.23);
+  border-radius:0 9px 9px 0;
+  color:#c4aa82;
+  background:
+    radial-gradient(circle at 55% 25%,rgba(255,255,255,.035),transparent 28%),
+    linear-gradient(145deg,#4b4237,#2d2923 68%,#3d362d);
+  box-shadow:
+    inset 0 0 0 9px rgba(255,255,255,.012),
+    inset 0 0 42px rgba(0,0,0,.26);
+}
+
+.maison2-guestbook-book-cover::before{
+  content:"";
+  position:absolute;
+  inset:17px;
+  border:1px solid rgba(198,169,126,.22);
+  pointer-events:none;
+}
+
+.maison2-guestbook-book-cover>small{
+  font-family:Inter,system-ui,sans-serif;
+  font-size:6px;
+  font-weight:800;
+  letter-spacing:.32em;
+}
+
+.maison2-guestbook-book-cover>span{
+  margin-top:47px;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:27px;
+  font-weight:500;
+  letter-spacing:.08em;
+}
+
+.maison2-guestbook-book-cover>strong{
+  margin-top:3px;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:54px;
+  font-weight:500;
+  line-height:.9;
+}
+
+.maison2-guestbook-book-cover>b{
+  display:grid;
+  place-items:center;
+  width:62px;
+  height:62px;
+  margin-top:31px;
+  border:1px solid rgba(198,169,126,.35);
+  border-radius:50%;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:18px;
+  font-weight:600;
+}
+
+.maison2-guestbook-book-cover>em{
+  margin-top:48px;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:6px;
+  font-style:normal;
+  font-weight:700;
+  letter-spacing:.18em;
+}
+
+.maison2-guestbook-qr-card{
+  position:absolute;
+  right:0;
+  bottom:0;
+  z-index:3;
+  width:min(270px,48%);
+  padding:25px 24px 21px;
+  border:1px solid rgba(183,153,112,.28);
+  color:#2d2923;
+  background:#eee6db;
+  box-shadow:0 24px 46px rgba(0,0,0,.27);
+  transform:rotate(5deg);
+}
+
+.maison2-guestbook-qr-index{
+  display:block;
+  color:#9d815d;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.17em;
+}
+
+.maison2-guestbook-qr{
+  width:100%;
+  margin-top:15px;
+  padding:10px;
+  background:#fff;
+  border:1px solid rgba(88,71,51,.10);
+}
+
+.maison2-guestbook-qr svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.maison2-guestbook-qr-placeholder{
+  width:100%;
+  aspect-ratio:1;
+  background:linear-gradient(90deg,#e8e2d9 25%,#f5f0e9 37%,#e8e2d9 63%);
+  background-size:400% 100%;
+  animation:maisonGuestbookQrPulse 1.4s ease infinite;
+}
+
+@keyframes maisonGuestbookQrPulse{
+  0%{background-position:100% 0}
+  100%{background-position:0 0}
+}
+
+.maison2-guestbook-qr-label{
+  display:block;
+  margin-top:15px;
+  color:#6e5b43;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:6px;
+  font-weight:900;
+  letter-spacing:.14em;
+  text-align:center;
+}
+
+.maison2-guestbook-qr-card>small{
+  display:block;
+  margin-top:7px;
+  color:#9a8d7c;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:11px;
+  font-style:italic;
+  text-align:center;
+}
+
+.maison2-guestbook-footer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  margin-top:72px;
+  color:#766d63;
+  font-family:Inter,system-ui,sans-serif;
+  font-size:6px;
+  font-weight:800;
+  letter-spacing:.24em;
+}
+
+.maison2-guestbook-footer>b{
+  color:#a58961;
+  font-size:9px;
+  font-weight:400;
+}
+
+.maison2-guestbook[data-guestbook-state="live"] .maison2-guestbook-badge{
+  color:#d0ba91;
+  border-color:rgba(211,185,143,.43);
+  background:rgba(211,185,143,.095);
+}
+
+.maison2-guestbook[data-guestbook-state="after"] .maison2-guestbook-badge{
+  color:#9f968b;
+  border-color:rgba(170,160,148,.23);
+  background:rgba(255,255,255,.025);
+}
+
+.maison2-root.is-builder-preview .maison2-guestbook{
+  cursor:pointer;
+}
+
+.maison2-root.is-builder-preview .maison2-guestbook:hover{
+  outline:1px solid rgba(181,149,104,.42);
+  outline-offset:-1px;
+}
+
+#velora-maison-builder-preview[data-selected-section="guestbook"] .maison2-guestbook{
+  outline:2px solid rgba(181,149,104,.78)!important;
+  outline-offset:-2px!important;
+}
+
+.maison2-root.is-builder-preview .maison2-guestbook-button,
+.maison2-root.is-builder-preview .maison2-guestbook-qr{
+  pointer-events:none;
+}
+
+@media(max-width:980px){
+  .maison2-guestbook{
+    padding-left:clamp(28px,5vw,54px);
+    padding-right:clamp(28px,5vw,54px);
+  }
+
+  .maison2-guestbook-layout{
+    grid-template-columns:minmax(0,.9fr) minmax(330px,1.1fr);
+    gap:44px;
+  }
+
+  .maison2-guestbook-object{
+    min-height:500px;
+  }
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-guestbook{
+  padding:104px 44px 118px;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-guestbook-layout{
+  grid-template-columns:1fr;
+  gap:58px;
+  width:min(680px,100%);
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-guestbook-copy{
+  max-width:590px;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-guestbook-object{
+  width:min(590px,100%);
+  min-height:510px;
+  margin:0 auto;
+}
+
+@media(max-width:720px){
+  .maison2-guestbook{
+    padding:88px 18px 104px;
+  }
+
+  .maison2-guestbook::after{
+    right:-65%;
+    bottom:-10%;
+    width:150vw;
+    height:150vw;
+  }
+
+  .maison2-guestbook-number{
+    top:42px;
+    left:14px;
+    font-size:104px;
+  }
+
+  .maison2-guestbook-layout{
+    display:block;
+    width:100%;
+  }
+
+  .maison2-guestbook-copy{
+    max-width:100%;
+  }
+
+  .maison2-guestbook-overline{
+    font-size:7px;
+    letter-spacing:.27em;
+  }
+
+  .maison2-guestbook-copy>h2{
+    max-width:100%;
+    margin-top:18px;
+    font-size:clamp(47px,14vw,64px);
+  }
+
+  .maison2-guestbook-description{
+    margin-top:21px;
+    font-size:10px;
+    line-height:1.8;
+  }
+
+  .maison2-guestbook-rule{
+    margin-top:25px;
+  }
+
+  .maison2-guestbook-state{
+    margin-top:32px;
+  }
+
+  .maison2-guestbook-state>h3{
+    font-size:29px;
+  }
+
+  .maison2-guestbook-button{
+    width:100%;
+    min-height:49px;
+  }
+
+  .maison2-guestbook-signature{
+    flex-wrap:wrap;
+    margin-top:31px;
+  }
+
+  .maison2-guestbook-object{
+    min-height:500px;
+    margin-top:61px;
+  }
+
+  .maison2-guestbook-book{
+    left:0;
+    top:0;
+    width:76%;
+  }
+
+  .maison2-guestbook-book-cover{
+    padding:28px 18px;
+  }
+
+  .maison2-guestbook-book-cover>span{
+    margin-top:32px;
+    font-size:22px;
+  }
+
+  .maison2-guestbook-book-cover>strong{
+    font-size:43px;
+  }
+
+  .maison2-guestbook-book-cover>b{
+    width:52px;
+    height:52px;
+    margin-top:24px;
+  }
+
+  .maison2-guestbook-book-cover>em{
+    margin-top:34px;
+  }
+
+  .maison2-guestbook-qr-card{
+    right:1%;
+    width:47%;
+    padding:17px 15px 15px;
+  }
+
+  .maison2-guestbook-qr{
+    margin-top:10px;
+    padding:7px;
+  }
+
+  .maison2-guestbook-qr-label{
+    margin-top:10px;
+    font-size:5px;
+    line-height:1.5;
+  }
+
+  .maison2-guestbook-qr-card>small{
+    font-size:9px;
+  }
+
+  .maison2-guestbook-footer{
+    gap:12px;
+    margin-top:54px;
+    font-size:5px;
+    letter-spacing:.15em;
+  }
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:88px 18px 104px!important;
+  overflow:hidden!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-layout{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-copy{
+  width:100%!important;
+  max-width:100%!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-copy>h2{
+  max-width:100%!important;
+  font-size:clamp(47px,14vw,64px)!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-description{
+  max-width:100%!important;
+  font-size:10px;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-button{
+  width:100%!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-object{
+  width:100%!important;
+  max-width:100%!important;
+  min-height:500px;
+  margin-top:61px;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-book{
+  left:0;
+  top:0;
+  width:76%;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-guestbook-qr-card{
+  right:1%;
+  width:47%;
+}
+
+@media(max-width:390px){
+  .maison2-guestbook{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  .maison2-guestbook-copy>h2{
+    font-size:45px;
+  }
+
+  .maison2-guestbook-object{
+    min-height:465px;
+  }
+
+  .maison2-guestbook-book{
+    width:79%;
+  }
+
+  .maison2-guestbook-qr-card{
+    width:49%;
+  }
+}
+
+
 `;

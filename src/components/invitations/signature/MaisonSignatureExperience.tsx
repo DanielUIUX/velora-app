@@ -26,6 +26,7 @@ import ClassicInvitationRenderer, {
   type PublicInvitationRendererProps,
 } from "@/components/invitations/ClassicInvitationRenderer";
 import PublicRsvpFlow from "@/components/invitations/PublicRsvpFlow";
+import VeloraQrCode from "@/components/invitations/VeloraQrCode";
 import { MAISON_SIGNATURE_V2_CSS } from "@/lib/velora/maison-signature-v2";
 import { resolveSignatureExperienceConfig } from "@/lib/velora/signature-experience";
 import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitation-media";
@@ -101,6 +102,19 @@ function getMonogram(names: string) {
       .join("")
       .toLocaleUpperCase("ro-RO") || "V"
   );
+}
+
+/* VELORA MAISON GUESTBOOK RUNTIME FORMATTER V1 — reused from Classic */
+function formatMaisonGuestbookMoment(value: string | null | undefined) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("ro-RO", {
+    day: "numeric",
+    month: "long",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
 }
 
 function safeMaisonHttpUrl(value?: string | null) {
@@ -263,6 +277,9 @@ export default function MaisonSignatureExperience(
   };
   const rsvp = document.sections.rsvp;
 
+  const guestbook = document.sections.guestbook;
+  const guestbookRuntime = props.guestbookRuntime ?? null;
+
 
   const resolveMediaSource = useMemo(
     () => createPublicInvitationMediaResolver(mediaAssets),
@@ -317,15 +334,81 @@ export default function MaisonSignatureExperience(
     useState(false);
   const [maisonPortalReady, setMaisonPortalReady] =
     useState(false);
+  const [maisonGuestbookUrl, setMaisonGuestbookUrl] =
+    useState("");
 
   useEffect(() => {
     setMaisonPortalReady(true);
   }, []);
 
+  useEffect(() => {
+    if (!slug) {
+      setMaisonGuestbookUrl("");
+      return;
+    }
+
+    setMaisonGuestbookUrl(
+      `${window.location.origin}/e/${encodeURIComponent(
+        slug
+      )}/guestbook`
+    );
+  }, [slug]);
+
   function openMaisonRsvpFlow() {
     if (builderMode || !slug) return;
     setMaisonRsvpFlowOpen(true);
   }
+
+  const maisonGuestbookAvailable =
+    guestbookRuntime
+      ? guestbookRuntime.ok !== false &&
+        guestbookRuntime.available === true
+      : true;
+
+  const maisonGuestbookState =
+    guestbookRuntime?.state || "before";
+
+  const maisonGuestbookPath = slug
+    ? `/e/${encodeURIComponent(slug)}/guestbook`
+    : "#guestbook";
+
+  const maisonGuestbookOpensLabel =
+    formatMaisonGuestbookMoment(
+      guestbookRuntime?.opensAt
+    );
+
+  const maisonGuestbookClosesLabel =
+    formatMaisonGuestbookMoment(
+      guestbookRuntime?.closesAt
+    );
+
+  const maisonGuestbookStateCopy =
+    maisonGuestbookState === "live"
+      ? {
+          badge: "DESCHIS ACUM",
+          title: "Guestbook-ul este deschis",
+          body: maisonGuestbookClosesLabel
+            ? `Poți lăsa un mesaj sau fotografii până la ${maisonGuestbookClosesLabel}.`
+            : "Poți lăsa acum un mesaj sau fotografii pentru miri.",
+          button: "Lasă o amintire →",
+        }
+      : maisonGuestbookState === "after"
+        ? {
+            badge: "AMINTIRI PĂSTRATE",
+            title: "Mulțumim pentru amintiri",
+            body:
+              "Perioada de trimitere s-a încheiat. Guestbook-ul păstrează mesajele și fotografiile pentru miri.",
+            button: "Vezi Guestbook-ul →",
+          }
+        : {
+            badge: "SE DESCHIDE ÎN CURÂND",
+            title: "Lasă-ne o amintire",
+            body: maisonGuestbookOpensLabel
+              ? `Guestbook-ul se deschide automat pe ${maisonGuestbookOpensLabel}. Păstrează acest QR — linkul rămâne același.`
+              : "Guestbook-ul este pregătit și va deveni disponibil conform programării mirilor.",
+            button: "Deschide Guestbook-ul →",
+          };
+
 
   /*
    * Classic remains the temporary runtime for later sections only.
@@ -355,6 +438,10 @@ export default function MaisonSignatureExperience(
         },
         rsvp: {
           ...document.sections.rsvp,
+          enabled: false,
+        },
+        guestbook: {
+          ...document.sections.guestbook,
           enabled: false,
         },
       },
@@ -1356,12 +1443,148 @@ export default function MaisonSignatureExperience(
           </section>
         )}
 
+        {/* VELORA MAISON STORY REBUILD — CHAPTER VI GUESTBOOK V1 */}
+        {guestbook.enabled &&
+          maisonGuestbookAvailable && (
+            <section
+              id="guestbook"
+              data-builder-section="guestbook"
+              className="maison2-guestbook"
+              data-guestbook-state={maisonGuestbookState}
+            >
+              <div
+                className="maison2-guestbook-number"
+                aria-hidden="true"
+              >
+                VI
+              </div>
+
+              <div className="maison2-guestbook-layout">
+                <header className="maison2-guestbook-copy">
+                  <span className="maison2-guestbook-overline">
+                    LE LIVRE D’OR
+                  </span>
+
+                  <h2>{guestbook.title}</h2>
+
+                  {guestbook.description && (
+                    <p className="maison2-guestbook-description">
+                      {guestbook.description}
+                    </p>
+                  )}
+
+                  <div
+                    className="maison2-guestbook-rule"
+                    aria-hidden="true"
+                  >
+                    <span />
+                    <b>◇</b>
+                  </div>
+
+                  <div className="maison2-guestbook-state">
+                    <span className="maison2-guestbook-badge">
+                      {maisonGuestbookStateCopy.badge}
+                    </span>
+
+                    <h3>
+                      {maisonGuestbookStateCopy.title}
+                    </h3>
+
+                    <p>
+                      {maisonGuestbookStateCopy.body}
+                    </p>
+
+                    <a
+                      href={maisonGuestbookPath}
+                      className={`maison2-guestbook-button ${
+                        !slug ? "is-disabled" : ""
+                      }`}
+                      onClick={(event) => {
+                        if (builderMode || !slug) {
+                          event.preventDefault();
+                        }
+                      }}
+                      aria-disabled={!slug ? true : undefined}
+                    >
+                      <span>
+                        {maisonGuestbookStateCopy.button}
+                      </span>
+                      <b aria-hidden="true">↗</b>
+                    </a>
+                  </div>
+
+                  <div
+                    className="maison2-guestbook-signature"
+                    aria-hidden="true"
+                  >
+                    <span>{names.full}</span>
+                    <b>{monogram}</b>
+                    <span>{weddingDate}</span>
+                  </div>
+                </header>
+
+                <div className="maison2-guestbook-object">
+                  <div
+                    className="maison2-guestbook-book"
+                    aria-hidden="true"
+                  >
+                    <div className="maison2-guestbook-book-spine" />
+                    <div className="maison2-guestbook-book-cover">
+                      <small>VELORA</small>
+                      <span>LE LIVRE</span>
+                      <strong>D’OR</strong>
+                      <b>{monogram}</b>
+                      <em>{weddingDate}</em>
+                    </div>
+                  </div>
+
+                  <div className="maison2-guestbook-qr-card">
+                    <span className="maison2-guestbook-qr-index">
+                      06
+                    </span>
+
+                    <div className="maison2-guestbook-qr">
+                      {maisonGuestbookUrl ? (
+                        <VeloraQrCode
+                          value={maisonGuestbookUrl}
+                          className="h-auto w-full"
+                        />
+                      ) : (
+                        <div
+                          className="maison2-guestbook-qr-placeholder"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+
+                    <span className="maison2-guestbook-qr-label">
+                      SCANEAZĂ PENTRU GUESTBOOK
+                    </span>
+
+                    <small>
+                      Mesaje · fotografii · amintiri
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+              <footer
+                className="maison2-guestbook-footer"
+                aria-hidden="true"
+              >
+                <span>LES SOUVENIRS</span>
+                <b>◇</b>
+                <span>À CONSERVER</span>
+              </footer>
+            </section>
+          )}
+
         {/*
          * VELORA MAISON STORY REBUILD:
-         * Classic handoff now begins after native Maison
-         * Story + Schedule + Gallery + Location + RSVP.
-         * Guestbook remains functional until its own
-         * Maison rebuild step.
+         * All six core invitation sections are now native Maison:
+         * Story + Schedule + Gallery + Location + RSVP + Guestbook.
+         * Classic remains temporarily delegated only for later
+         * non-core content/footer until the Maison finale step.
          */}
         <div
           className={`maison2-classic-handoff ${
