@@ -100,6 +100,23 @@ function getMonogram(names: string) {
   );
 }
 
+function safeMaisonHttpUrl(value?: string | null) {
+  const candidate = value?.trim();
+
+  if (!candidate) return "";
+
+  try {
+    const parsed = new URL(candidate);
+
+    return parsed.protocol === "http:" ||
+      parsed.protocol === "https:"
+      ? parsed.toString()
+      : "";
+  } catch {
+    return "";
+  }
+}
+
 function formatDate(value?: string | null) {
   if (!value) return "DATA NUNȚII";
 
@@ -185,12 +202,47 @@ export default function MaisonSignatureExperience(
     [eventDate]
   );
 
-  const location = document.sections.location;
+  const location =
+    document.sections.location as
+      typeof document.sections.location & {
+        maps_url?: string;
+      };
+
   const venueName =
     location.venue_name?.trim() ||
     "LOCAȚIA NUNȚII";
   const venueAddress =
     location.venue_address?.trim() || "";
+
+  const maisonLocationQuery = [
+    location.venue_name,
+    location.venue_address,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  const maisonCustomMapsUrl =
+    safeMaisonHttpUrl(location.maps_url);
+
+  const maisonMapsEmbedUrl =
+    maisonCustomMapsUrl &&
+    /google\.[^/]+\/maps\/embed/i.test(
+      maisonCustomMapsUrl
+    )
+      ? maisonCustomMapsUrl
+      : maisonLocationQuery
+        ? `https://www.google.com/maps?q=${encodeURIComponent(
+            maisonLocationQuery
+          )}&output=embed`
+        : "";
+
+  const maisonMapsOpenUrl =
+    maisonCustomMapsUrl ||
+    (maisonLocationQuery
+      ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          maisonLocationQuery
+        )}`
+      : "");
 
   /*
    * VELORA STEP 5.2F1 — MAISON ANNOUNCEMENT + STORY
@@ -276,6 +328,10 @@ export default function MaisonSignatureExperience(
         },
         gallery: {
           ...document.sections.gallery,
+          enabled: false,
+        },
+        location: {
+          ...document.sections.location,
           enabled: false,
         },
       },
@@ -1028,11 +1084,157 @@ export default function MaisonSignatureExperience(
           </section>
         )}
 
+        {/* VELORA MAISON STORY REBUILD — CHAPTER IV LOCATION V1 */}
+        {location.enabled && (
+          <section
+            id="location"
+            data-builder-section="location"
+            className="maison2-location"
+          >
+            <div
+              className="maison2-location-compass"
+              aria-hidden="true"
+            >
+              <span />
+              <span />
+              <b>N</b>
+            </div>
+
+            <div className="maison2-location-layout">
+              <header className="maison2-location-copy">
+                <span
+                  className="maison2-location-index"
+                  aria-hidden="true"
+                >
+                  IV
+                </span>
+
+                <span className="maison2-location-overline">
+                  LE LIEU
+                </span>
+
+                <h2>{location.title}</h2>
+
+                {location.description && (
+                  <p className="maison2-location-description">
+                    {location.description}
+                  </p>
+                )}
+
+                <div
+                  className="maison2-location-rule"
+                  aria-hidden="true"
+                >
+                  <span />
+                  <b>◇</b>
+                </div>
+
+                <div className="maison2-location-venue">
+                  <small>RENDEZ-VOUS</small>
+                  <h3>{venueName}</h3>
+
+                  {venueAddress && (
+                    <address>{venueAddress}</address>
+                  )}
+
+                  {location.details && (
+                    <p>{location.details}</p>
+                  )}
+
+                  {maisonMapsOpenUrl && (
+                    <a
+                      href={maisonMapsOpenUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="maison2-location-link"
+                      onClick={(event) => {
+                        if (builderMode) {
+                          event.preventDefault();
+                        }
+                      }}
+                    >
+                      <span>Deschide în Google Maps</span>
+                      <b aria-hidden="true">↗</b>
+                    </a>
+                  )}
+                </div>
+
+                <div
+                  className="maison2-location-signature"
+                  aria-hidden="true"
+                >
+                  <span>{monogram}</span>
+                  <small>{weddingDate}</small>
+                </div>
+              </header>
+
+              <div className="maison2-location-visual">
+                <div
+                  className={`maison2-location-map ${
+                    location.map_visible
+                      ? "has-map"
+                      : "is-map-hidden"
+                  }`}
+                >
+                  {location.map_visible ? (
+                    maisonMapsEmbedUrl ? (
+                      <iframe
+                        src={maisonMapsEmbedUrl}
+                        title={`Hartă ${venueName}`}
+                        loading="lazy"
+                        allowFullScreen
+                        referrerPolicy="no-referrer-when-downgrade"
+                        tabIndex={builderMode ? -1 : 0}
+                        style={{
+                          pointerEvents: builderMode
+                            ? "none"
+                            : "auto",
+                        }}
+                      />
+                    ) : (
+                      <div className="maison2-location-map-empty">
+                        <span>{monogram}</span>
+                        <p>
+                          Harta va apărea după completarea
+                          locației.
+                        </p>
+                      </div>
+                    )
+                  ) : (
+                    <div className="maison2-location-map-empty">
+                      <span>{monogram}</span>
+                      <p>Harta este ascunsă.</p>
+                    </div>
+                  )}
+
+                  <div
+                    className="maison2-location-map-frame"
+                    aria-hidden="true"
+                  >
+                    <span>04</span>
+                    <b>LE LIEU</b>
+                  </div>
+                </div>
+
+                <div
+                  className="maison2-location-note"
+                  aria-hidden="true"
+                >
+                  <span />
+                  <p>
+                    A place chosen for a day to remember.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/*
          * VELORA MAISON STORY REBUILD:
          * Classic handoff now begins after native Maison
-         * Story + Schedule + Gallery.
-         * Location / RSVP / Guestbook remain functional
+         * Story + Schedule + Gallery + Location.
+         * RSVP / Guestbook remain functional
          * until their own Maison rebuild steps.
          */}
         <div
