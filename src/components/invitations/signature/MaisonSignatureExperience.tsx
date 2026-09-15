@@ -20,9 +20,12 @@ import {
   useState,
 } from "react";
 
+import { createPortal } from "react-dom";
+
 import ClassicInvitationRenderer, {
   type PublicInvitationRendererProps,
 } from "@/components/invitations/ClassicInvitationRenderer";
+import PublicRsvpFlow from "@/components/invitations/PublicRsvpFlow";
 import { MAISON_SIGNATURE_V2_CSS } from "@/lib/velora/maison-signature-v2";
 import { resolveSignatureExperienceConfig } from "@/lib/velora/signature-experience";
 import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitation-media";
@@ -258,6 +261,8 @@ export default function MaisonSignatureExperience(
     ratio?: "original" | "square" | "portrait" | "landscape";
     lightbox?: boolean;
   };
+  const rsvp = document.sections.rsvp;
+
 
   const resolveMediaSource = useMemo(
     () => createPublicInvitationMediaResolver(mediaAssets),
@@ -308,6 +313,20 @@ export default function MaisonSignatureExperience(
   const [galleryLightboxIndex, setGalleryLightboxIndex] =
     useState<number | null>(null);
 
+  const [maisonRsvpFlowOpen, setMaisonRsvpFlowOpen] =
+    useState(false);
+  const [maisonPortalReady, setMaisonPortalReady] =
+    useState(false);
+
+  useEffect(() => {
+    setMaisonPortalReady(true);
+  }, []);
+
+  function openMaisonRsvpFlow() {
+    if (builderMode || !slug) return;
+    setMaisonRsvpFlowOpen(true);
+  }
+
   /*
    * Classic remains the temporary runtime for later sections only.
    * Disable Story in the delegated document so we never render duplicate
@@ -332,6 +351,10 @@ export default function MaisonSignatureExperience(
         },
         location: {
           ...document.sections.location,
+          enabled: false,
+        },
+        rsvp: {
+          ...document.sections.rsvp,
           enabled: false,
         },
       },
@@ -1230,12 +1253,115 @@ export default function MaisonSignatureExperience(
           </section>
         )}
 
+        {/* VELORA MAISON STORY REBUILD — CHAPTER V RSVP V1 */}
+        {rsvp.enabled && (
+          <section
+            id="rsvp"
+            data-builder-section="rsvp"
+            className="maison2-rsvp"
+          >
+            <div
+              className="maison2-rsvp-watermark"
+              aria-hidden="true"
+            >
+              RSVP
+            </div>
+
+            <div className="maison2-rsvp-frame">
+              <span
+                className="maison2-rsvp-index"
+                aria-hidden="true"
+              >
+                V
+              </span>
+
+              <header className="maison2-rsvp-heading">
+                <span className="maison2-rsvp-overline">
+                  RÉPONDEZ, S’IL VOUS PLAÎT
+                </span>
+
+                <h2>{rsvp.title}</h2>
+
+                <div
+                  className="maison2-rsvp-divider"
+                  aria-hidden="true"
+                >
+                  <span />
+                  <b>{monogram}</b>
+                  <span />
+                </div>
+
+                {rsvp.deadline_text && (
+                  <p className="maison2-rsvp-deadline">
+                    {rsvp.deadline_text}
+                  </p>
+                )}
+              </header>
+
+              <div className="maison2-rsvp-response">
+                <div
+                  className="maison2-rsvp-response-meta"
+                  aria-hidden="true"
+                >
+                  <span>05</span>
+                  <small>CONFIRMATION</small>
+                </div>
+
+                <p>
+                  Prezența voastră va face această zi
+                  și mai frumoasă.
+                </p>
+
+                <button
+                  type="button"
+                  className="maison2-rsvp-button"
+                  onClick={(event) => {
+                    if (builderMode) {
+                      event.preventDefault();
+                      return;
+                    }
+
+                    openMaisonRsvpFlow();
+                  }}
+                  disabled={!slug && !builderMode}
+                  aria-haspopup={builderMode ? undefined : "dialog"}
+                  aria-label={
+                    rsvp.button_text ||
+                    "Completează RSVP"
+                  }
+                >
+                  <span>
+                    {rsvp.button_text ||
+                      "Completează RSVP"}
+                  </span>
+                  <b aria-hidden="true">→</b>
+                </button>
+
+                {!slug && !builderMode && (
+                  <small className="maison2-rsvp-unavailable">
+                    RSVP va deveni disponibil după publicare.
+                  </small>
+                )}
+              </div>
+
+              <footer
+                className="maison2-rsvp-footer"
+                aria-hidden="true"
+              >
+                <span>{names.full}</span>
+                <b>◇</b>
+                <span>{weddingDate}</span>
+              </footer>
+            </div>
+          </section>
+        )}
+
         {/*
          * VELORA MAISON STORY REBUILD:
          * Classic handoff now begins after native Maison
-         * Story + Schedule + Gallery + Location.
-         * RSVP / Guestbook remain functional
-         * until their own Maison rebuild steps.
+         * Story + Schedule + Gallery + Location + RSVP.
+         * Guestbook remains functional until its own
+         * Maison rebuild step.
          */}
         <div
           className={`maison2-classic-handoff ${
@@ -1247,6 +1373,25 @@ export default function MaisonSignatureExperience(
             document={classicHandoffDocument}
           />
         </div>
+
+        {maisonPortalReady && slug
+          ? createPortal(
+              <PublicRsvpFlow
+                open={maisonRsvpFlowOpen}
+                onClose={() =>
+                  setMaisonRsvpFlowOpen(false)
+                }
+                slug={slug}
+                accent="#8f7148"
+                accentText="#ffffff"
+                displayFont="Cormorant Garamond"
+                bodyFont="Inter"
+                cardRadius="20px"
+                buttonRadius="999px"
+              />,
+              window.document.body
+            )
+          : null}
 
         {galleryLightboxIndex !== null &&
           gallerySources[galleryLightboxIndex] && (
