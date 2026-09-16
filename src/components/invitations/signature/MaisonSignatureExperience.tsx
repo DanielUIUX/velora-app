@@ -1703,6 +1703,7 @@ export default function MaisonSignatureExperience(
             </section>
           )}
 
+        {/* VELORA MAISON EXTRAS STRUCTURAL FIX V3 */}
         {/* VELORA MAISON STORY REBUILD — FINALE V1 */}
         {maisonExtraSections.length > 0 && (
           <div className="maison2-extras">
@@ -1747,7 +1748,7 @@ export default function MaisonSignatureExperience(
 
                   <div className="maison2-extra-content">
                     {section.type === "countdown" && (
-                      <div className="maison2-extra-countdown">
+                      <div className="maison2-extra-countdown-grid">
                         {maisonCountdownParts.map(([value, label]) => (
                           <div key={label} className="maison2-extra-time">
                             <b>{value}</b>
@@ -1758,7 +1759,7 @@ export default function MaisonSignatureExperience(
                     )}
 
                     {section.type === "dresscode" && (
-                      <div className="maison2-extra-dresscode">
+                      <div className="maison2-extra-dresscode-palette">
                         <span>PALETA EVENIMENTULUI</span>
                         <div>
                           {colors.map((color, colorIndex) => (
@@ -1804,7 +1805,7 @@ export default function MaisonSignatureExperience(
                     )}
 
                     {section.type === "faq" && (
-                      <div className="maison2-extra-faq">
+                      <div className="maison2-extra-faq-list">
                         {[
                           [settings.q1, settings.a1],
                           [settings.q2, settings.a2],
@@ -1825,7 +1826,7 @@ export default function MaisonSignatureExperience(
                     )}
 
                     {section.type === "video" && (
-                      <div className="maison2-extra-video">
+                      <div className="maison2-extra-video-frame">
                         {videoEmbed ? (
                           <iframe
                             src={videoEmbed}
@@ -1843,7 +1844,7 @@ export default function MaisonSignatureExperience(
                     )}
 
                     {section.type === "quote" && (
-                      <blockquote className="maison2-extra-quote">
+                      <blockquote className="maison2-extra-quote-body">
                         <span aria-hidden="true">“</span>
                         <p>
                           {String(
@@ -1858,7 +1859,7 @@ export default function MaisonSignatureExperience(
                     )}
 
                     {section.type === "contacts" && (
-                      <div className="maison2-extra-contacts">
+                      <div className="maison2-extra-contacts-list">
                         {[
                           [settings.name1, settings.phone1],
                           [settings.name2, settings.phone2],

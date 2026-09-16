@@ -7077,4 +7077,558 @@ export const MAISON_SIGNATURE_V2_CSS = String.raw`
 }
 
 
+
+/* ==========================================================
+   VELORA MAISON EXTRAS STRUCTURAL FIX V3
+
+   IMPORTANT:
+   Outer section and inner content no longer share the same
+   class names. This removes selector collisions that caused:
+   - giant whitespace on desktop/tablet
+   - FAQ/Transport layout drift
+   - Dress Code palette separation
+   - broken Video sizing/merging with Épilogue
+   - Quote/Contacts inheriting outer-section geometry
+   ========================================================== */
+
+/* ---------- Reset outer optional chapters ---------- */
+
+.maison2-extra.maison2-extra-countdown,
+.maison2-extra.maison2-extra-dresscode,
+.maison2-extra.maison2-extra-accommodation,
+.maison2-extra.maison2-extra-transport,
+.maison2-extra.maison2-extra-faq,
+.maison2-extra.maison2-extra-video,
+.maison2-extra.maison2-extra-quote,
+.maison2-extra.maison2-extra-contacts{
+  display:block;
+  width:100%;
+  max-width:none;
+  min-height:0;
+  height:auto;
+  margin:0;
+  aspect-ratio:auto;
+  text-align:initial;
+  overflow:hidden;
+}
+
+/* ---------- Countdown inner ---------- */
+
+.maison2-extra-countdown-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%;
+  max-width:680px;
+  margin:0;
+  border-top:1px solid rgba(130,98,59,.20);
+  border-bottom:1px solid rgba(130,98,59,.20);
+}
+
+.maison2-extra-countdown-grid .maison2-extra-time{
+  padding:34px 14px 30px;
+  border:0;
+  border-right:1px solid rgba(130,98,59,.18);
+  background:transparent;
+}
+
+.maison2-extra-countdown-grid .maison2-extra-time:last-child{
+  border-right:0;
+}
+
+/* ---------- Dress Code inner ---------- */
+
+.maison2-extra-dresscode-palette{
+  width:100%;
+  max-width:680px;
+  margin:0;
+  padding:38px 0 10px;
+  text-align:left;
+  border-top:1px solid rgba(130,98,59,.18);
+  border-bottom:1px solid rgba(130,98,59,.18);
+}
+
+.maison2-extra-dresscode-palette>span{
+  display:block;
+  color:#8f7049;
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.28em;
+}
+
+.maison2-extra-dresscode-palette>div{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  gap:18px;
+  margin-top:28px;
+  padding-bottom:28px;
+}
+
+.maison2-extra-dresscode-palette i{
+  display:block;
+  width:70px;
+  height:70px;
+  flex:0 0 auto;
+  border:8px solid rgba(255,252,247,.86);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 1px rgba(99,74,44,.14),
+    0 14px 30px rgba(80,58,34,.09);
+}
+
+/* ---------- FAQ inner ---------- */
+
+.maison2-extra-faq-list{
+  display:grid;
+  width:100%;
+  max-width:720px;
+  margin:0;
+  gap:0;
+  border-top:1px solid rgba(129,96,57,.22);
+}
+
+.maison2-extra-faq-list>article{
+  display:grid;
+  grid-template-columns:50px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+  padding:27px 0 28px;
+  border:0;
+  border-bottom:1px solid rgba(129,96,57,.19);
+  background:transparent;
+}
+
+.maison2-extra-faq-list>article>span{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:1px solid rgba(151,119,77,.25);
+  border-radius:50%;
+  color:#987a53;
+  font-size:7px;
+  font-weight:800;
+  background:rgba(255,252,247,.22);
+}
+
+.maison2-extra-faq-list h3{
+  margin:0;
+  color:#3b3229;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(25px,3vw,36px);
+  font-weight:500;
+  line-height:1.05;
+}
+
+.maison2-extra-faq-list p{
+  max-width:520px;
+  margin:10px 0 0;
+  color:#827365;
+  font-size:9px;
+  line-height:1.75;
+}
+
+/* ---------- Video inner: isolated cinematic frame ---------- */
+
+.maison2-extra.maison2-extra-video{
+  padding-top:clamp(108px,11vw,170px);
+  padding-bottom:clamp(120px,11vw,176px);
+  background:
+    radial-gradient(circle at 82% 16%,rgba(151,116,72,.055),transparent 24%),
+    linear-gradient(180deg,#f3ebdf 0%,#f7f0e7 100%);
+}
+
+.maison2-extra-video-frame{
+  position:relative;
+  display:block;
+  width:100%;
+  max-width:980px;
+  height:auto;
+  aspect-ratio:16 / 9;
+  margin:0 auto;
+  padding:10px;
+  overflow:hidden;
+  border:1px solid rgba(126,94,56,.20);
+  background:#e9dfd1;
+  box-shadow:
+    0 28px 70px rgba(70,49,27,.12),
+    0 0 0 1px rgba(255,255,255,.35) inset;
+}
+
+.maison2-extra-video-frame::before{
+  content:"";
+  position:absolute;
+  inset:10px;
+  z-index:0;
+  background:#171512;
+  pointer-events:none;
+}
+
+.maison2-extra-video-frame iframe,
+.maison2-extra-video-frame>div{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  border:0;
+  aspect-ratio:auto;
+  background:#171512;
+}
+
+.maison2-extra-video-frame>div{
+  display:grid;
+  place-items:center;
+  align-content:center;
+  color:#d1b68e;
+}
+
+.maison2-extra-video-frame>div>span{
+  display:grid;
+  place-items:center;
+  width:72px;
+  height:72px;
+  border:1px solid rgba(209,182,142,.38);
+  border-radius:50%;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.15em;
+}
+
+.maison2-extra-video-frame>div>small{
+  margin-top:14px;
+  color:#82786b;
+  font-size:8px;
+}
+
+/* ---------- Quote inner ---------- */
+
+.maison2-extra-quote-body{
+  position:relative;
+  width:min(720px,100%);
+  margin:0 auto;
+  padding:12px 0;
+  text-align:center;
+}
+
+.maison2-extra-quote-body>span{
+  display:block;
+  height:62px;
+  color:rgba(142,108,65,.18);
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:130px;
+  line-height:.65;
+}
+
+.maison2-extra-quote-body>p{
+  margin:16px 0 0;
+  color:#3a3128;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(30px,4vw,51px);
+  font-weight:500;
+  font-style:italic;
+  line-height:1.08;
+}
+
+.maison2-extra-quote-body>cite{
+  display:block;
+  margin-top:21px;
+  color:#957752;
+  font-size:8px;
+  font-style:normal;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+/* ---------- Contacts inner ---------- */
+
+.maison2-extra-contacts-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  width:min(720px,100%);
+  margin:0;
+}
+
+.maison2-extra-contacts-list>a{
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:16px;
+  align-items:center;
+  padding:22px;
+  color:#3c332a;
+  text-decoration:none;
+  border:1px solid rgba(141,109,69,.19);
+  background:rgba(255,252,247,.49);
+}
+
+.maison2-extra-contacts-list h3{
+  margin:0;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:24px;
+  font-weight:500;
+}
+
+.maison2-extra-contacts-list p{
+  margin:4px 0 0;
+  color:#827365;
+  font-size:9px;
+}
+
+/* ---------- Desktop editorial split ---------- */
+
+@media(min-width:981px){
+  .maison2-extra.maison2-extra-countdown,
+  .maison2-extra.maison2-extra-dresscode,
+  .maison2-extra.maison2-extra-accommodation,
+  .maison2-extra.maison2-extra-transport,
+  .maison2-extra.maison2-extra-faq,
+  .maison2-extra.maison2-extra-contacts{
+    display:grid;
+    grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);
+    grid-template-areas:
+      "heading content"
+      "footer footer";
+    column-gap:clamp(64px,7vw,116px);
+    align-items:center;
+    min-height:620px;
+  }
+
+  .maison2-extra.maison2-extra-countdown>.maison2-extra-heading,
+  .maison2-extra.maison2-extra-dresscode>.maison2-extra-heading,
+  .maison2-extra.maison2-extra-accommodation>.maison2-extra-heading,
+  .maison2-extra.maison2-extra-transport>.maison2-extra-heading,
+  .maison2-extra.maison2-extra-faq>.maison2-extra-heading,
+  .maison2-extra.maison2-extra-contacts>.maison2-extra-heading{
+    grid-area:heading;
+    width:100%;
+    margin:0;
+  }
+
+  .maison2-extra.maison2-extra-countdown>.maison2-extra-content,
+  .maison2-extra.maison2-extra-dresscode>.maison2-extra-content,
+  .maison2-extra.maison2-extra-accommodation>.maison2-extra-content,
+  .maison2-extra.maison2-extra-transport>.maison2-extra-content,
+  .maison2-extra.maison2-extra-faq>.maison2-extra-content,
+  .maison2-extra.maison2-extra-contacts>.maison2-extra-content{
+    grid-area:content;
+    width:100%;
+    margin:0;
+  }
+
+  .maison2-extra.maison2-extra-countdown>.maison2-extra-footer,
+  .maison2-extra.maison2-extra-dresscode>.maison2-extra-footer,
+  .maison2-extra.maison2-extra-accommodation>.maison2-extra-footer,
+  .maison2-extra.maison2-extra-transport>.maison2-extra-footer,
+  .maison2-extra.maison2-extra-faq>.maison2-extra-footer,
+  .maison2-extra.maison2-extra-contacts>.maison2-extra-footer{
+    grid-area:footer;
+    width:100%;
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media(min-width:721px) and (max-width:980px){
+  .maison2-extra.maison2-extra-countdown,
+  .maison2-extra.maison2-extra-dresscode,
+  .maison2-extra.maison2-extra-accommodation,
+  .maison2-extra.maison2-extra-transport,
+  .maison2-extra.maison2-extra-faq,
+  .maison2-extra.maison2-extra-video,
+  .maison2-extra.maison2-extra-quote,
+  .maison2-extra.maison2-extra-contacts{
+    display:block;
+    width:100%;
+    min-height:0;
+    aspect-ratio:auto;
+  }
+
+  .maison2-extra-video-frame{
+    width:100%;
+    max-width:680px;
+    aspect-ratio:16 / 9;
+    margin:0 auto;
+  }
+
+  .maison2-extra-contacts-list{
+    width:100%;
+    max-width:610px;
+  }
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-countdown,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-dresscode,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-accommodation,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-transport,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-faq,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-video,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-quote,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra.maison2-extra-contacts{
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-tablet .maison2-extra-video-frame{
+  display:block!important;
+  width:100%!important;
+  max-width:680px!important;
+  height:auto!important;
+  aspect-ratio:16 / 9!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:720px){
+  .maison2-extra.maison2-extra-countdown,
+  .maison2-extra.maison2-extra-dresscode,
+  .maison2-extra.maison2-extra-accommodation,
+  .maison2-extra.maison2-extra-transport,
+  .maison2-extra.maison2-extra-faq,
+  .maison2-extra.maison2-extra-video,
+  .maison2-extra.maison2-extra-quote,
+  .maison2-extra.maison2-extra-contacts{
+    display:block;
+    width:100%;
+    max-width:none;
+    min-height:0;
+    height:auto;
+    aspect-ratio:auto;
+  }
+
+  .maison2-extra-countdown-grid{
+    gap:0;
+    width:100%;
+  }
+
+  .maison2-extra-countdown-grid .maison2-extra-time{
+    padding:22px 7px 19px;
+  }
+
+  .maison2-extra-dresscode-palette{
+    width:100%;
+    padding:27px 0 4px;
+  }
+
+  .maison2-extra-dresscode-palette>div{
+    gap:12px;
+    padding-bottom:24px;
+  }
+
+  .maison2-extra-dresscode-palette i{
+    width:50px;
+    height:50px;
+    border-width:5px;
+  }
+
+  .maison2-extra-faq-list>article{
+    grid-template-columns:40px minmax(0,1fr);
+    gap:13px;
+    padding:22px 0;
+  }
+
+  .maison2-extra-faq-list>article>span{
+    width:33px;
+    height:33px;
+  }
+
+  .maison2-extra-video-frame{
+    display:block;
+    width:100%;
+    max-width:100%;
+    height:auto;
+    min-height:0;
+    aspect-ratio:16 / 9;
+    margin:0;
+    padding:5px;
+    overflow:hidden;
+  }
+
+  .maison2-extra-video-frame::before{
+    inset:5px;
+  }
+
+  .maison2-extra-video-frame iframe,
+  .maison2-extra-video-frame>div{
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:0;
+    margin:0;
+  }
+
+  .maison2-extra-video-frame>div{
+    display:grid;
+  }
+
+  .maison2-extra-quote-body{
+    width:100%;
+  }
+
+  .maison2-extra-quote-body>p{
+    font-size:31px;
+  }
+
+  .maison2-extra-contacts-list{
+    grid-template-columns:1fr;
+    width:100%;
+  }
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-countdown,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-dresscode,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-accommodation,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-transport,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-faq,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-video,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-quote,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra.maison2-extra-contacts{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  height:auto!important;
+  aspect-ratio:auto!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra-video-frame{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16 / 9!important;
+  margin:0!important;
+  padding:5px!important;
+  overflow:hidden!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra-video-frame iframe,
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra-video-frame>div{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+}
+
+.maison2-root:is(.is-builder-preview,[data-preview-mode="preview"]).device-mobile .maison2-extra-contacts-list{
+  grid-template-columns:1fr!important;
+  width:100%!important;
+}
+
+/* Builder interaction safety */
+.maison2-root.is-builder-preview .maison2-extra-video-frame iframe,
+.maison2-root.is-builder-preview .maison2-extra-contacts-list a{
+  pointer-events:none;
+}
+
+
 `;
