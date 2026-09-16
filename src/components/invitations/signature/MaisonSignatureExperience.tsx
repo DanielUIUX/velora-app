@@ -588,6 +588,99 @@ export default function MaisonSignatureExperience(
       : maisonThemeStyle.branding !== false;
 
 
+  /* VELORA MAISON BUILDER PREVIEW PARITY V4
+   *
+   * Builder-ul nu mai comprimă layout-ul Maison după lățimea
+   * coloanei editorului. Randăm aceeași geometrie logică folosită
+   * de Final Preview:
+   *   desktop = 1000px
+   *   tablet  = 760px
+   *   mobile  = 390px
+   *
+   * În Builder, viewport-ul logic este doar scalat vizual pentru
+   * a încăpea în spațiul disponibil. Preview/LIVE nu sunt afectate.
+   */
+  const maisonBuilderViewportRef =
+    useRef<HTMLElement | null>(null);
+
+  const [
+    maisonBuilderAvailableWidth,
+    setMaisonBuilderAvailableWidth,
+  ] = useState(0);
+
+  const maisonBuilderLogicalWidth =
+    forcedDevice === "mobile"
+      ? 390
+      : forcedDevice === "tablet"
+        ? 760
+        : 1000;
+
+  useEffect(() => {
+    if (!builderMode) {
+      setMaisonBuilderAvailableWidth(0);
+      return;
+    }
+
+    const root = maisonBuilderViewportRef.current;
+    const host = root?.parentElement;
+
+    if (!host) return;
+
+    const updateWidth = () => {
+      const nextWidth =
+        host.getBoundingClientRect().width;
+
+      setMaisonBuilderAvailableWidth(
+        Math.max(0, Math.round(nextWidth))
+      );
+    };
+
+    updateWidth();
+
+    if (
+      typeof ResizeObserver !== "undefined"
+    ) {
+      const observer =
+        new ResizeObserver(updateWidth);
+
+      observer.observe(host);
+
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener(
+      "resize",
+      updateWidth
+    );
+
+    return () => {
+      window.removeEventListener(
+        "resize",
+        updateWidth
+      );
+    };
+  }, [builderMode, forcedDevice]);
+
+  const maisonBuilderScale =
+    builderMode &&
+    maisonBuilderAvailableWidth > 0
+      ? Math.min(
+          1,
+          maisonBuilderAvailableWidth /
+            maisonBuilderLogicalWidth
+        )
+      : 1;
+
+  const maisonBuilderViewportStyle =
+    builderMode
+      ? {
+          width: `${maisonBuilderLogicalWidth}px`,
+          minWidth: `${maisonBuilderLogicalWidth}px`,
+          maxWidth: "none",
+          zoom: maisonBuilderScale,
+        }
+      : undefined;
+
   const deviceClass = forcedDevice
     ? `device-${forcedDevice}`
     : "";
@@ -837,6 +930,8 @@ export default function MaisonSignatureExperience(
       )}
 
       <main
+        ref={maisonBuilderViewportRef}
+        style={maisonBuilderViewportStyle}
         className={`maison2-root signature-experience signature-maison-v2 ${builderMode ? "is-builder-preview" : ""} ${deviceClass} ${atmosphereClass} ${motionClass}`}
         data-preview-mode={
           builderMode
