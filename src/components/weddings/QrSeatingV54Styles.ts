@@ -547,4 +547,10 @@ export const V54_QR_CSS = String.raw`
   .v54-generation-visual.poster .poster-qr-mini,.v54-live-chip i{animation:none!important}
 }
 
+
+@font-face{font-family:"Velora Bodoni";src:url("/velora/fonts/bodoni-1.ttf") format("truetype");font-weight:400;font-display:swap}
+.v54-entrance-poster[data-collection] .v54-poster-couple-name,.v54-entrance-poster[data-collection] .v54-poster-instruction b{font-family:var(--poster-font);color:var(--poster-ink);text-shadow:none}
+.v54-entrance-poster[data-collection] .v54-poster-date-location,.v54-entrance-poster[data-collection] .v54-poster-instruction p{color:var(--poster-ink)}
+.v54-entrance-poster[data-collection] .v54-poster-border,.v54-entrance-poster[data-collection] .v54-poster-qr-frame{border-color:var(--poster-accent)}
+.v54-entrance-poster[data-collection] .v54-poster-floral,.v54-entrance-poster[data-collection] .v54-poster-ornament{color:var(--poster-accent)}
 `;

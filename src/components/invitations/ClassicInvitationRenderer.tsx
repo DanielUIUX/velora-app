@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import {videoSource} from "@/lib/velora/invitation-sections";
 import PublicRsvpFlow from "@/components/invitations/PublicRsvpFlow";
 import VeloraQrCode from "@/components/invitations/VeloraQrCode";
 import { createPublicInvitationMediaResolver } from "@/lib/velora/public-invitation-media";
@@ -2952,7 +2953,7 @@ export default function ClassicInvitationRenderer({
   }, []);
 
   function openRsvpFlow() {
-    if (!slug) return;
+    if (!slug&&!previewMode) return;
     setRsvpFlowOpen(true);
   }
 
@@ -3370,7 +3371,7 @@ export default function ClassicInvitationRenderer({
               <button
                 type="button"
                 onClick={openRsvpFlow}
-                disabled={!slug}
+                disabled={!slug&&!previewMode}
                 aria-haspopup="dialog"
                 aria-label={rsvp.button_text || "Completează RSVP"}
                 className="cta mt-5 px-6 py-3 text-[12px] font-extrabold disabled:cursor-not-allowed disabled:opacity-55"
@@ -3533,7 +3534,7 @@ export default function ClassicInvitationRenderer({
                     className="mx-auto mt-6 max-w-[700px] overflow-hidden bg-[#171717]"
                     style={{ borderRadius: cardRadius }}
                   >
-                    {videoEmbed ? (
+                    {videoSource(settings.url)?.kind==="video"?<video controls preload="metadata" src={videoSource(settings.url)!.url} className="aspect-video w-full"/>:videoEmbed ? (
                       <iframe
                         src={videoEmbed}
                         title={section.title || "Video"}
@@ -3617,7 +3618,7 @@ export default function ClassicInvitationRenderer({
         )}
       </div>
 
-      {portalReady && slug
+      {previewMode?<PublicRsvpFlow open={rsvpFlowOpen} onClose={()=>setRsvpFlowOpen(false)} slug="" previewMode accent={themeCta} accentText={themeCtaText} displayFont={displayFont} bodyFont={bodyFont} cardRadius={cardRadius} buttonRadius={buttonRadius}/>:portalReady && slug
         ? createPortal(
             <PublicRsvpFlow
               open={rsvpFlowOpen}

@@ -268,4 +268,10 @@ export const FIND_YOUR_SEAT_CSS = String.raw`
   .velora-seat-public .map-large-wrap{padding:12px}
   .velora-seat-public .room-map-large{width:1180px!important;min-width:1180px!important;height:840px!important}
 }
+
+@font-face{font-family:"Velora Bodoni";src:url("/velora/fonts/bodoni-1.ttf") format("truetype");font-weight:400;font-display:swap}
+.velora-seat-public[data-collection] .event-side{background:var(--seat-art) center / cover var(--seat-paper);color:var(--seat-ink)}
+.velora-seat-public[data-collection] .event-copy{background:var(--seat-paper);border:1px solid var(--seat-accent);border-radius:18px;padding:28px;color:var(--seat-ink)}
+.velora-seat-public[data-collection] .event-copy h1{font-family:var(--seat-font);color:var(--seat-ink)}
+.velora-seat-public[data-collection] .event-copy .tiny{color:var(--seat-ink)}
 `;

@@ -34,3 +34,5 @@
 .rsvp>button{display:block;background:var(--accent);color:#fff8eb;border:1px solid var(--accent);min-height:50px;padding:14px 28px;font-size:20px;margin:25px auto}.guestbook>a{display:inline-block;padding:14px 24px;border:1px solid var(--accent);margin-top:20px;font-size:20px}
 
 .main{container-type:inline-size}.sceneCrop{height:152.4cqw;overflow:hidden}.scene{height:auto}
+
+.managed{display:flex;flex-direction:column}.managed>.story,.managed>.editableStory,.managed>.customerPhotoSection{order:var(--section-story,1)}.managed>.schedule{order:var(--section-schedule,2)}.managed>.gallery{order:var(--section-gallery,3)}.managed>.location{order:var(--section-location,4)}.managed>.rsvp{order:var(--section-rsvp,5)}.managed>.guestbook{order:var(--section-guestbook,6)}.managed>.footer{order:9999}

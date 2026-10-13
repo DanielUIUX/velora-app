@@ -37,6 +37,7 @@ type RsvpPersonDraft = {
 };
 
 type PublicRsvpFlowProps = {
+  previewMode?: boolean;
   open: boolean;
   onClose: () => void;
   slug: string;
@@ -74,6 +75,7 @@ function CloseIcon() {
 }
 
 export default function PublicRsvpFlow({
+  previewMode=false,
   open,
   onClose,
   slug,
@@ -133,6 +135,7 @@ export default function PublicRsvpFlow({
       setFormError("");
       setSuccessText("");
 
+      if(previewMode){setContext({mode:"generic",maxCapacity:10,recipient:null});setActiveGuestToken(null);setShowExistingSummary(false);setAttending(null);setCount(1);setPeople([]);setGenericName("");setStep(1);setLoading(false);return;}
       const tokenFromUrl = new URL(window.location.href).searchParams.get("guest")?.trim() || null;
       const requestGuestToken = guestToken || tokenFromUrl;
       const query = new URLSearchParams({ slug });
@@ -223,7 +226,7 @@ export default function PublicRsvpFlow({
     return () => {
       cancelled = true;
     };
-  }, [open, slug, guestToken]);
+  }, [open, slug, guestToken,previewMode]);
 
   function close() {
     if (submitting) return;
@@ -341,6 +344,7 @@ export default function PublicRsvpFlow({
   async function submitRsvp() {
     if (attending === null || submitting) return;
 
+    if(previewMode){setSuccessText("Previzualizare încheiată. Răspunsul nu a fost trimis și nu se salvează în lista invitaților.");setStep(5);return;}
     setSubmitting(true);
     setFormError("");
 
@@ -454,7 +458,7 @@ export default function PublicRsvpFlow({
                     : "Acesta este răspunsul salvat pentru invitația ta. Modificarea răspunsului este închisă de miri.")}
                 {!showExistingSummary &&
                   step === 1 &&
-                  "Răspunsul ajunge automat în lista mirilor."}
+                  (previewMode?"Previzualizare · poți testa formularul fără să trimiți un răspuns.":"Răspunsul ajunge automat în lista mirilor.")}
                 {!showExistingSummary &&
                   step === 2 &&
                   "Completează doar informațiile necesare."}
@@ -466,7 +470,7 @@ export default function PublicRsvpFlow({
                   "Verifică informațiile înainte de trimitere."}
                 {!showExistingSummary &&
                   step === 5 &&
-                  "Răspunsul a fost salvat în VELORA."}
+                  (previewMode?"Ai parcurs formularul în modul de previzualizare.":"Răspunsul a fost salvat în VELORA.")}
               </p>
             </div>
 
@@ -666,7 +670,7 @@ export default function PublicRsvpFlow({
                   >
                     <span className="text-[9px] font-black uppercase tracking-[0.1em] opacity-70">NU</span>
                     <b className="mt-3 block text-[18px]">Nu pot participa</b>
-                    <p className="mt-2 text-[10px] leading-5 opacity-90">Mirii vor vedea răspunsul imediat.</p>
+                    <p className="mt-2 text-[10px] leading-5 opacity-90">{previewMode?"Poți testa și această variantă.":"Mirii vor vedea răspunsul imediat."}</p>
                   </button>
                 </div>
               )}
@@ -683,7 +687,7 @@ export default function PublicRsvpFlow({
                         autoFocus
                         className="mt-2 h-12 w-full rounded-[11px] border border-[#d2c4b4] bg-[#fffdf9] px-3 text-[13px] text-[#1f1a16] outline-none placeholder:text-[#93887d] focus:border-[#b89a6a]"
                       />
-                      <p className="mt-2 text-[9px] leading-4 text-[#5f564d]">VELORA te va adăuga automat în lista invitaților.</p>
+                      <p className="mt-2 text-[9px] leading-4 text-[#5f564d]">{previewMode?"Datele rămân doar în această previzualizare.":"VELORA te va adăuga automat în lista invitaților."}</p>
                     </label>
                   )}
 
@@ -833,7 +837,7 @@ export default function PublicRsvpFlow({
                     >
                       ✓
                     </span>
-                    <b className="mt-5 block text-[18px] text-[#29241f]">Răspuns trimis</b>
+                    <b className="mt-5 block text-[18px] text-[#29241f]">{previewMode?"Previzualizare încheiată":"Răspuns trimis"}</b>
                     <p className="mt-2 text-[11px] leading-5 text-[#7f766d]">{successText}</p>
                     {personalized && responseCanBeEdited && (
                       <p className="mt-3 text-[9px] leading-4 text-[#6d645c]">Poți reveni pe același link dacă trebuie să modifici răspunsul mai târziu.</p>
@@ -909,7 +913,7 @@ export default function PublicRsvpFlow({
                   {submitting
                     ? "Se trimite..."
                     : step === 4
-                      ? "Trimite RSVP"
+                      ? previewMode?"Testează confirmarea":"Trimite RSVP"
                       : step === 5
                         ? "Închide"
                         : "Continuă"}

@@ -1,3 +1,4 @@
+import {isVeloraInvitationDocumentV1} from "@/lib/velora/invitation";
 import { notFound, redirect } from "next/navigation";
 
 import GuestbookShell, {
@@ -146,14 +147,8 @@ export default async function GuestbookPage({ params }: PageProps) {
 
   const invitation = invitationResult.data;
   const invitationPublished = invitation?.status === "published";
-  const themeDocument = invitationPublished
-    ? invitation?.published_document
-    : invitation?.draft_document;
-  const themeSource: "published" | "draft" | "fallback" = invitationPublished && invitation?.published_document
-    ? "published"
-    : invitation?.draft_document
-      ? "draft"
-      : "fallback";
+  const themeDocument = invitation?.draft_document||invitation?.published_document;
+  const themeSource: "published"|"draft"|"fallback"=invitation?.draft_document?"draft":invitation?.published_document?"published":"fallback";
 
   const themeDocumentInfo = extractGuestbookThemeDocument(themeDocument, invitation?.template_key ?? "basic");
   const heroStyle = themeDocumentInfo.templateKey === "basic" ? extractBasicHeroStyle(themeDocument) : {};
@@ -192,8 +187,8 @@ export default async function GuestbookPage({ params }: PageProps) {
     <GuestbookShell
       weddingId={weddingId}
       slug={wedding.slug}
-      coupleName={coupleName}
-      eventDateLabel={formatDate(wedding.event_date)}
+      coupleName={isVeloraInvitationDocumentV1(themeDocument)?themeDocument.hero.names:coupleName}
+      eventDateLabel={isVeloraInvitationDocumentV1(themeDocument)?themeDocument.hero.date_text.split(" · ")[0]:formatDate(wedding.event_date)}
       eventDateRaw={wedding.event_date}
       eventTime={wedding.event_time?.slice(0, 5) ?? null}
       city={wedding.city}

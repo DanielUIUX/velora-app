@@ -1,3 +1,5 @@
+import {invitationIdentity} from "@/lib/velora/collection-identity";
+import {isVeloraInvitationDocumentV1} from "@/lib/velora/invitation";
 import { notFound, redirect } from "next/navigation";
 
 import QrSeatingShell, {
@@ -110,6 +112,7 @@ export default async function QrSeatingPage({ params }: PageProps) {
     searchCountResult,
     foundCountResult,
     recentActivityResult,
+    invitationResult,
   ] = await Promise.all([
     supabase.rpc("current_wedding_plan", {
       p_wedding_id: weddingId,
@@ -146,6 +149,7 @@ export default async function QrSeatingPage({ params }: PageProps) {
       .eq("wedding_id", weddingId)
       .order("created_at", { ascending: false })
       .limit(8),
+    supabase.from("invitations").select("draft_document,published_document").eq("wedding_id",weddingId).maybeSingle(),
   ]);
 
   const plan = String(planResult.data ?? "free").toLowerCase() as PlanCode;
@@ -183,15 +187,18 @@ export default async function QrSeatingPage({ params }: PageProps) {
     })
   );
 
+  const invitationDocument=invitationResult.data?.draft_document||invitationResult.data?.published_document;
+  const selectedDocument=isVeloraInvitationDocumentV1(invitationDocument)?invitationDocument:null;
   return (
     <QrSeatingShell
       weddingId={weddingId}
-      coupleName={coupleName}
-      eventDateLabel={formatDate(wedding.event_date)}
-      eventDateRaw={wedding.event_date}
+      collectionTheme={invitationIdentity(invitationDocument)}
+      coupleName={selectedDocument?.hero.names||coupleName}
+      eventDateLabel={selectedDocument?.hero.date_text||formatDate(wedding.event_date)}
+      eventDateRaw={selectedDocument?.hero.event_date||wedding.event_date}
       eventTime={formatTime(wedding.event_time)}
       city={wedding.city}
-      venueName={wedding.venue_name}
+      venueName={selectedDocument?.sections.location.venue_name||wedding.venue_name}
       currentPlan={plan}
       canUseQr={canUseQr}
       initialQr={{

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import QRCode from "qrcode";
 
+import type {CollectionIdentity} from "@/lib/velora/collection-identity";
 import { V54_QR_CSS } from "./QrSeatingV54Styles";
 
 export type OrganizerQrState =
@@ -59,6 +60,7 @@ type LiveSnapshotResponse = {
 };
 
 type QrSeatingShellProps = {
+  collectionTheme?:CollectionIdentity|null;
   weddingId: string;
   coupleName: string;
   eventDateLabel: string;
@@ -262,7 +264,7 @@ export default function QrSeatingShell({
   canUseQr,
   initialQr,
   stats,
-  initialActivity,
+  initialActivity,collectionTheme=null,
 }: QrSeatingShellProps) {
   const router = useRouter();
   const [qr, setQr] = useState<QrSnapshot>(initialQr);
@@ -298,9 +300,9 @@ export default function QrSeatingShell({
   const posterSignature = useMemo(
     () =>
       qr.token
-        ? [weddingId, qr.token, qr.state, qr.updatedAt ?? ""].join("|")
+        ? [weddingId, qr.token, qr.state, qr.updatedAt ?? "",coupleName,eventDateLabel,venueName,JSON.stringify(collectionTheme)].join("|")
         : "",
-    [weddingId, qr.token, qr.state, qr.updatedAt]
+    [weddingId, qr.token, qr.state, qr.updatedAt,coupleName,eventDateLabel,venueName,collectionTheme]
   );
 
   const posterIsCurrent = Boolean(
@@ -634,6 +636,8 @@ export default function QrSeatingShell({
         await document.fonts.ready;
       }
 
+      await document.fonts.ready;
+      if(collectionTheme?.cover){const art=new window.Image();art.src=collectionTheme.cover;await art.decode();}
       const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
         import("html2canvas"),
         import("jspdf"),
@@ -1270,7 +1274,7 @@ export default function QrSeatingShell({
             <div className="phone">
               <div className="phone-screen">
                 <div className="phone-notch" />
-                <div className="phone-event">
+                <div className="phone-event" style={collectionTheme?{background:collectionTheme.paper,color:collectionTheme.ink,borderBottom:`2px solid ${collectionTheme.accent}`}:undefined}>
                   <div className="tiny">{phoneDate}</div>
                   <b>{coupleName}</b>
                   <span>{venueLine}</span>
@@ -1346,7 +1350,7 @@ export default function QrSeatingShell({
                   <div>
                     <div className="eyebrow">Material pentru locație</div>
                     <h3>Generează afișul de intrare</h3>
-                    <p>Datele sunt preluate automat din evenimentul activ.</p>
+                    <p>{collectionTheme?`Afiș sincronizat cu invitația ${collectionTheme.label} din draft.`:"Datele sunt preluate automat din evenimentul activ."}</p>
                   </div>
                   <button
                     className="v54-poster-close"
@@ -1444,7 +1448,7 @@ export default function QrSeatingShell({
                       <b>{POSTER_FORMATS[posterFormat].label}</b>
                     </div>
 
-                    <div className="v54-entrance-poster" ref={posterRef}>
+                    <div className="v54-entrance-poster" ref={posterRef} data-collection={collectionTheme?.key} style={collectionTheme?{"--poster-paper":collectionTheme.paper,"--poster-ink":collectionTheme.ink,"--poster-accent":collectionTheme.accent,"--poster-font":`"${collectionTheme.displayFont}",Georgia,serif`,background:collectionTheme.cover?`linear-gradient(${collectionTheme.paper}df,${collectionTheme.paper}ee),url("${collectionTheme.cover}") center / cover`:collectionTheme.paper,color:collectionTheme.ink} as CSSProperties:undefined}>
                       <div className="v54-poster-border v54-poster-border-outer" />
                       <div className="v54-poster-border v54-poster-border-inner" />
 

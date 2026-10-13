@@ -1,3 +1,4 @@
+import type {ExtraSection} from "./invitation-sections";
 import type { SignatureExperienceConfigV1 } from "@/lib/velora/signature-experience";
 
 export type InvitationSectionKey =
@@ -10,6 +11,9 @@ export type InvitationSectionKey =
 
 export type VeloraInvitationDocumentV1 = {
   schema_version: 1;
+  extra_sections?: ExtraSection[];
+  section_order?: string[];
+  section_manager_version?: 1;
 
   template: {
     key: string;

@@ -1,4 +1,7 @@
 export const GUESTBOOK_V54_STYLES = `
+@font-face{font-family:"Velora Bodoni";src:url("/velora/fonts/bodoni-1.ttf") format("truetype");font-weight:400;font-display:swap}
+.gb-v54-theme[data-collection] .gb-v54-cover-inner{width:82%;margin:auto;padding:7%;background:var(--gb-v54-paper);color:var(--gb-v54-ink);border:1px solid var(--gb-v54-accent);box-shadow:0 5px 25px #0002}
+
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap");
 .velora-guestbook{--ink:#22201d;--muted:#817970;--gold:#b99b67;--line:#e2dbd1;--paper:#fffdf9;--soft:#f7f3ed;color:var(--ink)}
 .velora-guestbook *{box-sizing:border-box}.gb-main{padding:26px clamp(16px,3vw,38px) 48px;max-width:1500px;margin:0 auto}.gb-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:18px}.gb-eyebrow{font-size:10px;font-weight:900;letter-spacing:.16em;color:#9c7e4c;text-transform:uppercase}.gb-hero h1,.gb-panel h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.02em}.gb-hero h1{font-size:clamp(42px,5vw,66px);line-height:.95;margin:7px 0 9px}.gb-lead{max-width:760px;margin:0;color:#756d64;font-size:14px;line-height:1.6}.gb-actions{display:flex;gap:8px;flex-wrap:wrap}.gb-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #d9d1c7;border-radius:12px;background:#fff;padding:0 14px;color:#2c2925;font-size:12px;font-weight:850;cursor:pointer;transition:.18s}.gb-btn:hover{border-color:#bba77f;transform:translateY(-1px)}.gb-btn.primary{border-color:#1d1c1a;background:#1d1c1a;color:#fff}.gb-btn svg,.gb-action-chip svg,.gb-moderation-switch svg{flex:0 0 auto}.gb-btn.icon-only{width:44px;min-width:44px;padding:0}.gb-btn:disabled{cursor:not-allowed;opacity:.52;transform:none}.gb-plan-lock{margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #ead5ad;background:#fff8e9;border-radius:17px;padding:15px 17px;color:#70562f}
@@ -218,4 +221,6 @@ export const GUESTBOOK_V54_STYLES = `
 }
 
 @media(max-width:760px){.gb-preview-label{width:100%}.gb-print-preview-shell{width:100%;overflow:auto;justify-content:flex-start;padding-bottom:8px}.gb-print-card{max-width:none!important}}
+
+.gb-v54-theme[data-collection] .gb-v54-cover-inner{inset:16% 12%!important;width:auto!important;height:auto!important;padding:20px!important;margin:0!important;background:var(--gb-v54-paper);color:var(--gb-v54-ink);border:1px solid var(--gb-v54-accent)}
 `;

@@ -1,3 +1,4 @@
+import {collectionIdentity} from "@/lib/velora/collection-identity";
 import type { CSSProperties, ReactNode } from "react";
 
 export type GuestbookTemplateKey = "basic" | "sage" | "flora" | "epoque" | "noir";
@@ -15,6 +16,7 @@ export type GuestbookHeroStyle = {
 };
 
 export type GuestbookThemeStyle = {
+  story_collection?: string;
   accent?: string;
   background?: string;
   altBackground?: string;
@@ -33,6 +35,7 @@ export type GuestbookThemeStyle = {
 };
 
 export type GuestbookTheme = {
+  collectionKey?: string;
   templateKey: GuestbookTemplateKey;
   themeId: GuestbookThemeId;
   variant: string;
@@ -305,6 +308,9 @@ export function createGuestbookTheme(
   const templateKey = normalizeGuestbookTemplateKey(templateKeyValue);
   const style = isRecord(styleValue) ? (styleValue as GuestbookThemeStyle) : {};
   const variant = normalizeGuestbookVariant(templateKey, variantValue || getGuestbookVariantFromStyle(templateKey, style));
+  const identity=collectionIdentity({template:{style}});
+  if(identity){const base=themeBase(templateKey,"");return{...base,collectionKey:identity.key,variantLabel:`Coperta ${identity.label}`,label:`VELORA ${identity.label}`,subtitle:`Guestbook ${identity.label}`,displayFont:identity.displayFont,bodyFont:identity.bodyFont,paper:identity.paper,paperAlt:identity.paper,surface:identity.paper,ink:identity.ink,muted:identity.ink,border:identity.accent,accent:identity.accent,coverText:identity.ink,coverBackground:`url("${identity.cover}")`,coverBackgroundSize:"cover",coverBackgroundPosition:"center center",decorTopLeft:null,decorBottomRight:null,decorMode:"none"};}
+
   const base = themeBase(templateKey, variant);
 
   const linked = style.themeLinked !== false;
@@ -434,6 +440,7 @@ export function GuestbookThemeSurface({
         ...guestbookThemeVars(theme),
         ...style,
       }}
+      data-collection={theme.collectionKey}
       data-guestbook-theme={theme.themeId}
       data-template-key={theme.templateKey}
       data-template-variant={theme.variant || "default"}

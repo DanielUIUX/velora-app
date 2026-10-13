@@ -1,3 +1,4 @@
+import {invitationIdentity} from "@/lib/velora/collection-identity";
 import { NextResponse } from "next/server";
 
 import {
@@ -62,8 +63,12 @@ export async function GET(request: Request, { params }: RouteContext) {
     );
   }
 
+  // Resolve only the published design after the RPC has validated QR/session access.
+  const {data:qr}=await supabase.from("qr_seating_settings").select("wedding_id").eq("public_token",token).maybeSingle();
+  let theme=null;
+  if(qr?.wedding_id){const {data:invitation}=await supabase.from("invitations").select("published_document").eq("wedding_id",qr.wedding_id).eq("status","published").maybeSingle();theme=invitationIdentity(invitation?.published_document);}
   return NextResponse.json(
-    { ok: true, data },
+    { ok: true, data:{...data,collectionTheme:theme} },
     { headers: { "Cache-Control": "no-store, max-age=0" } }
   );
 }

@@ -2,9 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import type {CollectionIdentity} from "@/lib/velora/collection-identity";
+import type {CSSProperties} from "react";
 import { FIND_YOUR_SEAT_CSS } from "./FindYourSeatPublicStyles";
 
 type PublicContext = {
+  collectionTheme?:CollectionIdentity|null;
   coupleName: string;
   eventDate: string | null;
   eventTime: string | null;
@@ -525,7 +528,7 @@ export default function FindYourSeatPublic({ token }: { token: string }) {
   }
 
   return (
-    <div className="velora-seat-public">
+    <div className="velora-seat-public" data-collection={context.collectionTheme?.key} style={context.collectionTheme?{"--seat-paper":context.collectionTheme.paper,"--seat-ink":context.collectionTheme.ink,"--seat-accent":context.collectionTheme.accent,"--seat-art":context.collectionTheme.cover?`url("${context.collectionTheme.cover}")`:"none","--seat-font":`"${context.collectionTheme.displayFont}",Georgia,serif`} as CSSProperties:undefined}>
       <style dangerouslySetInnerHTML={{ __html: FIND_YOUR_SEAT_CSS }} />
 
       <div className="public-shell">
