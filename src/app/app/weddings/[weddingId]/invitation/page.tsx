@@ -3,6 +3,7 @@ import {
   redirect,
 } from "next/navigation";
 
+import SimpleInvitationEditor from "@/components/invitations/SimpleInvitationEditor";
 import InvitationBuilderShell from "@/components/weddings/InvitationBuilderShell";
 
 import { createClient } from "@/lib/supabase/server";
@@ -14,13 +15,14 @@ import {
 } from "@/lib/velora/invitation";
 
 type InvitationBuilderPageProps = {
+  searchParams: Promise<{mode?:string;model?:string}>;
   params: Promise<{
     weddingId: string;
   }>;
 };
 
 export default async function InvitationBuilderPage({
-  params,
+  params,searchParams,
 }: InvitationBuilderPageProps) {
   const { weddingId } = await params;
 
@@ -174,6 +176,8 @@ export default async function InvitationBuilderPage({
   /*
    * 8. Afișăm Invitation Builder-ul.
    */
+  const query=await searchParams;
+  if(query.mode!=="advanced")return <SimpleInvitationEditor weddingId={weddingId} initialDocument={invitationDocument} eventDate={wedding.event_date||""} plan={plan} draftVersion={invitation?.draft_version??1} invitationExists={Boolean(invitation)} selectedModel={query.model} />;
   return (
     <InvitationBuilderShell
       weddingId={weddingId}

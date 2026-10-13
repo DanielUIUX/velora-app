@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap');
+.root{--paper:#eee5d4;--ink:#293a2b;--muted:#4f604e;--accent:#a78958;font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--paper);overflow-x:clip}.root *{box-sizing:border-box}.root button,.root input,.root select,.root textarea{font:inherit}.root h1,.root h2,.root h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}.root h2{font-size:clamp(40px,5vw,66px);line-height:1.04;letter-spacing:-.03em;margin:15px 0 25px}.root h3{font-size:29px;line-height:1.15;margin:0 0 12px}.root p{font-size:15px;line-height:1.9}.root button,.root a{cursor:pointer}.root a{color:inherit;text-decoration:none}.root button:focus-visible,.root a:focus-visible,.root summary:focus-visible{outline:2px solid currentColor;outline-offset:5px}.eyebrow{font-size:10px;line-height:1.7;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.sylva{--paper:#10272a;--ink:#fbf1da;--muted:#e1d3b7;--accent:#d8b67c}.herbarium{--paper:#f1e6d0;--ink:#342516;--muted:#51412f;--accent:#50613b}.la-serre{--paper:#ece4d1;--ink:#263c2d;--muted:#4a5c47;--accent:#9a7e4d}
+.opening{position:fixed;inset:0;z-index:50;overflow:hidden;background:#10272a;isolation:isolate}.openingImage{object-fit:cover}.openingWords{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:30px;text-align:center;color:#fff1d6;background:#00000038;z-index:2}.openingWords>span{font-size:10px;letter-spacing:.25em}.openingWords h1{font:500 clamp(40px,7vw,72px)/1.1 'Cormorant Garamond',serif;max-width:600px;margin:30px 0 10px}.openingWords p{max-width:310px;font-size:12px;line-height:1.8}.openingWords button{background:#172c22e6;color:#fff1d6;border:1px solid #dac497;padding:16px 25px;font-size:13px;min-height:48px;margin-top:25px}.sylva .openingImage{filter:brightness(.28)}.sylva .openingActive .openingImage{animation:lanterns 1.8s ease forwards}.openingActive .openingWords{animation:fadeWords .5s ease both}.sylva .openingActive{animation:fadeWords .6s ease 1.2s forwards}.herbarium .openingWords{background:transparent;text-shadow:0 1px 3px #261a11}.herbarium .openingWords button{background:#3a2a1de8}.herbarium .openingActive .openingImage{transform-origin:left center;animation:turnCover 1.8s ease both}.herbarium .openingActive{animation:fadeWords .5s ease 1.3s forwards}.doorLeft,.doorRight{position:absolute;inset:0}.doorLeft img,.doorRight img{object-fit:cover}.doorLeft{clip-path:inset(0 50% 0 0);transform-origin:left center}.doorRight{clip-path:inset(0 0 0 50%);transform-origin:right center}.openingActive .doorLeft{animation:leftDoor 1.8s ease both}.openingActive .doorRight{animation:rightDoor 1.8s ease both}.la-serre .openingActive{animation:fadeWords .6s ease 1.2s forwards}
+@keyframes lanterns{to{filter:brightness(1)}}@keyframes fadeWords{to{opacity:0}}@keyframes turnCover{to{transform:perspective(1100px) rotateY(-100deg);opacity:0}}@keyframes leftDoor{to{transform:translateX(-40%) perspective(1200px) rotateY(28deg);opacity:0}}@keyframes rightDoor{to{transform:translateX(40%) perspective(1200px) rotateY(-28deg);opacity:0}}
+.landscapeHero{position:relative;min-height:100svh;isolation:isolate;overflow:hidden}.landscapeHero picture{position:absolute;inset:0;z-index:-1}.landscapeHero img{display:block;width:100%;height:100%;object-fit:cover}.landscapeWords{min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(150px,24vh,230px) 25px 80px;color:#fbf1d6}.landscapeWords .eyebrow{color:#fbf1d6}.landscapeWords h1{font-size:clamp(56px,8vw,110px);line-height:1.06;letter-spacing:-.025em;margin:35px 0 22px;max-width:95%;overflow-wrap:anywhere}.landscapeWords time{font-size:12px;letter-spacing:.2em}.landscapeWords p{font-size:12px;letter-spacing:.22em;text-transform:uppercase;max-width:290px;margin:30px 0}.landscapeWords>a{padding:15px 25px;border:1px solid #d4bc89;border-radius:40px;background:#193128e8;font:24px 'Cormorant Garamond',serif}.sylva .landscapeWords{padding-top:clamp(130px,22vh,200px)}.sylva .landscapeWords>a{margin-top:auto;margin-bottom:40px}.la-serre .landscapeWords h1{font-size:clamp(54px,8vw,100px)}
+.journalHero{position:relative;width:min(100%,760px);margin:0 auto;isolation:isolate}.journalHero>img{display:block;width:100%;height:auto}.journalWords{position:absolute;top:8%;left:13%;right:29%;color:#302414;display:flex;flex-direction:column;align-items:flex-start}.journalWords .eyebrow{font-family:'Cormorant Garamond',serif;color:#302414;letter-spacing:.25em}.journalIntro{font:italic clamp(13px,2.8vw,20px)/1.5 'Cormorant Garamond',serif!important;margin:27px 0 15px;max-width:210px}.journalWords h1{font-size:clamp(55px,13vw,100px);font-style:italic;line-height:.85;font-weight:500;letter-spacing:-.045em;margin:25px 0}.journalWords h1 span{display:block}.journalWords h1 i{font-size:.8em}.journalWords time{font:13px/1.9 'Cormorant Garamond',serif;letter-spacing:.18em}.journalWords>p:last-of-type{font:italic clamp(16px,3.8vw,26px)/1.3 'Cormorant Garamond',serif;color:#3e5433;max-width:230px}.journalWords>a{font:italic clamp(17px,3.8vw,28px) 'Cormorant Garamond',serif;border-bottom:1px solid #51412f;padding:10px 0}.herbarium main{background:#453324}.herbarium main>section:not(.journalHero){max-width:1160px;margin:auto;background:#f1e6d0}.herbarium .footer{max-width:1160px;margin:auto}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center;padding:90px max(6%,calc((100% - 1200px)/2));}.story figure{margin:0}.story img{width:100%;height:auto;display:block}.storyWords p{max-width:480px}.storySignature{display:block;font:italic 30px 'Cormorant Garamond',serif;margin-top:28px}.story figcaption{font:italic 19px 'Cormorant Garamond',serif;margin-top:16px}.sylva .story{background:#142f30;}.sylva .story h2{max-width:370px}.sylva .story img{border:1px solid #c7a77b4d}.herbarium .story figure{transform:rotate(3deg);background:#fff8e9;padding:12px 12px 20px;box-shadow:0 12px 20px #59422526}.la-serre .story{background:#eee2ca}.la-serre .story img{mix-blend-mode:multiply}
+.countdown{padding:55px 25px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:12px}.countdown strong{font:500 72px/1 'Cormorant Garamond',serif}.countdown>span:last-child{font-size:12px}.sylva .countdown{background:#193633}.herbarium .countdown{border-top:1px solid #8a76554d;border-bottom:1px solid #8a76554d}.la-serre .countdown{background:#284838;color:#fff0d1}.la-serre .countdown .eyebrow{color:#fff0d1}
+.schedule,.gallery,.dresscode,.practical,.rsvp,.guestbook{padding:80px max(7%,calc((100% - 1150px)/2))}.schedule header,.gallery header{text-align:center;max-width:750px;margin:auto}.schedule ol{list-style:none;max-width:750px;margin:45px auto 0;padding:0}.schedule li{display:grid;grid-template-columns:40px 95px 1fr;gap:24px;align-items:start;border-top:1px solid #bba27366;padding:26px 0}.schedule time{font:italic 28px 'Cormorant Garamond',serif;color:var(--accent)}.schedule li p{margin:0;font-size:13px}.itemNumber{font-size:10px;margin-top:10px;color:var(--muted)}.sylva .schedule{background:#0b2025}.herbarium .schedule ol{border-left:1px solid #978169;padding-left:25px}.la-serre .schedule ol{border:1px solid #a18c6055;padding:10px 28px}.la-serre .schedule li:first-child{border:0}
+.gallery>div{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}.gallery button{border:0;padding:0;background:transparent;color:inherit;display:flex;flex-direction:column;gap:14px;text-align:left}.gallery button img{width:100%;height:340px;object-fit:cover}.gallery button>span{font-size:9px;letter-spacing:.2em}.herbarium .gallery button{background:#fff9ed;padding:9px 9px 20px;box-shadow:0 6px 14px #51392322}.herbarium .gallery button:nth-child(2){transform:rotate(-3deg)}.herbarium .gallery button:nth-child(3){transform:rotate(2deg)}.herbarium .gallery button span{padding:0 10px}.sylva .gallery{background:#162b2c}.la-serre .gallery{background:#ddd9bd}.la-serre .gallery button img{border:7px solid #f7f0da}
+.location{padding:80px max(7%,calc((100% - 1150px)/2));display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.location>img{display:block;width:100%;height:auto}.location small{display:block;font-size:11px}.location a{display:inline-block;margin-top:24px;border-bottom:1px solid currentColor;padding:10px 0;font-size:13px}.sylva .location{background:#254139}.herbarium .location{border-block:1px solid #a38b6355}.la-serre .location{background:#1c372b;color:#fff0d1}.la-serre .location .eyebrow{color:#fff0d1}
+.dresscode{text-align:center}.dresscode p{max-width:520px;margin:0 auto}.dresscode blockquote{font:italic 33px/1.3 'Cormorant Garamond',serif;max-width:650px;margin:50px auto 0}.sylva .dresscode{background:#0c232a}.herbarium .dresscode blockquote{border-block:1px solid #a38b6355;padding:35px 0}.la-serre .dresscode{background:#e2dfc9}
+.practical>div{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:35px 0}.practical article{border-top:1px solid #ad956c77;padding-top:22px}.practical article p{font-size:13px}.practical details{border-bottom:1px solid #ad956c77;padding:20px 0}.practical summary{cursor:pointer;font-size:14px}.practical details p{font-size:13px}
+.rsvp,.guestbook{text-align:center}.rsvp form,.guestbook form{max-width:480px;margin:35px auto 0;display:grid;gap:16px;text-align:left}.root label{display:grid;gap:8px;font-size:12px}.root input,.root select,.root textarea{width:100%;border:1px solid #a38b63;padding:14px;background:#fff8e9;color:#302514;border-radius:0}.root textarea{min-height:120px;resize:vertical}.root form button{padding:15px 24px;background:#29442d;color:#fff4d8;border:1px solid #b2a076;font-size:13px;min-height:46px}.root form small{font-size:11px;line-height:1.7;text-align:center}.root form [role=status]{font-size:13px;line-height:1.6;border:1px solid #ac9268;padding:15px;margin:0}.sylva .rsvp{background:#12272b}.sylva form button{background:#dec399;color:#172d29}.sylva .guestbook{background:#203936}.la-serre .rsvp{background:#dce1c8}.guestbook blockquote{font:italic 28px/1.4 'Cormorant Garamond',serif;border-top:1px solid #a38b63;padding:25px 10px;overflow-wrap:anywhere}
+.footer{text-align:center;padding:55px 20px;background:#163426;color:#fff2d4;display:flex;align-items:center;flex-direction:column;gap:12px}.footer>span{font-size:11px;letter-spacing:.2em}.footer strong{font:500 42px/1 'Cormorant Garamond',serif;letter-spacing:.05em}.footer p{font-size:12px;margin:0}.footer small{font-size:10px}.footer button{border:1px solid #cbb47e;border-radius:30px;background:transparent;color:inherit;padding:12px 20px;font-size:11px;margin-top:12px}.herbarium .footer{background:#453324}.sylva .footer{background:#081e24}.lightbox{background:#112922;border:1px solid #cbb47e;color:#fff2d4;padding:15px;max-height:95svh;max-width:95vw}.lightbox::backdrop{background:#071c22dd}.lightbox button{display:block;margin:0 0 15px auto;border:1px solid #cbb47e;color:inherit;background:none;padding:10px 18px}.lightbox img{max-width:90vw;max-height:78svh;width:auto;height:auto;object-fit:contain}.entered .story,.entered .schedule{animation:storyArrives 1.2s ease both}@keyframes storyArrives{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.landscapeWords{padding:175px 22px 45px}.landscapeWords h1{font-size:clamp(40px,12vw,58px);margin:32px 0 24px;white-space:normal}.landscapeWords time{font-size:10px;letter-spacing:.18em}.landscapeWords p{font-size:10px;max-width:260px}.landscapeWords>a{font-size:22px;padding:13px 24px}.sylva .landscapeWords{padding-top:170px}.sylva .landscapeWords>a{margin-top:auto;margin-bottom:8px}.la-serre .landscapeWords h1{font-size:clamp(42px,12vw,58px)}.journalWords{top:7%;left:12%;right:30%}.journalWords .eyebrow{font-size:8px;letter-spacing:.2em}.journalIntro{font-size:13px!important;margin:18px 0 10px;max-width:160px}.journalWords h1{font-size:clamp(48px,14vw,85px);margin:20px 0;line-height:.88}.journalWords time{font-size:9px;letter-spacing:.13em}.journalWords>p:last-of-type{font-size:18px;margin:15px 0}.journalWords>a{font-size:18px;padding:8px 0}.story{grid-template-columns:1fr;gap:32px;padding:55px 28px}.root h2{font-size:43px}.root p{font-size:14px}.story figure{max-width:100%}.countdown{padding:45px 20px}.schedule,.gallery,.location,.dresscode,.practical,.rsvp,.guestbook{padding:55px 28px}.schedule li{grid-template-columns:25px 60px 1fr;gap:12px}.schedule time{font-size:24px}.schedule h3{font-size:25px}.gallery>div{gap:14px;grid-template-columns:1fr}.gallery button img{height:350px}.herbarium .gallery>div{grid-template-columns:1fr 1fr}.herbarium .gallery button:first-child{grid-column:1/-1;transform:none}.herbarium .gallery button img{height:200px}.herbarium .gallery button:first-child img{height:300px}.location{grid-template-columns:1fr;gap:30px}.practical>div{grid-template-columns:1fr;gap:25px}.la-serre .schedule ol{padding:8px 15px}.herbarium .schedule ol{padding-left:15px}.dresscode blockquote{font-size:29px}.openingWords h1{font-size:43px}.openingWords p{max-width:260px}.footer strong{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.root *, .root *:before,.root *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.sylva .openingImage{filter:none}.openingActive{opacity:0}}
+
+.landscapeWords time{text-transform:uppercase}.root main:focus{outline:none}
+@media(max-width:700px){.landscapeHero,.landscapeWords{min-height:78svh}.landscapeWords{padding-top:130px;padding-bottom:30px}.sylva .landscapeWords{padding-top:135px}.sylva .landscapeWords>a{margin-bottom:0}.landscapeWords p{letter-spacing:.17em}.story{padding-top:40px}}
+
+.landscapeWords h1{text-shadow:0 2px 12px #08271c,0 1px 3px #08271c99}.landscapeWords time{text-shadow:0 1px 4px #08271c}.la-serre .landscapeWords p{background:#152f2199;padding:8px 12px}.sylva .landscapeWords p{text-shadow:0 1px 4px #08271c}
+@media(max-width:700px){.la-serre .landscapeWords h1{font-size:clamp(38px,11vw,52px)}}
+
+.la-serre .landscapeWords p{background:none;padding:0;text-shadow:0 1px 8px #09281b,0 1px 3px #09281b}.la-serre .schedule ol{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.la-serre .schedule li{display:flex;flex-direction:column;gap:16px;border:0;padding:24px 0}.la-serre .schedule .itemNumber{margin:0}.herbarium .schedule li{border-top-style:dashed}.herbarium .schedule .itemNumber{font-family:'Cormorant Garamond',serif;font-size:18px}.sylva .schedule li{border-top-color:#cfad7766}
+@media(max-width:700px){.herbarium .story,.la-serre .story{grid-template-columns:1fr 1fr;gap:20px;padding-left:24px;padding-right:24px}.herbarium .story h2,.la-serre .story h2{font-size:32px}.herbarium .story p,.la-serre .story p{font-size:12px;line-height:1.8}.herbarium .storySignature,.la-serre .storySignature{font-size:21px}.herbarium .story figcaption,.la-serre .story figcaption{font-size:14px}.sylva .story{text-align:center}.sylva .story h2{margin-left:auto;margin-right:auto}.la-serre .schedule ol{display:block}.la-serre .schedule li{display:grid;grid-template-columns:25px 60px 1fr;border-top:1px solid #a18c6055;gap:12px}.la-serre .schedule li:first-child{border:0}}
+@media(max-width:350px){.herbarium .story,.la-serre .story{grid-template-columns:1fr}.journalWords h1{font-size:43px}.journalWords>a{font-size:16px}.journalWords .journalIntro{font-size:12px!important;margin-top:14px}}
+
+/* The hero starts with the opening, rather than after its removal. */
+.openingActive{background:transparent;pointer-events:none}
+.openingWords button{transition:transform .2s,background .2s}
+.openingWords button:active{transform:scale(.96)}
+.openingActive .openingWords{animation:openingCopyLeaves .32s ease both}
+.sylva .openingActive{animation:openingDissolves 1.5s ease both}
+.sylva .openingActive .openingImage{animation:forestAwakens 1.5s cubic-bezier(.22,.61,.36,1) both}
+.sylva .openingActive:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 75%,#f0bc6366,transparent 55%);mix-blend-mode:screen;animation:lanternBloom 1.5s ease both}
+.herbarium .openingActive{animation:openingDissolves 1.5s ease both;perspective:1600px}
+.herbarium .openingActive .openingImage{animation:journalUnfolds 1.5s cubic-bezier(.3,.05,.2,1) both;backface-visibility:hidden;transform-origin:5% 50%}
+.la-serre .openingActive{animation:openingDissolves 1.5s ease both;perspective:1600px}
+.openingActive .doorLeft{animation:glassDoorLeft 1.5s cubic-bezier(.22,.61,.36,1) both}
+.openingActive .doorRight{animation:glassDoorRight 1.5s cubic-bezier(.22,.61,.36,1) both}
+.revealing .landscapeHero picture{animation:landscapeUnveils 2.3s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 65%}
+.revealing .journalHero>img{animation:paperSettles 1.9s cubic-bezier(.16,1,.3,1) both;transform-origin:left center}
+.revealing .landscapeWords>*,.revealing .journalWords>*{animation:heroLineArrives 1s cubic-bezier(.16,1,.3,1) both;animation-delay:.3s}
+.revealing .landscapeWords h1,.revealing .journalWords h1{animation-delay:.45s}
+.revealing .landscapeWords time,.revealing .journalWords time{animation-delay:.6s}
+.revealing .landscapeWords p,.revealing .journalWords>p:last-of-type{animation-delay:.72s}
+.revealing .landscapeWords>a,.revealing .journalWords>a{animation-delay:.85s}
+@keyframes openingCopyLeaves{to{opacity:0;transform:translateY(-12px)}}
+@keyframes openingDissolves{0%,30%{opacity:1}100%{opacity:0}}
+@keyframes forestAwakens{0%{filter:brightness(.28);transform:scale(1)}55%{filter:brightness(1.12)}100%{filter:brightness(1);transform:scale(1.07)}}
+@keyframes lanternBloom{0%{opacity:0;transform:scale(.7)}45%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes journalUnfolds{0%{transform:rotateY(0);opacity:1}60%{opacity:1}100%{transform:rotateY(-110deg);opacity:0}}
+@keyframes glassDoorLeft{0%{transform:none;opacity:1}100%{transform:translateX(-48%) rotateY(42deg);opacity:0}}
+@keyframes glassDoorRight{0%{transform:none;opacity:1}100%{transform:translateX(48%) rotateY(-42deg);opacity:0}}
+@keyframes landscapeUnveils{from{transform:scale(1.075);filter:brightness(.82)}to{transform:scale(1);filter:brightness(1)}}
+@keyframes paperSettles{from{transform:perspective(1200px) rotateY(5deg) scale(1.025)}to{transform:none}}
+@keyframes heroLineArrives{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.revealing *, .openingActive, .openingActive:after{animation:none!important}.openingActive{opacity:0}}
+/* Approved wedding stationery collection — intrinsic artwork, editable type. */
+.maison{--paper:#f7f1e6;--ink:#24231d;--muted:#665947;--accent:#96713a}
+.bloom{--paper:#fff3e8;--ink:#55172a;--muted:#745044;--accent:#871e39}
+.sage{--paper:#f5ebdd;--ink:#531d28;--muted:#705a42;--accent:#8a2634}
+.coutureHero{position:relative;container-type:inline-size;width:min(100%,620px);margin:0 auto;isolation:isolate;overflow:hidden}
+.coutureArt{display:block;width:100%;height:auto}
+.coutureWords{position:absolute;top:3%;left:5%;right:5%;text-align:center;color:var(--ink)}
+.coutureBrand{display:block;font-family:'Cormorant Garamond',serif;font-size:2.8cqw;letter-spacing:.25em}
+.coutureWords h1{font-size:11.3cqw;line-height:1.05;margin:6cqw 0 2cqw;letter-spacing:-.045em;overflow-wrap:anywhere}
+.coutureWords time{font-family:'Cormorant Garamond',serif;font-size:2.5cqw;letter-spacing:.2em;text-transform:uppercase}
+.coutureWords .coutureTagline{font:italic 4.1cqw/1.35 'Cormorant Garamond',serif;margin:3.5cqw 0 4cqw}
+.coutureCta{display:inline-block;font:3.3cqw/1.2 'Cormorant Garamond',serif;padding:2.3cqw 5cqw;background:#997337;color:#fff9ed!important;border:1px solid #c5aa75;border-radius:30px}
+.bloom .coutureWords{top:8%;left:18%;right:16%}
+.bloom .coutureBrand{font-size:2.5cqw}
+.coutureWords .weddingLabel{font:2.4cqw/1.6 'Cormorant Garamond',serif;letter-spacing:.17em;margin:8cqw -4cqw 0}
+.bloom .coutureWords h1{font-size:13cqw;margin:3cqw 0 4cqw;line-height:.9;letter-spacing:-.035em}
+.bloom .coutureWords h1 span{display:block}.bloom .coutureWords h1 i{display:block;font-size:.65em;font-weight:400;color:#ac6b5c;margin:1.5cqw 0}
+.bloom .coutureWords time{font-size:2.4cqw;letter-spacing:.09em}
+.bloom .coutureWords .coutureTagline{font-size:5cqw;margin:3.5cqw -6cqw}
+.bloom .coutureCta{background:#7a142b;border-color:#7a142b;border-radius:0;padding:2.4cqw 5cqw}
+.sage .coutureWords{top:3%;left:6%;right:6%}
+.sage .coutureBrand{text-align:left;font-size:3cqw}
+.sage .coutureWords h1{margin-top:9cqw;font-size:11cqw}
+.sage .coutureWords .weddingLabel{margin:2.5cqw 0 0;font-size:2.8cqw;letter-spacing:.12em}
+.sage .coutureWords .coutureTagline{margin:1.7cqw 0;font-size:4.7cqw}
+.boardingPass{position:absolute;top:58.8%;left:9%;width:62%;height:21%;color:#3c291c}
+.passBrand{font:3cqw 'Cormorant Garamond',serif;letter-spacing:.18em}.passBrand small{display:block;font:1.3cqw 'DM Sans',sans-serif;letter-spacing:.2em;margin-top:.7cqw}
+.boardingPass dl{display:grid;grid-template-columns:1fr 1fr;gap:1.7cqw 3cqw;margin:6cqw 0 1.4cqw}.boardingPass dt{font-size:1.25cqw;letter-spacing:.16em}.boardingPass dd{font:2.1cqw 'Cormorant Garamond',serif;margin:.5cqw 0 0;text-transform:uppercase}.boardingPass p{font:italic 2.6cqw 'Cormorant Garamond',serif;margin:0}
+.ticketStub{position:absolute;top:60%;left:78%;width:17%;text-align:center;color:#70532c}.ticketStub b{font:3cqw 'Cormorant Garamond',serif}.ticketStub span{display:block;font-size:1.25cqw;letter-spacing:.08em;line-height:2;margin-top:5cqw}
+.boardingCta{position:absolute;bottom:2.5%;left:24%;right:24%;text-align:center;background:#621827;border:1px solid #b79658;border-radius:10px;padding:2.5cqw 1cqw;font-size:3.2cqw}
+.couture .story{max-width:1050px;margin:auto;gap:30px;padding:50px 7%;grid-template-columns:1.2fr 1fr;align-items:start}
+.couture .story h2{font-size:clamp(29px,5vw,54px)}.couture .storyWords p{font-size:14px;line-height:1.7}
+.couture .story figure{padding:10px 10px 18px;background:#fffbf2;box-shadow:0 9px 20px #51392318;transform:rotate(5deg)}.couture .story figcaption{font-size:16px;text-align:center}.couture .storySignature{font-size:21px;letter-spacing:.08em}
+.bloom .story{background:#fae7db}.bloom .story figure{transform:rotate(4deg)}
+.sage .story figure{transform:rotate(6deg)}.sage .story{border-bottom:1px solid #c0aa86}
+.couture .countdown{background:#eee2ce}.bloom .countdown{background:#7a142b;color:#fff5e8}.bloom .countdown .eyebrow{color:inherit}.sage .countdown{border-block:1px dashed #b49a6b;background:#f4e8d7}
+.maison .schedule{background:#eaf0ed}.bloom .schedule{background:#fff7f0}.sage .schedule ol{border-left:1px solid #a78351;padding-left:24px}.sage .schedule li{border-top:0;border-bottom:1px dashed #c4ae8b}
+.couture .gallery button{padding:10px;background:#fffaf1;box-shadow:0 5px 14px #51392315}.couture .gallery button img{object-fit:cover}.couture .gallery button>span{padding:0 7px 7px}.bloom .gallery{background:#f5ddd0}.maison .gallery{background:#efe6d6}.sage .gallery{background:#e8ddc9}
+.couture .location{background:#ece3d1}.bloom .location{background:#fce8df}.sage .location{background:#661e2c;color:#fff4dd}.sage .location .eyebrow{color:#fff4dd}
+.couture .dresscode{border-bottom:1px solid #b49a6b55}.bloom .dresscode blockquote{color:#7a142b}.sage .dresscode blockquote{border-block:1px dashed #b49a6b;padding:28px 0}
+.couture .rsvp{background:#f0e5d4}.bloom .rsvp{background:#fce5db}.couture form button{background:var(--accent);color:#fffaf1}.couture .footer{background:#514535}.bloom .footer,.sage .footer{background:#601c2a}
+.couture .opening{background:#f6eedf;perspective:1300px}
+.couture .openingImage{object-fit:contain;background:#f6eedf}
+.couture .openingWords{justify-content:flex-end;background:transparent;color:#462c22;padding-bottom:6svh;text-shadow:0 1px 4px #fff5df}
+.couture .openingWords>span,.couture .openingWords h1,.couture .openingWords p{display:none}
+.couture .openingWords button{background:#fff5e9f2;color:#572032;border-color:#b99864;border-radius:40px;box-shadow:0 4px 20px #351c2120;font-family:'Cormorant Garamond',serif;font-size:22px;padding:15px 30px}
+.couture .openingActive{background:transparent;animation:coutureDissolve 1.9s ease both}
+.maison .openingActive .openingImage{transform-origin:50% 35%;animation:letterUnseals 1.9s cubic-bezier(.2,.65,.25,1) both}
+.bloom .openingActive .openingImage{transform-origin:50% 10%;animation:ribbonUnfolds 1.9s cubic-bezier(.2,.65,.25,1) both}
+.sage .openingActive .openingImage{transform-origin:15% center;animation:passportOpens 1.9s cubic-bezier(.2,.65,.25,1) both;backface-visibility:hidden}
+.revealing .coutureArt{animation:coutureSceneArrives 2.5s cubic-bezier(.16,1,.3,1) both}
+.revealing .coutureWords>*{animation:heroLineArrives 1.2s cubic-bezier(.16,1,.3,1) both;animation-delay:.45s}.revealing .coutureWords h1{animation-delay:.6s}.revealing .coutureWords time{animation-delay:.75s}.revealing .coutureWords .coutureTagline{animation-delay:.85s}.revealing .coutureCta{animation:heroLineArrives 1.2s ease .95s both}
+.revealing .boardingPass,.revealing .ticketStub{animation:ticketArrives 1.5s cubic-bezier(.16,1,.3,1) .5s both}
+@keyframes coutureDissolve{0%,15%{opacity:1}100%{opacity:0}}
+@keyframes letterUnseals{0%{transform:none}100%{transform:perspective(1300px) rotateX(15deg) translateY(30%) scale(1.12);opacity:0}}
+@keyframes ribbonUnfolds{0%{transform:none}100%{transform:perspective(1300px) rotateX(-28deg) translateY(-30%) scale(1.08);opacity:0}}
+@keyframes passportOpens{0%{transform:none}100%{transform:perspective(1300px) rotateY(-100deg);opacity:0}}
+@keyframes coutureSceneArrives{from{transform:scale(1.045)}to{transform:scale(1)}}
+@keyframes ticketArrives{from{opacity:0;transform:translateY(18px) rotate(-14deg)}to{opacity:1;transform:rotate(-14deg)}}
+@media(max-width:700px){.couture .story{padding:30px 6%;gap:20px}.couture .story h2{font-size:31px}.couture .storyWords p{font-size:12px;line-height:1.6}.couture .story figure{padding:6px 6px 12px}.couture .story figcaption{font-size:14px}.couture .storySignature{font-size:17px}.couture .gallery>div{grid-template-columns:1fr 1fr}.couture .gallery button img{height:190px}.couture .gallery button:first-child{grid-column:1/-1}.couture .gallery button:first-child img{height:300px}.couture .openingImage{object-fit:cover}}
+@media(max-width:350px){.couture .story{grid-template-columns:1fr}.couture .story figure{max-width:75%;margin:auto}}
+@media(prefers-reduced-motion:reduce){.couture *, .couture .openingActive{animation:none!important;transition:none!important}.couture .openingActive{opacity:0}}
+/* Fidelity refinements from the first source comparison. */
+.coutureBrand small{display:block;font-family:'DM Sans',sans-serif;font-size:1.7cqw;letter-spacing:.3em;margin-top:.7cqw}
+.maison .coutureBrand{font-size:4.2cqw}.maison .coutureWords h1{font-size:13cqw;margin-top:5.3cqw}.maison .coutureWords h1 i{font-style:normal;color:#a18452}
+.maison .coutureWords time{font-size:3.1cqw}.maison .coutureWords .coutureTagline{font-size:4.3cqw;margin-top:3cqw;margin-bottom:4cqw}.maison .coutureCta{font-size:3.6cqw}
+.lakeNote{position:absolute;top:51%;right:7%;font:italic 2.7cqw/1.35 'Cormorant Garamond',serif!important;color:#fff8e9;text-align:center;margin:0;text-shadow:0 1px 3px #384338}
+.sealInitials{position:absolute;top:7.1%;right:17.8%;font:italic 4cqw 'Cormorant Garamond',serif;letter-spacing:-.12em;color:#ac8b5a;transform:rotate(8deg)}
+.travelNote{position:absolute;top:2.5%;right:7%;font:italic 2.2cqw/1.5 'Cormorant Garamond',serif!important;color:#594936;margin:0;max-width:27%}
+.sage .coutureBrand{width:48%;font-size:3.5cqw}.sage .coutureBrand small{font-size:1.4cqw;letter-spacing:.2em;line-height:1.8;margin-top:1cqw}
+.sage .coutureWords h1{font-size:12.7cqw;margin-top:7.5cqw}.sage .coutureWords h1 i{font-style:normal;font-size:.82em}
+.passportInitials{position:absolute;top:44%;left:22%;color:#bd9b53;font:6cqw 'Cormorant Garamond',serif;transform:rotate(-9deg)}
+.storyItinerary{list-style:none;margin:25px 0;padding:0 0 0 15px;border-left:1px solid #b59a6a}.storyItinerary li{display:flex;gap:15px;margin:0 0 25px}.storyItinerary time{font:italic 23px 'Cormorant Garamond',serif}.storyItinerary h3{font-size:26px}.storyItinerary p{margin:5px 0 0}
+.couture .story img{aspect-ratio:3/4;object-fit:cover}.couture .story figure{transform:rotate(5deg)}
+@media(max-width:700px){.couture .story h2{font-size:27px;letter-spacing:-.045em}.maison .story h2{white-space:nowrap;font-size:25px}.couture .story figure{margin-top:5px}.storyItinerary{margin:20px 0;padding-left:10px}.storyItinerary li{gap:8px;margin-bottom:22px}.storyItinerary time{font-size:18px}.storyItinerary h3{font-size:22px}.sage .story{grid-template-columns:1.15fr 1fr}.sage .story h2{font-size:29px}}
+.sage .coutureWords h1{margin-top:5cqw}.sage .coutureWords .coutureTagline{font-size:4.4cqw}
+.boardingPass dd{font-size:2.7cqw}.boardingPass dt{font-size:1.6cqw}.ticketStub span{font-size:1.45cqw}
+
+.boardingPass{top:64%;left:9%;width:61%;transform:rotate(-14deg)}.ticketStub{top:58%;left:79%;transform:rotate(-14deg)}.passportInitials{top:47%;left:25%}.sage .boardingCta{bottom:1.8%;left:23%;right:23%}
+
+.openingScene{position:absolute;top:50%;left:50%;width:min(100%,620px);aspect-ratio:2/3;transform:translate(-50%,-50%);perspective:1500px}
+.openingScene img{object-fit:contain;backface-visibility:hidden}
+.envelopeFlap{clip-path:polygon(18% 57%,83% 57%,50% 74.7%);transform-origin:50% 57%}
+.bloomLeafLeft{clip-path:inset(6% 49.8% 31% 16%);transform-origin:50% 50%}.bloomLeafRight{clip-path:inset(6% 13% 31% 50%);transform-origin:50% 50%}
+.passportPage{clip-path:inset(17% 14% 21% 18%);transform-origin:18% 50%}
+.couture .openingActive{animation:sceneDissolves 1.9s ease both}
+.openingActive .sceneBase{animation:sceneBaseLeaves 1.9s ease both}
+.openingActive .envelopeFlap{animation:envelopeFlapOpens 1.9s cubic-bezier(.2,.65,.25,1) both}
+.openingActive .bloomLeafLeft{animation:floralLeftOpens 1.9s cubic-bezier(.2,.65,.25,1) both}.openingActive .bloomLeafRight{animation:floralRightOpens 1.9s cubic-bezier(.2,.65,.25,1) both}
+.openingActive .passportPage{animation:passportPageOpens 1.9s cubic-bezier(.2,.65,.25,1) both}
+@keyframes sceneDissolves{0%,40%{opacity:1}100%{opacity:0}}
+@keyframes sceneBaseLeaves{0%,20%{opacity:1}65%,100%{opacity:0}}
+@keyframes envelopeFlapOpens{0%{transform:none}60%{transform:rotateX(150deg);opacity:1}100%{transform:rotateX(165deg);opacity:0}}
+@keyframes floralLeftOpens{0%{transform:none}65%{transform:rotateY(105deg);opacity:1}100%{transform:rotateY(120deg);opacity:0}}
+@keyframes floralRightOpens{0%{transform:none}65%{transform:rotateY(-105deg);opacity:1}100%{transform:rotateY(-120deg);opacity:0}}
+@keyframes passportPageOpens{0%{transform:none}70%{transform:rotateY(-110deg);opacity:1}100%{transform:rotateY(-140deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.openingScene *{animation:none!important}.couture .openingActive{animation:none!important;opacity:0}}
+.coutureCta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:max(14px,3.6cqw)}.maison .coutureCta{background:#89632f}.boardingCta{display:flex;font-size:max(14px,3.2cqw)}
+
+.boardingPass dl{grid-template-columns:1fr 1.1fr .8fr;gap:1.3cqw 2cqw}.boardingPass dd{font-size:2.45cqw}.boardingPass dt{font-size:1.5cqw}.sage .story h2{font-size:24px;white-space:nowrap;letter-spacing:-.05em}
+/* Bloom: seal release, silk draw-through, then paper opening. */
+.ribbonPaperLeft{clip-path:inset(6% 49.8% 31% 16%);transform-origin:50% 40%}
+.ribbonPaperRight{clip-path:inset(6% 13% 31% 50%);transform-origin:50% 40%}
+.ribbonLoopLeft{clip-path:polygon(14% 21%,51% 21%,51% 31%,42% 33%,42% 38%,14% 38%);transform-origin:49% 37%}
+.ribbonLoopRight{clip-path:polygon(54% 21%,91% 21%,91% 38%,60% 38%,60% 32%,54% 31%);transform-origin:55% 37%}
+.ribbonTailLeft{clip-path:polygon(0 38%,42% 38%,43% 44%,51% 44%,51% 69%,0 69%);transform-origin:49% 40%}
+.ribbonTailRight{clip-path:polygon(60% 38%,100% 38%,100% 70%,55% 70%,55% 44%,60% 44%);transform-origin:55% 40%}
+.ribbonBeltLeft{clip-path:inset(28% 57% 59.5% 12%);transform-origin:43% 36%}
+.ribbonBeltRight{clip-path:inset(28% 10% 59.5% 61%);transform-origin:61% 36%}
+.ribbonWaxSeal{clip-path:polygon(48% 31.3%,56% 31.8%,60% 35%,60.8% 40.5%,56% 44.4%,48% 44.4%,43% 42%,41.5% 37%,43.5% 33%);transform-origin:52% 38%}
+.bloom .openingActive{animation:bloomRibbonSceneLeaves 3.4s ease both}
+.openingActive .ribbonOriginal{animation:bloomOriginalLeaves .22s linear both}
+.openingActive .ribbonWaxSeal{animation:bloomSealReleases .8s cubic-bezier(.2,.7,.3,1) .08s both}
+.openingActive .ribbonLoopLeft{animation:bloomLeftLoopUnties 1.65s cubic-bezier(.3,.05,.2,1) .22s both}
+.openingActive .ribbonLoopRight{animation:bloomRightLoopUnties 1.65s cubic-bezier(.3,.05,.2,1) .3s both}
+.openingActive .ribbonTailLeft{animation:bloomLeftTailDraws 1.85s cubic-bezier(.25,.55,.2,1) .22s both}
+.openingActive .ribbonTailRight{animation:bloomRightTailDraws 1.85s cubic-bezier(.25,.55,.2,1) .3s both}
+.openingActive .ribbonBeltLeft{animation:bloomLeftBeltSlides 1.65s cubic-bezier(.25,.6,.3,1) .55s both}
+.openingActive .ribbonBeltRight{animation:bloomRightBeltSlides 1.65s cubic-bezier(.25,.6,.3,1) .55s both}
+.openingActive .ribbonPaperBase{animation:bloomPaperBackdropLeaves 3.4s ease both}
+.openingActive .ribbonPaperLeft{animation:floralLeftOpens 1.65s cubic-bezier(.2,.65,.25,1) 1.7s both}
+.openingActive .ribbonPaperRight{animation:floralRightOpens 1.65s cubic-bezier(.2,.65,.25,1) 1.78s both}
+.bloom.revealing .coutureArt{animation-delay:1.35s;animation-duration:2.05s}
+.bloom.revealing .coutureWords>*{animation-delay:1.85s}.bloom.revealing .coutureWords h1{animation-delay:2s}.bloom.revealing .coutureWords time{animation-delay:2.15s}.bloom.revealing .coutureWords .coutureTagline{animation-delay:2.25s}.bloom.revealing .coutureCta{animation-delay:2.35s}
+@keyframes bloomOriginalLeaves{to{opacity:0}}
+@keyframes bloomSealReleases{0%{transform:none;opacity:1}35%{transform:translateY(-3%) scale(1.1) rotate(-8deg);opacity:1}100%{transform:translate(6%,24%) scale(.75) rotate(24deg);opacity:0}}
+@keyframes bloomLeftLoopUnties{0%{transform:none;opacity:1}35%{transform:rotate(-8deg) scaleX(.78);opacity:1}68%{transform:translateX(-7%) rotate(-14deg) scaleX(.32) scaleY(.65);opacity:1}100%{transform:translateX(-36%) rotate(-22deg) scaleX(.08) scaleY(.35);opacity:0}}
+@keyframes bloomRightLoopUnties{0%{transform:none;opacity:1}35%{transform:rotate(8deg) scaleX(.78);opacity:1}68%{transform:translateX(7%) rotate(14deg) scaleX(.32) scaleY(.65);opacity:1}100%{transform:translateX(36%) rotate(22deg) scaleX(.08) scaleY(.35);opacity:0}}
+@keyframes bloomLeftTailDraws{0%{transform:none;opacity:1}35%{transform:translate(-3%,1%) rotate(6deg);opacity:1}70%{transform:translate(-18%,0) rotate(30deg) scaleY(.8);opacity:1}100%{transform:translate(-72%,-8%) rotate(58deg) scaleY(.65);opacity:0}}
+@keyframes bloomRightTailDraws{0%{transform:none;opacity:1}35%{transform:translate(3%,1%) rotate(-6deg);opacity:1}70%{transform:translate(18%,0) rotate(-30deg) scaleY(.8);opacity:1}100%{transform:translate(72%,-8%) rotate(-58deg) scaleY(.65);opacity:0}}
+@keyframes bloomLeftBeltSlides{0%{transform:none;opacity:1}50%{transform:translateX(-12%);opacity:1}100%{transform:translateX(-75%) rotate(-6deg);opacity:0}}
+@keyframes bloomRightBeltSlides{0%{transform:none;opacity:1}50%{transform:translateX(12%);opacity:1}100%{transform:translateX(75%) rotate(6deg);opacity:0}}
+@keyframes bloomPaperBackdropLeaves{0%,51%{opacity:1}84%,100%{opacity:0}}
+@keyframes bloomRibbonSceneLeaves{0%,52%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ribbonScene *,.bloom.revealing *{animation:none!important;transition:none!important}.bloom .openingActive{animation:none!important;opacity:0}}
+
+.bloom .openingActive{background:#f6eedf}
+
+.bloom.revealing .story,.bloom.revealing .schedule{animation:storyArrives 1.2s ease 2.15s both}
+
+.entered .coutureWords>*,.entered .landscapeWords>*,.entered .journalWords>*,.entered .coutureCta{animation:none!important;transform:none;opacity:1;will-change:auto}
+
+.maison .coutureWords h1,.bloom .coutureWords h1{font-size:calc(13cqw * var(--couture-name-scale,1))}.sage .coutureWords h1{font-size:calc(12.7cqw * var(--couture-name-scale,1))}
+.rsvp>button{background:var(--accent);color:var(--paper);border:1px solid var(--accent);min-height:48px;padding:14px 28px;font-size:18px;margin-top:20px}.guestbook>a{display:inline-block;padding:14px 24px;border:1px solid var(--accent);margin-top:20px}

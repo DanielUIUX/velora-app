@@ -29,6 +29,7 @@ export type VeloraInvitationDocumentV1 = {
        * Essential templates may ignore this field entirely.
        */
       experience?: SignatureExperienceConfigV1;
+      story_collection?: string;
     };
   };
 
@@ -36,6 +37,7 @@ export type VeloraInvitationDocumentV1 = {
     kicker: string;
     names: string;
     date_text: string;
+    event_date?: string;
     button_text: string;
 
     background: {
@@ -77,6 +79,7 @@ export type VeloraInvitationDocumentV1 = {
     };
 
     gallery: {
+      images?: string[];
       enabled: boolean;
       title: string;
       description: string;

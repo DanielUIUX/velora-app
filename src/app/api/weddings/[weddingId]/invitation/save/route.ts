@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
+import {isStoryCollection} from "@/lib/velora/story-collections";
 
 import {
   isVeloraInvitationDocumentV1,
@@ -15,6 +16,7 @@ type RouteContext = {
 
 type SaveInvitationBody = {
   document?: VeloraInvitationDocumentV1;
+  expectedDraftVersion?: number;
 };
 
 export async function POST(
@@ -67,7 +69,7 @@ export async function POST(
    * 3. Verificăm că este un document VELORA valid.
    */
   if (
-    !body.document ||
+    !body || !body.document ||
     !isVeloraInvitationDocumentV1(body.document)
   ) {
     return NextResponse.json(
@@ -79,6 +81,16 @@ export async function POST(
         status: 400,
       }
     );
+  }
+
+  const doc=body.document;
+  if(!doc.template||!doc.sections||!doc.sections.story||!doc.sections.gallery||typeof doc.sections.story.image!=="string"||(doc.sections.gallery.images!==undefined&&!Array.isArray(doc.sections.gallery.images))){
+    return NextResponse.json({ok:false,error:"Conținutul invitației nu este valid."},{status:400});
+  }
+  const collection=doc.template.style?.story_collection;
+  if(collection){
+    const expectedKey=collection==="maison"||collection==="sage"?collection:"bloom";
+    if(!isStoryCollection(collection)||doc.template.key!==expectedKey)return NextResponse.json({ok:false,error:"Modelul invitației nu este valid."},{status:400});
   }
 
   /*
@@ -128,6 +140,21 @@ export async function POST(
     );
   }
 
+  if(body.expectedDraftVersion!==undefined && (!Number.isInteger(body.expectedDraftVersion)||body.expectedDraftVersion!==Number(invitation.draft_version))){
+    return NextResponse.json({ok:false,error:"Invitația a fost modificată în altă filă. Reîncarcă pagina înainte de a salva."},{status:409});
+  }
+
+  // Only owned, persisted assets can be referenced by the account editor.
+  const references=[body.document.sections.story.image,...(body.document.sections.gallery.images||[])];
+  if(references.some(ref=>typeof ref!=="string"||/^(blob:|data:|javascript:)/i.test(ref))){
+    return NextResponse.json({ok:false,error:"Fotografiile trebuie încărcate în cont înainte de salvare."},{status:400});
+  }
+  const mediaIds=Array.from(new Set(references.filter(ref=>ref.startsWith("velora-media:")).map(ref=>ref.slice(13))));
+  if(mediaIds.length){
+    const {data:assets,error:assetError}=await supabase.from("media_assets").select("id").eq("wedding_id",weddingId).in("id",mediaIds);
+    if(assetError||assets?.length!==mediaIds.length)return NextResponse.json({ok:false,error:"Una dintre fotografii nu aparține acestei nunți sau nu mai este disponibilă."},{status:400});
+  }
+
   /*
    * 5. Creștem versiunea draftului.
    *
@@ -164,6 +191,7 @@ export async function POST(
         user.id,
     })
     .eq("id", invitation.id)
+    .eq("draft_version",currentDraftVersion)
     .select(
       `
         id,
@@ -176,6 +204,7 @@ export async function POST(
     .single();
 
   if (updateError) {
+    if(updateError.code==="PGRST116")return NextResponse.json({ok:false,error:"Draftul s-a modificat între timp. Reîncarcă pagina înainte de a salva."},{status:409});
     return NextResponse.json(
       {
         ok: false,

@@ -37,7 +37,8 @@ export default function LoginPage() {
       return;
     }
 
-    window.location.assign("/app");
+    const next=new URLSearchParams(window.location.search).get("next");
+    window.location.assign(next?.startsWith("/app/")&&!next.includes("\\")?next:"/app");
   }
 
   return (

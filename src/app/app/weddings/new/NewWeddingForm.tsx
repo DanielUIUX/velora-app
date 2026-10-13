@@ -2,6 +2,7 @@
 
 import { FormEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import {isStoryCollection} from "@/lib/velora/story-collections";
 import { createClient } from "@/lib/supabase/client";
 
 type NewWeddingFormProps = {
@@ -161,7 +162,8 @@ export default function NewWeddingForm({
       setStatus("Nunta a fost creată ✓");
 
       // Mergem direct în dashboard-ul nunții nou create.
-      window.location.assign(`/app/weddings/${wedding.id}`);
+      const model=new URLSearchParams(window.location.search).get("model");
+      window.location.assign(model&&isStoryCollection(model)?`/app/weddings/${wedding.id}/invitation?model=${model}`:`/app/weddings/${wedding.id}`);
     } catch (err) {
       console.error("VELORA create wedding error:", err);
 

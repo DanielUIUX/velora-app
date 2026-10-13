@@ -1,5 +1,7 @@
 "use client";
 
+import CollectionInvitationRenderer from "./CollectionInvitationRenderer";
+import {isStoryCollection} from "@/lib/velora/story-collections";
 import ClassicInvitationRenderer, {
   type PublicInvitationRendererProps,
 } from "@/components/invitations/ClassicInvitationRenderer";
@@ -24,6 +26,7 @@ export type { PublicInvitationRendererProps } from "@/components/invitations/Cla
 export default function PublicInvitationRenderer(
   props: PublicInvitationRendererProps
 ) {
+  if(isStoryCollection(props.document.template.style.story_collection||"")) return <CollectionInvitationRenderer {...props}/>;
   const templateKey = props.document.template.key as TemplateKey;
   const registeredTemplate = getRegisteredTemplate(templateKey);
 
