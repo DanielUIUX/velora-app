@@ -133,7 +133,7 @@ export default function LoginPage() {
           <p className="mt-7 text-center text-sm text-[#77736d]">
             Nu ai încă un cont?{" "}
             <Link
-              href="/register"
+              href="/register" onClick={e=>{const next=new URLSearchParams(window.location.search).get("next");if(next?.startsWith("/app/")&&!next.includes("\\")){e.preventDefault();window.location.assign(`/register?next=${encodeURIComponent(next)}`);}}}
               className="font-semibold text-[#171714] underline underline-offset-4"
             >
               Creează cont gratuit

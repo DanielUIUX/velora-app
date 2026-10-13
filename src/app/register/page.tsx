@@ -38,6 +38,8 @@ export default function RegisterPage() {
     setLoading(true);
 
     const origin = window.location.origin;
+    const candidate=new URLSearchParams(window.location.search).get("next");
+    const next=candidate?.startsWith("/app/")&&!candidate.includes("\\")?candidate:null;
 
     const { error } = await supabase.auth.signUp({
       email: email.trim(),
@@ -46,7 +48,7 @@ export default function RegisterPage() {
         data: {
           full_name: name.trim(),
         },
-        emailRedirectTo: `${origin}/login?confirmed=1`,
+        emailRedirectTo: `${origin}/login?confirmed=1${next?`&next=${encodeURIComponent(next)}`:""}`,
       },
     });
 
@@ -83,7 +85,7 @@ export default function RegisterPage() {
           </p>
 
           <Link
-            href="/login"
+            href="/login" onClick={e=>{const next=new URLSearchParams(window.location.search).get("next");if(next?.startsWith("/app/")&&!next.includes("\\")){e.preventDefault();window.location.assign(`/login?next=${encodeURIComponent(next)}`);}}}
             className="mt-8 flex h-14 w-full items-center justify-center rounded-2xl bg-[#171714] font-semibold text-white transition hover:bg-black"
           >
             Continuă către login
@@ -193,7 +195,7 @@ export default function RegisterPage() {
           <p className="mt-7 text-center text-sm text-[#77736d]">
             Ai deja cont?{" "}
             <Link
-              href="/login"
+              href="/login" onClick={e=>{const next=new URLSearchParams(window.location.search).get("next");if(next?.startsWith("/app/")&&!next.includes("\\")){e.preventDefault();window.location.assign(`/login?next=${encodeURIComponent(next)}`);}}}
               className="font-semibold text-[#171714] underline underline-offset-4"
             >
               Autentifică-te
