@@ -1,0 +1,20 @@
+"use client";
+import {useEffect,useState,type CSSProperties} from "react";
+import Image from "next/image";
+import type {NewRomanceKey} from "@/lib/velora/new-romance";
+import s from "./NewRomanceOpening.module.css";
+export const openingDurations={alba:3400,solenne:3000,aria:3600} as const;
+const assets={alba:["base","flap","seal"],solenne:["base","left"],aria:["paper","ribbon"]} as const;
+type Props={collection:NewRomanceKey;playing:boolean;onReady:()=>void;onComplete:()=>void;onError:()=>void};
+/** The scenery stays fixed; only the supplied physical cutouts move on their own hinges. */
+export default function NewRomanceOpening({collection,playing,onReady,onComplete,onError}:Props){
+ const [loaded,setLoaded]=useState<string[]>([]);
+ useEffect(()=>{if(assets[collection].every(part=>loaded.includes(part)))onReady();},[collection,loaded,onReady]);
+ const image=(part:string,className:string,style?:CSSProperties)=><Image src={`/velora/collections/${collection}-opening-${part}.png`} alt="" fill sizes="(max-width:620px) 100vw, 620px" className={className} style={style} loading="eager" unoptimized onLoad={()=>setLoaded(previous=>previous.includes(part)?previous:[...previous,part])} onError={onError}/>;
+ return <div className={`${s.frame} ${s[collection]} ${playing?s.play:""}`} style={{"--opening-ms":`${openingDurations[collection]}ms`,"--fade-delay":`${openingDurations[collection]-450}ms`} as CSSProperties} data-opening-scene={collection}>
+ <div className={s.canvas}>
+ {collection==="alba"?<>{image("base",s.fixed)}{image("base",s.envelopeFront)}<div className={s.flapHinge}>{image("flap",s.flap)}</div>{image("seal",s.seal)}</>:collection==="solenne"?<>{image("base",s.fixed)}<div className={s.doorPlane}>{image("left",s.doorLeft)}<div className={s.mirror}>{image("left",s.doorRight)}</div></div></>:<>{image("paper",s.fixed)}{image("paper",s.paperLeft)}{image("paper",s.paperRight)}<div className={s.ribbonPlane}>{image("ribbon",s.beltLeft)}{image("ribbon",s.beltRight)}{image("ribbon",s.tailLeft)}{image("ribbon",s.tailRight)}{image("ribbon",s.loopLeft)}{image("ribbon",s.loopRight)}{image("ribbon",s.knot)}</div></>}
+ </div>
+ {playing&&<div className={s.finish} onAnimationEnd={event=>{if(event.target===event.currentTarget)onComplete();}} aria-hidden="true"/>}
+ </div>;
+}

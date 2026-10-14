@@ -27,3 +27,8 @@ Both optimized webpack builds and TypeScript passed. Existing 17 account/section
 Generated artwork and live font rasterization are visually close, not pixel-identical. Small decorative icon and texture details differ. Additional saved sections are intentionally below the selected primary composition. This is a functional faithful implementation, not a guarantee of bit-for-bit raster reproduction.
 
 final result: passed
+
+## Opening refinement — 2026-10-14
+Alba, Solenne and Aria now use independent transparent physical cutouts. Scenery stays fixed; wax/flap, hinged glass leaves and ribbon loops/tails are animated separately. Fixed 2:3 artwork coordinates prevent mobile crops from misaligning the layers. Hero text enters during the final scene fade. Asset failures and reduced-motion requests bypass the opening; completion unlocks scrolling, with a watchdog fallback. Solenne perspective is clipped to its scene bounds.
+
+Verified in the browser at 390x844: all three openings complete and restore body scrolling; replay is available. Alba RSVP still opens the five-step demo dialog without sending data. Production builds and TypeScript pass for site and app; focused component lint passes. Browser screenshots in root outputs record the opening phases. These are CSS perspective/deformation animations over separate raster assets, not a cloth simulation or generated video.
