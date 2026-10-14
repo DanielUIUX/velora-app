@@ -195,3 +195,11 @@
  .theme[data-theme="la-serre"] :global(main > [data-invitation-section="schedule"] li){border-bottom:1px solid var(--section-line);padding:20px 0}
 }
 @media(prefers-reduced-motion:reduce){.theme :global(*){scroll-behavior:auto!important}.theme :global(main > [data-invitation-section="gallery"] button){transition:none}}
+.theme :global(main > [data-extra-section="video"]){text-align:center}
+.theme :global(main > [data-extra-section="video"] > div){border-radius:var(--section-radius);border-color:var(--section-line);background:var(--section-tint);color:var(--ink)}
+.theme[data-theme="aria"] :global(main > [data-extra-section="video"] > div),.theme[data-theme="bloom"] :global(main > [data-extra-section="video"] > div){border-radius:18px}
+.theme[data-theme="solenne"] :global(main > [data-extra-section="video"] > div){border:3px double #a78553}
+.theme[data-theme="maison"] :global(main > [data-extra-section="video"] > div),.theme[data-theme="serata"] :global(main > [data-extra-section="video"] > div),.theme[data-theme="perla"] :global(main > [data-extra-section="video"] > div){border:3px double var(--accent)}
+.theme[data-theme="sage"] :global(main > [data-extra-section="video"] > div),.theme[data-theme="herbarium"] :global(main > [data-extra-section="video"] > div){border-style:dashed}
+.theme[data-theme="sylva"] :global(main > [data-extra-section="video"] > div){border-color:#cba979;background:#1a3435}
+.theme[data-theme="limona"] :global(main > [data-extra-section="video"] > div){border-top:4px solid #123d66}

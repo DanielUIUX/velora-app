@@ -26,7 +26,7 @@ export default function StoryCollectionExperience({collection,document,plan="exc
  const portrait=getImageProps({src:c.hero,alt:"",width:1024,height:1536,sizes:"100vw",priority:true}).props;
  const wide=getImageProps({src:c.wide,alt:"",width:1536,height:1024,sizes:"100vw",priority:true}).props;
  useEffect(()=>{if(entered)main.current?.focus({preventScroll:true});},[entered]);
- const extras=plan!=="essential";
+ const extras=plan!=="essential"&&document.sections.story.enabled;
  useEffect(()=>{if(entered)return;const before=window.document.body.style.overflow;window.document.body.style.overflow="hidden";return()=>{window.document.body.style.overflow=before;};},[entered]);
  useEffect(()=>{if(!opening)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const id=window.setTimeout(()=>setEntered(true),reduced?100:collection==="bloom"?3400:couture?1900:1500);return()=>window.clearTimeout(id);},[opening,couture,collection]);
  useEffect(()=>{if(!eventDate)return;const update=()=>setDays(Math.max(0,Math.ceil((new Date(`${eventDate}T15:00:00+03:00`).getTime()-Date.now())/86400000)));update();const id=window.setInterval(update,60000);return()=>window.clearInterval(id);},[eventDate]);

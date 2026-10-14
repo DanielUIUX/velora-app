@@ -3423,6 +3423,7 @@ export default function ClassicInvitationRenderer({
               <section
                 key={section.id}
                 id={section.id}
+                data-extra-section={section.type}
                 data-animation={getSectionAnimation(document, section.id)}
                 className={`section new-section relative overflow-hidden px-8 py-14 text-center ${sectionRadiusClass}`}
                 style={{
@@ -3531,8 +3532,8 @@ export default function ClassicInvitationRenderer({
 
                 {section.type === "video" && (
                   <div
-                    className="mx-auto mt-6 max-w-[700px] overflow-hidden bg-[#171717]"
-                    style={{ borderRadius: cardRadius }}
+                    className="mx-auto mt-6 max-w-[700px] overflow-hidden"
+                    style={{ borderRadius: cardRadius, background: visual.paperAlt, color: visual.ink, border: `1px solid ${surfaceBorder}` }}
                   >
                     {videoSource(settings.url)?.kind==="video"?<video controls preload="metadata" src={videoSource(settings.url)!.url} className="aspect-video w-full"/>:videoEmbed ? (
                       <iframe
@@ -3543,8 +3544,8 @@ export default function ClassicInvitationRenderer({
                         allowFullScreen
                       />
                     ) : (
-                      <div className="grid aspect-video place-items-center text-white/65">
-                        Video
+                      <div className="grid aspect-video place-items-center px-6 text-center" style={{ color: visual.muted }}>
+                        Filmul vostru va apărea aici după adăugarea unui link video.
                       </div>
                     )}
                   </div>

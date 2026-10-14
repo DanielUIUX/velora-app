@@ -45,3 +45,16 @@ Verified in browser: all 12 opened and completed at 390x844, without horizontal 
 Visual corrections during review: preserve background artwork aspect ratio; increase supporting text readability; keep Bloom programme text on an opaque stationery panel; register Gallery/Location/Guestbook IDs in Trilogy; suppress duplicate legacy practical sections in managed previews. Reference heroes keep their original layout anchors. Existing raster material is reused; this iteration adds no generated video or cloth simulation.
 
 Validation: optimized production builds and TypeScript pass in both projects. Focused changed-renderer lint has no errors, with an existing spread-img alt warning. PublicRsvpFlow's pre-existing synchronous setActiveGuestToken effect still produces a strict lint error; the change to that file is limited to optional paper and card/header styling. Backend save/publish routes and persistence schema are unchanged. Production was not promoted.
+
+## Full section / plan coverage — 2026-10-14
+Final result: passed.
+
+Browser matrix: all 12 catalog models x Esential, Signature, Exclusiv = 36 successful mobile previews at 390x844. Every Esential preview contains hero, schedule, gallery, location/map and RSVP, and excludes story/Guestbook. Signature adds story, Guestbook and 3 optional types. Exclusiv contains all 8 editor-supported optional types: countdown, dress code, accommodation, transport, FAQ, video, quote and contacts. Core section presence and dress-code palettes were checked from the captured DOM. No horizontal overflow in any combination.
+
+Added video to Exclusiv collection demos and public package features. Its empty state is explicitly a design preview, with original collection artwork and a themed frame; it is not a playable sample film. Valid MP4/WebM and YouTube/Vimeo URLs retain native/embed players inside that themed frame. A final browser capture confirmed the Bloom poster loaded. Frames use the same paper, color, geometry and border treatment as the parent model. Extra sections receive collection context regardless of custom section ID or position.
+
+Older Flora, Epoque and Noir previews now expose the complete optional section set through the existing package query. All 8 types inherit the existing whole-document floral/botanical decor and model colors; their old black video empty frame is replaced by theme paper and border. Legacy botanical Sage's existing .section-wide theme remains intact. Basic remains outside the shop catalog.
+
+Also corrected the Esential story-link decision in StoryCollectionExperience: when story is disabled, the hero points to the existing schedule instead of an absent story. Customer content, saved enabled states, plan prices, billing tiers and persistence routes remain unchanged. Production was not promoted.
+
+Evidence: root outputs/invitation-plan-coverage.json, legacy-section-coverage.json, *-all-sections.png and all-tier-video-preview.png. Both production builds / TypeScript pass. Focused updated renderer lint passes with the existing spread-img alt warning in StoryCollectionExperience. Video playback against a customer film was not tested because no source film was supplied.
