@@ -48,6 +48,7 @@ type PublicRsvpFlowProps = {
   bodyFont: string;
   cardRadius: string;
   buttonRadius: string;
+  paper?: string;
 };
 
 function formatDateTime(value: string | null) {
@@ -86,6 +87,7 @@ export default function PublicRsvpFlow({
   bodyFont,
   cardRadius,
   buttonRadius,
+  paper = "#fffdf9",
 }: PublicRsvpFlowProps) {
   const [context, setContext] = useState<RsvpContext | null>(null);
   const [loading, setLoading] = useState(false);
@@ -429,8 +431,9 @@ export default function PublicRsvpFlow({
 
       <section
         className="relative z-10 flex max-h-[92dvh] w-full max-w-[680px] flex-col overflow-hidden rounded-t-[26px] bg-[#fffdf9] shadow-[0_30px_100px_rgba(0,0,0,.34)] sm:rounded-[26px]"
+        style={{ background: paper, borderRadius: cardRadius, border: `1px solid ${accent}` }}
       >
-        <header className="shrink-0 border-b border-[#ebe3d9] bg-[#fffdf9] px-5 pb-4 pt-5 sm:px-6">
+        <header className="shrink-0 border-b border-[#ebe3d9] bg-[#fffdf9] px-5 pb-4 pt-5 sm:px-6" style={{background:paper,borderColor:accent}}>
           <div className="flex items-start justify-between gap-4">
             <div>
               <span className="text-[8px] font-black uppercase tracking-[0.14em] text-[#7b5a33]">

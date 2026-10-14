@@ -13,3 +13,4 @@
 
 .flapHinge{position:absolute;inset:0;z-index:3;transform-origin:50% 20.2%;transform-style:preserve-3d}.flap{transform:translateY(-1.4%) scale(.61,.7)}.play .flap{animation:none}.play .flapHinge{animation:physicalFlap 1600ms cubic-bezier(.25,.6,.22,1) 420ms both}@keyframes physicalFlap{0%{transform:rotateX(0);opacity:1}75%{transform:rotateX(155deg);opacity:1}100%{transform:rotateX(170deg);opacity:0}}
 .solenne .canvas{overflow:hidden}
+.play{background:transparent}

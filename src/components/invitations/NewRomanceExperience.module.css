@@ -14,3 +14,9 @@
 .solenne .storyWords{width:48%}.solenne .storyWords h2{white-space:nowrap}.solenne .storyWords p{font-size:3cqw}.aria .storyWords p{font-size:2.7cqw}.aria .schedule li{position:relative}.timelinePoint{position:absolute;top:3.8cqw;left:33%;width:1.4cqw;height:1.4cqw;filter:invert(58%) sepia(30%) saturate(505%) hue-rotate(353deg)}
 
 .play .hero h1{animation:words 850ms var(--hero-delay) both}.play .date,.play .tagline,.play .heroButton{animation:words 700ms calc(var(--hero-delay) + 120ms) both}.play .heroArt{animation:reveal var(--opening-ms) ease both}
+
+/* The live hero is already loaded behind the cover; never fade into an opaque veil. */
+.play .entrance{background:transparent;pointer-events:none}
+.play .hero h1{animation-delay:900ms}
+.play .date,.play .tagline,.play .heroButton{animation-delay:1050ms}
+.entered .hero h1,.entered .date,.entered .tagline,.entered .heroButton{animation:none;opacity:1;transform:none}

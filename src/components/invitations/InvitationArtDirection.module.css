@@ -1,0 +1,197 @@
+/* Each collection carries its own material, composition and type through the document.
+   Only document sections are targeted; the approved hero artwork keeps its anchors. */
+.theme{--section-line:color-mix(in srgb,var(--accent) 35%,transparent);--section-surface:var(--paper);--section-tint:color-mix(in srgb,var(--accent) 7%,var(--paper));--section-radius:0px;--section-display:var(--romance-display,var(--trilogy-display,'Cormorant Garamond')),Georgia,serif}
+.theme :global(main > :is([data-invitation-section],[data-extra-section])){position:relative;isolation:isolate;flex-shrink:0;padding:64px 9%;background-color:var(--section-surface);color:var(--ink);border:0;overflow-wrap:anywhere;scroll-margin-top:20px}
+.theme :global(main > :is([data-invitation-section],[data-extra-section]) h2){font-family:var(--section-display);font-size:clamp(30px,6vw,44px);line-height:1.12;font-weight:400;letter-spacing:-.02em;margin:0 0 26px;white-space:normal;text-wrap:balance}
+.theme :global(main > :is([data-invitation-section],[data-extra-section]) p){font-size:17px;line-height:1.75;white-space:pre-line;max-width:54ch}
+.theme :global(main > :is([data-invitation-section],[data-extra-section]) h3){font-family:var(--section-display);font-size:25px;font-weight:400;line-height:1.2}
+.theme :global(main > [data-extra-section]){text-align:center;border-top:1px solid var(--section-line)}
+.theme :global(main > [data-extra-section] > h2){max-width:24ch;margin-inline:auto}
+.theme :global(main > [data-extra-section] > p){margin-inline:auto}
+.theme :global(main > [data-extra-section] article){border:1px solid var(--section-line);padding:26px;background:var(--section-tint);border-radius:var(--section-radius);text-align:left}
+.theme :global(main > [data-extra-section] article p){margin:10px 0 0}
+.theme :global(main > [data-extra-section] details){border-color:var(--section-line);padding:22px 0}
+.theme :global(main > [data-extra-section] summary){font-family:var(--section-display);font-size:23px;line-height:1.4}
+.theme :global(main > [data-extra-section] details p){font-size:16px}
+.theme :global(main > [data-extra-section="quote"]){padding-block:80px}
+.theme :global(main > [data-extra-section="quote"] h2){font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.theme :global(main > [data-extra-section="quote"] blockquote){font-family:var(--section-display);font-size:clamp(29px,6vw,42px);line-height:1.3;max-width:20ch;margin:30px auto;color:var(--ink)}
+.theme :global(main > [data-extra-section="countdown"] strong){font-family:var(--section-display);font-size:clamp(70px,16vw,100px);line-height:1.1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.theme :global(main > [data-extra-section="countdown"] small){font-family:inherit;font-size:14px;line-height:2.4;letter-spacing:.06em}
+.theme :global(main > [data-invitation-section="location"]){text-align:center}
+.theme :global(main > [data-invitation-section="location"] p){margin-inline:auto}
+.theme :global(main > [data-invitation-section="rsvp"]){text-align:center;background:var(--section-tint)}
+.theme :global(main > [data-invitation-section="rsvp"] > p){margin-inline:auto}
+.theme :global(main > [data-invitation-section="rsvp"] > button),.theme :global(main > [data-invitation-section="location"] a),.theme :global(main > [data-invitation-section="guestbook"] button),.theme :global(main > [data-invitation-section="guestbook"] a){display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:15px 25px;font-family:var(--section-display);font-size:20px;line-height:1.25;border:1px solid var(--accent);border-radius:var(--section-radius);background:var(--paper);color:var(--ink);text-decoration:none;cursor:pointer}
+.theme :global(main > [data-invitation-section="rsvp"] > button){background:var(--ink);border-color:var(--ink);color:var(--paper);margin:15px auto}
+.theme :global(main > [data-invitation-section="guestbook"]){text-align:center}
+.theme :global(main > [data-invitation-section="gallery"] img){display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.theme :global(main > [data-invitation-section="gallery"] button){transition:transform .2s ease;min-width:0}
+.theme :global(main > [data-invitation-section="gallery"] button:hover){transform:translateY(-3px)}
+.theme :global(main > [data-invitation-section="schedule"] ol){margin-top:32px}
+.theme :global(main > [data-invitation-section="schedule"] time){font-variant-numeric:lining-nums;white-space:nowrap}
+.theme :global(main > [data-invitation-section="schedule"] li){border-color:var(--section-line)}
+.theme :global(main > [data-invitation-section="guestbook"] .gb-v54-cover-inner){border-color:var(--accent);font-family:var(--section-display)}
+.theme :global(main > [data-invitation-section="guestbook"] dialog){background:var(--paper);color:var(--ink);border-color:var(--accent);border-radius:var(--section-radius)}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="story"]),.theme[data-theme="solenne"] :global(main > [data-invitation-section="story"]),.theme[data-theme="aria"] :global(main > [data-invitation-section="story"]){padding:0;min-height:90cqw;background-image:none}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="story"] > div),.theme[data-theme="solenne"] :global(main > [data-invitation-section="story"] > div),.theme[data-theme="aria"] :global(main > [data-invitation-section="story"] > div){padding:45px 6%;width:52%}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="story"]){background:#19213c;color:#fff3e4}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="story"] h2){font-size:30px}
+.theme :global(main > footer){padding:60px 9%;border-top:1px solid var(--section-line);text-align:center;background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.14em}
+.theme :global(main > footer strong){display:block;margin:16px auto;font-family:var(--section-display);font-size:42px;line-height:1.1;font-weight:400;letter-spacing:.08em}
+.theme :global(main > footer button){color:inherit;background:transparent;border:1px solid currentColor;border-radius:var(--section-radius);padding:12px 22px;min-height:44px;font-size:15px;letter-spacing:0}
+.theme :global(:is([data-invitation-section],[data-extra-section]) :is(button,a,summary):focus-visible){outline:3px solid var(--accent);outline-offset:5px}
+
+/* Aria — ivory silk, lilac folds, dance programme and soft album corners. */
+.theme[data-theme="aria"]{--section-tint:#eee3eb;--section-radius:999px;--section-surface:#faf5f1}
+.theme[data-theme="aria"] :global(main > :is([data-invitation-section],[data-extra-section])){background-image:url('/velora/collections/aria-program.png');background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;background-repeat:no-repeat;padding-bottom:90px}
+.theme[data-theme="aria"] :global(main > [data-invitation-section="schedule"] ol){display:block;text-align:left;margin-inline:5%}
+.theme[data-theme="aria"] :global(main > [data-invitation-section="schedule"] h2){font-size:32px;letter-spacing:0;text-transform:none}
+.theme[data-theme="aria"] :global(main > [data-invitation-section="schedule"] li){display:grid;grid-template-columns:70px 1fr;gap:24px;padding:22px 0;border:0}
+.theme[data-theme="aria"] :global(main > [data-invitation-section="schedule"] li div){border-left:1px solid #b9a2ba;padding-left:24px}
+.theme[data-theme="aria"] :global(main > [data-extra-section] article){border-radius:16px;background:#faf5f1eb}
+.theme[data-theme="aria"] :global(main > [data-invitation-section="gallery"] img){border-radius:100px 100px 6px 6px}
+.theme[data-theme="aria"] :global(main > [data-extra-section="quote"] blockquote){font-style:italic;color:#473347}
+.theme[data-theme="aria"] :global(main > [data-invitation-section="rsvp"]){background-color:#eee3eb;background-image:none;border-block:1px solid #bba6bd}
+
+/* Alba — snow-edged cotton paper and the warm light of a winter celebration. */
+.theme[data-theme="alba"]{--section-tint:#e9e0cf;--section-line:#b39a6b66;--section-surface:#faf6ee}
+.theme[data-theme="alba"] :global(main > :is([data-invitation-section],[data-extra-section])){background-image:url('/velora/collections/alba-program.png');background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;padding:64px 13% 90px}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="schedule"] ol){display:block}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="schedule"] li){display:grid;grid-template-columns:65px 1fr;gap:20px;border:0;border-bottom:1px solid var(--section-line);padding:22px 0;text-align:left}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="schedule"] li > img){display:none}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="schedule"] h3){margin:0}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="gallery"] img){border:8px solid #fffaf0;box-shadow:0 5px 18px #151d2c15}
+.theme[data-theme="alba"] :global(main > [data-extra-section] article){background:#fffaf1ec;border:3px double #b39a6b88}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="rsvp"]){background-image:none;background:#151d2c;color:#fff4dd}
+.theme[data-theme="alba"] :global(main > [data-invitation-section="rsvp"] > button){background:#f5e7cc;color:#151d2c;border-color:#b39a6b}
+
+/* Solenne — architectural symmetry, ivory stone and indigo glass. */
+.theme[data-theme="solenne"]{--section-tint:#e9e4d8;--section-line:#a785535c;--section-surface:#f9f2e6}
+.theme[data-theme="solenne"] :global(main > :is([data-invitation-section],[data-extra-section])){background-image:url('/velora/collections/solenne-program.png');background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;padding-bottom:90px}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] ol){display:flex;gap:12px}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] li){flex:1;display:flex;flex-direction:column;border:0;padding:20px 6px}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] h3){font-size:21px;margin:12px 0}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] time){font-size:20px}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="gallery"] img){border-radius:140px 140px 0 0;border:1px solid #a78553;padding:6px}
+.theme[data-theme="solenne"] :global(main > [data-extra-section] article){border-radius:90px 90px 0 0;padding-top:42px;text-align:center;background:#f9f2e6eb}
+.theme[data-theme="solenne"] :global(main > [data-extra-section="countdown"]){background-image:none;background:#19213c;color:#fbf1dc}
+.theme[data-theme="solenne"] :global(main > [data-extra-section="countdown"] strong){color:#fbf1dc}
+.theme[data-theme="solenne"] :global(main > [data-invitation-section="rsvp"]){background-image:none;background:#e7decc;border:3px double #a78553;margin:20px 5%;padding-inline:8%}
+
+/* Bloom — floral stationery throughout, coral silk and burgundy type. */
+.theme[data-theme="bloom"]{--section-tint:#f9e3d8;--section-radius:999px;--section-surface:#fff3e8;--ink:#4d1729;--accent:#7e1832;--paper:#fff3e8}
+.theme[data-theme="bloom"] :global(main > :is([data-extra-section],[data-invitation-section="schedule"],[data-invitation-section="location"],[data-invitation-section="rsvp"],[data-invitation-section="guestbook"])){background-image:url('/velora/collections/bloom-v2-hero.png');background-size:100% auto;background-position:center bottom;background-repeat:no-repeat;padding:70px 17% 145px}
+.theme[data-theme="bloom"] :global(main > [data-invitation-section="schedule"] ol){display:block}
+.theme[data-theme="bloom"] :global(main > [data-invitation-section="schedule"] ol){background:#fff6ecf5;border:1px solid #bd778040;padding:12px 18px;border-radius:16px}
+.theme[data-theme="bloom"] :global(main > [data-invitation-section="schedule"] li){display:grid;grid-template-columns:60px 1fr;padding:24px 0;gap:16px}
+.theme[data-theme="bloom"] :global(main > [data-invitation-section="schedule"] li > span){display:none}
+.theme[data-theme="bloom"] :global(main > [data-invitation-section="gallery"]){background:#f9e3d8;padding:65px 9%}
+.theme[data-theme="bloom"] :global(main > [data-invitation-section="gallery"] img){border-radius:70px 70px 8px 8px;border:7px solid #fff8ed}
+.theme[data-theme="bloom"] :global(main > [data-extra-section] article){border-radius:18px;background:#fff6ecf5;border-color:#bd778073}
+.theme[data-theme="bloom"] :global(main > [data-invitation-section="rsvp"] > button){background:#7e1832;color:#fff3e8}
+
+/* Maison — a sequence of personal letters, inset paper and fine double rules. */
+.theme[data-theme="maison"]{--section-tint:#e9dfc9;--section-surface:#f7f1e6;--ink:#24231d;--paper:#f7f1e6;--accent:#96713a}
+.theme[data-theme="maison"] :global(main > :is([data-extra-section],[data-invitation-section="schedule"],[data-invitation-section="location"],[data-invitation-section="rsvp"],[data-invitation-section="guestbook"])){margin:16px 5%;padding:55px 8%;border:3px double #bca475;background:#fcf8ef;box-shadow:0 4px 18px #5e50300a}
+.theme[data-theme="maison"] :global(main > [data-invitation-section="schedule"] li){display:grid;grid-template-columns:70px 1fr;gap:20px;border-bottom:1px solid #bca47566;border-top:0}
+.theme[data-theme="maison"] :global(main > [data-invitation-section="schedule"] li > span){display:none}
+.theme[data-theme="maison"] :global(main > [data-invitation-section="gallery"] img){border:10px solid #fcf8ef;box-shadow:0 4px 15px #24231d1c}
+.theme[data-theme="maison"] :global(main > [data-extra-section="quote"] blockquote){font-style:italic}
+.theme[data-theme="maison"] :global(main > [data-extra-section] article){border:0;border-top:1px solid #bca475;border-bottom:1px solid #bca475;background:transparent}
+.theme[data-theme="maison"] :global(main > [data-invitation-section="rsvp"] > button){background:#89632f;color:#fff8ea}
+
+/* Sage Voyage — a wedding passport, itinerary sheets and postcard photographs. */
+.theme[data-theme="sage"]{--section-tint:#eadfc9;--section-line:#b49a6b88;--section-surface:#f5ebdd;--ink:#531d28;--paper:#f5ebdd;--accent:#8a2634}
+.theme[data-theme="sage"] :global(main > :is([data-extra-section],[data-invitation-section])){border-top:1px dashed #b49a6b;padding:55px 10%;text-align:left}
+.theme[data-theme="sage"] :global(main > [data-extra-section] h2){text-align:left;margin-left:0;text-transform:uppercase;font-size:28px;letter-spacing:.03em}
+.theme[data-theme="sage"] :global(main > [data-extra-section="countdown"]){text-align:center;border-block:1px dashed #b49a6b;background:#eadfc9}
+.theme[data-theme="sage"] :global(main > [data-extra-section="countdown"] h2){text-align:center;margin-inline:auto}
+.theme[data-theme="sage"] :global(main > [data-invitation-section="schedule"] ol){border-left:1px dashed #b49a6b;padding-left:20px}
+.theme[data-theme="sage"] :global(main > [data-invitation-section="schedule"] li){display:grid;grid-template-columns:55px 1fr;gap:20px;border-top:0;border-bottom:1px dashed #b49a6b66;padding:24px 0}
+.theme[data-theme="sage"] :global(main > [data-invitation-section="schedule"] li > span){display:none}
+.theme[data-theme="sage"] :global(main > [data-extra-section] article){border-style:dashed;background:#fcf7ed}
+.theme[data-theme="sage"] :global(main > [data-invitation-section="gallery"] img){border:8px solid #fcf7ed;aspect-ratio:3/2}
+.theme[data-theme="sage"] :global(main > [data-invitation-section="rsvp"]){margin:25px 5%;border:1px dashed #b49a6b;background:#eadfc9;text-align:center}
+
+/* Serata — a printed theatre programme, framed acts and burgundy intermissions. */
+.theme[data-theme="serata"]{--section-tint:#eadcc6;--section-surface:#f3e7d3;--ink:#49151b;--accent:#6d1022;--paper:#f3e7d3}
+.theme[data-theme="serata"] :global(main > :is([data-extra-section],[data-invitation-section])){border-inline:3px double #b39667;margin-inline:5%;padding:60px 8%;text-align:center}
+.theme[data-theme="serata"] :global(main > [data-invitation-section="schedule"] li){display:grid;grid-template-columns:70px 1fr;text-align:left;gap:15px;border-top:1px solid #b3966780}
+.theme[data-theme="serata"] :global(main > [data-invitation-section="schedule"] li > span){grid-column:1/-1;display:block;color:#6d1022;font-style:italic}
+.theme[data-theme="serata"] :global(main > [data-extra-section="countdown"]){background:#49151b;color:#f7e4bd;border-color:#b39667}
+.theme[data-theme="serata"] :global(main > [data-extra-section="countdown"] strong){color:#f7e4bd}
+.theme[data-theme="serata"] :global(main > [data-extra-section] article){background:#fcf2df;border:3px double #b3966780}
+.theme[data-theme="serata"] :global(main > [data-invitation-section="gallery"] img){border:6px solid #b39667;box-shadow:0 8px 24px #49151b1a}
+.theme[data-theme="serata"] :global(main > [data-invitation-section="rsvp"]){background:#49151b;color:#f7e4bd}
+.theme[data-theme="serata"] :global(main > [data-invitation-section="rsvp"] > button){background:#f7e4bd;color:#49151b;border-color:#b39667}
+
+/* Limona — sunwashed white paper, cobalt signage and open Mediterranean space. */
+.theme[data-theme="limona"]{--section-tint:#e0e9ec;--section-surface:#f5eddf;--ink:#101d39;--accent:#123d66;--paper:#f5eddf}
+.theme[data-theme="limona"] :global(main > :is([data-extra-section],[data-invitation-section])){border-bottom:1px solid #123d6630;padding:65px 10%}
+.theme[data-theme="limona"] :global(main > [data-invitation-section="schedule"] ol){border-left:2px solid #123d66;padding-left:24px}
+.theme[data-theme="limona"] :global(main > [data-extra-section] article){background:#fffcf4;border:0;border-top:4px solid #123d66}
+.theme[data-theme="limona"] :global(main > [data-extra-section="quote"]){background:#e0e9ec;color:#101d39}
+.theme[data-theme="limona"] :global(main > [data-invitation-section="gallery"] img){border:6px solid #fffcf4;border-radius:100px 100px 0 0}
+.theme[data-theme="limona"] :global(main > [data-invitation-section="location"]){background:#123d66;color:#fff8e6}
+.theme[data-theme="limona"] :global(main > [data-invitation-section="rsvp"]){background:#e0e9ec;border-top:3px double #123d66;border-bottom:3px double #123d66}
+
+/* Perla — quiet heirloom paper, centred vows and a family album. */
+.theme[data-theme="perla"]{--section-tint:#eee3d3;--section-surface:#f7efe3;--ink:#35251e;--accent:#745333;--paper:#f7efe3;--section-radius:4px}
+.theme[data-theme="perla"] :global(main > :is([data-extra-section],[data-invitation-section])){padding:70px 14%;text-align:center;border-top:3px double #bda27c55}
+.theme[data-theme="perla"] :global(main > [data-invitation-section="schedule"] li){display:block;padding:25px 0;border:0}
+.theme[data-theme="perla"] :global(main > [data-invitation-section="schedule"] time){display:block;font-style:italic;color:#745333;margin:12px 0}
+.theme[data-theme="perla"] :global(main > [data-extra-section] article){text-align:center;background:#fffbf3;border:3px double #bda27c}
+.theme[data-theme="perla"] :global(main > [data-invitation-section="gallery"] img){border:7px solid #fffbf3;aspect-ratio:3/4}
+.theme[data-theme="perla"] :global(main > [data-extra-section="quote"] blockquote){font-style:italic;font-size:36px}
+.theme[data-theme="perla"] :global(main > [data-invitation-section="rsvp"]){margin:18px 6%;padding-inline:8%;border:3px double #bda27c}
+
+/* Sylva — one continuous woodland evening, amber light and deep green. */
+.theme[data-theme="sylva"]{--paper:#10272a;--ink:#fbf1da;--accent:#cba979;--section-surface:#10272a;--section-tint:#1a3435;--section-line:#cba97955}
+.theme[data-theme="sylva"] :global(main > :is([data-extra-section],[data-invitation-section])){border-top:1px solid #cba97940;padding:65px 9%;background-color:#10272a}
+.theme[data-theme="sylva"] :global(main > [data-invitation-section="schedule"]){background:#1a3435}
+.theme[data-theme="sylva"] :global(main > [data-invitation-section="schedule"] time){color:#dec399}
+.theme[data-theme="sylva"] :global(main > [data-extra-section] article){background:#1a3435;border:1px solid #cba97966}
+.theme[data-theme="sylva"] :global(main > [data-invitation-section="gallery"] img){border:1px solid #cba979;padding:5px;aspect-ratio:3/4}
+.theme[data-theme="sylva"] :global(main > [data-extra-section="quote"]){background:#1a3435;color:#fbf1da}
+.theme[data-theme="sylva"] :global(main > [data-invitation-section="rsvp"] > button){background:#dec399;color:#10272a;border-color:#dec399}
+.theme[data-theme="sylva"] :global(main > footer){background:#081e24;color:#fbf1da}
+
+/* Herbarium — an intimate bound journal with annotated album pages. */
+.theme[data-theme="herbarium"]{--paper:#f2e8d5;--ink:#342516;--accent:#4b5e38;--section-surface:#f2e8d5;--section-tint:#e4dcc8;--section-line:#8b826855}
+.theme[data-theme="herbarium"] :global(main > :is([data-extra-section],[data-invitation-section])){text-align:left;border-left:1px solid #a59d8070;margin-left:5%;padding:55px 8%;background:#f2e8d5}
+.theme[data-theme="herbarium"] :global(main > [data-extra-section] > h2){margin-inline:0}
+.theme[data-theme="herbarium"] :global(main > [data-invitation-section="schedule"] li){border-top:1px dashed #8b826866}
+.theme[data-theme="herbarium"] :global(main > [data-invitation-section="gallery"] img){border:8px solid #fffbef;box-shadow:2px 5px 14px #34251618;aspect-ratio:1}
+.theme[data-theme="herbarium"] :global(main > [data-extra-section] article){border:0;border-bottom:1px dashed #8b8268;background:transparent}
+.theme[data-theme="herbarium"] :global(main > [data-extra-section="quote"] blockquote){font-style:italic;text-align:left;margin-left:0}
+.theme[data-theme="herbarium"] :global(main > [data-invitation-section="rsvp"]){background:#e4dcc8}
+.theme[data-theme="herbarium"] :global(main > [data-extra-section="countdown"]){text-align:center}
+
+/* La Serre — greenhouse architecture and botanical geometry. */
+.theme[data-theme="la-serre"]{--paper:#e9e2cd;--ink:#233c2d;--accent:#866a3f;--section-surface:#e9e2cd;--section-tint:#dbe0ce;--section-line:#866a3f55}
+.theme[data-theme="la-serre"] :global(main > :is([data-extra-section],[data-invitation-section])){padding:65px 10%;border-block-end:1px solid #866a3f55}
+.theme[data-theme="la-serre"] :global(main > [data-invitation-section="schedule"] ol){display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border:1px solid #866a3f55;padding:25px}
+.theme[data-theme="la-serre"] :global(main > [data-invitation-section="schedule"] li){display:flex;flex-direction:column;border:0;gap:12px;padding:12px 0}
+.theme[data-theme="la-serre"] :global(main > [data-extra-section] article){background:#f3f0e2;border:1px solid #866a3f66}
+.theme[data-theme="la-serre"] :global(main > [data-invitation-section="gallery"] img){border-radius:100px 100px 0 0;padding:5px;border:1px solid #866a3f}
+.theme[data-theme="la-serre"] :global(main > [data-extra-section="quote"]){background:#233c2d;color:#f8edd2}
+.theme[data-theme="la-serre"] :global(main > [data-extra-section="quote"] blockquote){color:#f8edd2}
+.theme[data-theme="la-serre"] :global(main > [data-invitation-section="rsvp"]){background:#dbe0ce}
+
+@media(max-width:500px){
+ .theme :global(main > :is([data-invitation-section],[data-extra-section])){padding-top:48px;padding-bottom:56px}
+ .theme :global(main > :is([data-invitation-section],[data-extra-section]) h2){font-size:32px}
+ .theme :global(main > :is([data-invitation-section],[data-extra-section]) p){font-size:16px;line-height:1.7}
+ .theme :global(main > [data-extra-section] article){padding:22px}
+ .theme[data-theme="bloom"] :global(main > :is([data-extra-section],[data-invitation-section="schedule"],[data-invitation-section="location"],[data-invitation-section="rsvp"],[data-invitation-section="guestbook"])){padding-inline:17%;padding-bottom:120px}
+ .theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] ol){display:block}
+ .theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] li){display:grid;grid-template-columns:48px 62px 1fr;align-items:center;text-align:left;gap:10px;padding:16px 0;border-bottom:1px solid var(--section-line)}
+ .theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] li > img){width:30px;height:30px;order:0;margin:0}
+ .theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] time){font-size:19px;order:1}
+ .theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] li div){order:2}
+ .theme[data-theme="solenne"] :global(main > [data-invitation-section="schedule"] h3){font-size:21px}
+ .theme[data-theme="la-serre"] :global(main > [data-invitation-section="schedule"] ol){display:block;padding:20px}
+ .theme[data-theme="la-serre"] :global(main > [data-invitation-section="schedule"] li){border-bottom:1px solid var(--section-line);padding:20px 0}
+}
+@media(prefers-reduced-motion:reduce){.theme :global(*){scroll-behavior:auto!important}.theme :global(main > [data-invitation-section="gallery"] button){transition:none}}

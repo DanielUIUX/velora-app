@@ -5,7 +5,7 @@ import {useEffect,useRef,useState} from "react";
 export default function AnimatedCountdownNumber({value}:{value:string|number}) {
  const element=useRef<HTMLSpanElement>(null);
  const completed=useRef(false);
- const [display,setDisplay]=useState<string|number>(value);
+ const [display,setDisplay]=useState<string|number|null>(null);
  useEffect(()=>{
   const target=Number(value);
   if(!Number.isFinite(target)||target<0)return;
@@ -32,5 +32,5 @@ export default function AnimatedCountdownNumber({value}:{value:string|number}) {
   observer.observe(node);
   return()=>{observer.disconnect();cancelAnimationFrame(frame);};
  },[value]);
- return <span ref={element} aria-label={String(value)} style={{fontVariantNumeric:"tabular-nums",display:"inline-block",minWidth:`${String(value).length}ch`}}><span aria-hidden="true">{display}</span></span>;
+ return <span ref={element} aria-label={String(value)} style={{fontVariantNumeric:"tabular-nums",display:"inline-block",minWidth:`${String(value).length}ch`}}><span aria-hidden="true">{display??value}</span></span>;
 }
