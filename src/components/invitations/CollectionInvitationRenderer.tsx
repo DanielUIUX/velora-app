@@ -1,4 +1,6 @@
 "use client";
+import NewRomanceExperience from "./NewRomanceExperience";
+import {isNewRomance} from "@/lib/velora/new-romance";
 import {useState} from "react";
 import type {PublicInvitationRendererProps} from "./ClassicInvitationRenderer";
 import PublicRsvpFlow from "./PublicRsvpFlow";
@@ -22,5 +24,5 @@ export default function CollectionInvitationRenderer(props:PublicInvitationRende
  const guestbookContent=<InvitationGuestbookCard document={document} slug={props.slug} previewMode={!live}/>;
  const eventDate=document.hero.event_date||props.eventDate||"";
  const shared={document,eventDate,previewMode:Boolean(props.demoArtwork),live,rsvpContent,guestbookContent,plan:"signature" as const,managedSections:true,onRsvp:document.sections.rsvp.enabled?()=>setRsvpOpen(true):undefined,extraSectionsContent:<ExtraSectionsRenderer document={document} eventDate={eventDate}/>};
- return <>{isTrilogy(key)?<TrilogyExperience collection={key} {...shared}/>:<StoryCollectionExperience collection={key} {...shared}/>}<PublicRsvpFlow open={rsvpOpen} onClose={()=>setRsvpOpen(false)} slug={props.slug||""} previewMode={!live} accent={c.accent} accentText="#fff" displayFont="Georgia,serif" bodyFont="Arial,sans-serif" cardRadius="24px" buttonRadius="999px"/></>;
+ return <>{isNewRomance(key)?<NewRomanceExperience collection={key} {...shared}/>:isTrilogy(key)?<TrilogyExperience collection={key} {...shared}/>:<StoryCollectionExperience collection={key} {...shared}/>}<PublicRsvpFlow open={rsvpOpen} onClose={()=>setRsvpOpen(false)} slug={props.slug||""} previewMode={!live} accent={c.accent} accentText="#fff" displayFont="Georgia,serif" bodyFont="Arial,sans-serif" cardRadius="24px" buttonRadius="999px"/></>;
 }

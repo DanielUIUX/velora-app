@@ -1,0 +1,29 @@
+# Alba, Solenne and Aria — design QA, 2026-10-14
+
+Source truth: public/velora/collections/alba-reference.png, solenne-reference.png, aria-reference.png (the selected generated images).
+Implementation: C:/Users/danib/Downloads/VELORA_RELUARE_SURSE/outputs/alba-implementation.png, solenne-implementation.png, aria-implementation.png.
+Full comparison: corresponding alba-comparison.png, solenne-comparison.png and aria-comparison.png in that outputs directory. Each combines the actual source and actual browser capture, source left / implementation right.
+Viewport: 390 x 844 CSS px, content only. Sources normalized proportionally to width 390 (heights 975, 968, 1054); implementation captures width 390 and include the additional functional sections below the mock. Additional 320px check passed without horizontal overflow; desktop naturally limits invitation width to 620px.
+State: invitation opened after click. Source and rendered hero, story and program inspected together; focused name/date/button anchors checked separately. Development indicator is browser tooling and absent from production build.
+
+## Comparison history
+- P1: font line boxes pushed names into dates. Fixed with source-measured independent name anchors; long names scale within the same area. Browser verification shows no date overlap.
+- P1: Alba story photo occupied the copy area. Regenerated artwork with ivory left area and couple on right; inspected replacement and browser capture.
+- P2: title sizes/wrapping differed. Adjusted hero name sizes and default story line breaks per reference, retaining editable custom titles.
+- P2: program backgrounds were missing. Added separate source-grounded raster backgrounds; program uses licensed Tabler/Phosphor icons instead of custom SVG drawings.
+
+## Fidelity surfaces
+Fonts: local Bodoni Moda and Cormorant Garamond with separate italic faces; Aria story body uses sans serif. Live text is independently editable. Exact font metadata cannot be recovered from generated raster mocks; small glyph/antialiasing differences remain.
+Spacing: each model has its own hero aspect ratio, name/date/button anchors, story proportions and program layout. All main sections use saved order and visibility.
+Colors: snow/amber/navy Alba, ivory/indigo/champagne Solenne, ivory/lilac/plum Aria, inherited by Guestbook and QR identity.
+Images: distinct text-free hero, story, opening and program assets; no image stretched to device width. Personal photos are separate object-fit slots. Regenerated artwork preserves the composition but has minor texture/detail differences from the mock.
+Copy: selected model names, couple names, dates, story and program are preserved in demo fixtures. Client fields remain live HTML; no duplicate baked names. RSVP deadlines follow the corresponding sample wedding date.
+
+## Functional verification
+All three entrances complete and reveal live content. Hero RSVP invokes the original five-step wizard in simulation mode. Aria long-name/date editing checked (Alexandra-Elisabeta / Alexandru-Mihai, 28 August 2027), no overflow. Gallery lightbox, location map links, optional section renderer and Guestbook reuse existing shared flows. No real RSVP or guest messages submitted. Existing wedding data untouched. Essential demo excludes story and Guestbook; richer demos retain them.
+Both optimized webpack builds and TypeScript passed. Existing 17 account/section tests pass, now covering all twelve theme identities. Focused ESLint passed. Browser error log inspected; no application errors observed.
+
+## Follow-up polish (P3)
+Generated artwork and live font rasterization are visually close, not pixel-identical. Small decorative icon and texture details differ. Additional saved sections are intentionally below the selected primary composition. This is a functional faithful implementation, not a guarantee of bit-for-bit raster reproduction.
+
+final result: passed

@@ -1,3 +1,4 @@
+import {isNewRomance} from "./new-romance";
 import {isStoryCollection,storyCollections} from "./story-collections";
 import {isTrilogy} from "./trilogy";
 import {getRegisteredTemplate} from "./invitation-themes";
@@ -6,7 +7,7 @@ export function collectionIdentity(value:unknown):CollectionIdentity|null{
  if(!value||typeof value!=="object")return null;
  const doc=value as {template?:{style?:{story_collection?:string}}};
  const key=doc.template?.style?.story_collection;if(!key||!isStoryCollection(key))return null;
- const c=storyCollections[key];return{key,label:c.name,accent:c.accent,paper:c.paper,ink:c.text,cover:c.openingArt,displayFont:isTrilogy(key)?"Velora Bodoni":"Cormorant Garamond",bodyFont:"Cormorant Garamond"};
+ const c=storyCollections[key];return{key,label:c.name,accent:c.accent,paper:c.paper,ink:c.text,cover:c.openingArt,displayFont:isTrilogy(key)||isNewRomance(key)?"Velora Bodoni":"Cormorant Garamond",bodyFont:"Cormorant Garamond"};
 }
 export function invitationIdentity(value:unknown):CollectionIdentity|null{
  const collection=collectionIdentity(value);if(collection)return collection;
