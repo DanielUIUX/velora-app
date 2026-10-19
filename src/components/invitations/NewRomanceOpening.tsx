@@ -3,7 +3,7 @@ import {useEffect,useState,type CSSProperties} from "react";
 import Image from "next/image";
 import type {NewRomanceKey} from "@/lib/velora/new-romance";
 import s from "./NewRomanceOpening.module.css";
-export const openingDurations={alba:3400,solenne:3000,aria:3600} as const;
+export const openingDurations={alba:3400,solenne:3000,aria:3400} as const;
 const assets={alba:["base","flap","seal"],solenne:["base","left"],aria:["paper","ribbon"]} as const;
 type Props={collection:NewRomanceKey;playing:boolean;onReady:()=>void;onComplete:()=>void;onError:()=>void};
 /** The scenery stays fixed; only the supplied physical cutouts move on their own hinges. */

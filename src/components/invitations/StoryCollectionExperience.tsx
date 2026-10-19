@@ -1,5 +1,7 @@
 "use client";
 import {sectionOrderVars} from "./ExtraSectionsRenderer";
+import {useInvitationOpening} from "./useInvitationOpening";
+import InvitationPlayback from "./InvitationPlayback";
 import CoutureOpening from "./CoutureOpening";
 import CoutureHero from "./CoutureHero";
 import AnimatedCountdownNumber from "@/components/invitations/AnimatedCountdownNumber";
@@ -15,8 +17,7 @@ export default function StoryCollectionExperience({collection,document,plan="exc
  const [ready,setReady]=useState(false);
  const [bloomArtReady,setBloomArtReady]=useState(false);
  useEffect(()=>{let active=true;Promise.all([window.document.fonts.ready,...[c.hero,c.openingArt].map(src=>new Promise<void>(resolve=>{const image=new window.Image();image.onload=()=>resolve();image.onerror=()=>resolve();image.src=src;}))]).then(()=>{if(active)setReady(true);});return()=>{active=false;};},[c.hero,c.openingArt]);
- const [opening,setOpening]=useState(false);
- const [entered,setEntered]=useState(false);
+ const {playing:opening,entered,phase,start,skip,replay,soundtrackRef}=useInvitationOpening(collection==="bloom"?3400:couture?1900:1500);
  const [days,setDays]=useState<number|null>(null);
  const [rsvpSent,setRsvpSent]=useState(false);
  const [messages,setMessages]=useState<string[]>([]);
@@ -27,8 +28,8 @@ export default function StoryCollectionExperience({collection,document,plan="exc
  const wide=getImageProps({src:c.wide,alt:"",width:1536,height:1024,sizes:"100vw",priority:true}).props;
  useEffect(()=>{if(entered)main.current?.focus({preventScroll:true});},[entered]);
  const extras=plan!=="essential"&&document.sections.story.enabled;
- useEffect(()=>{if(entered)return;const before=window.document.body.style.overflow;window.document.body.style.overflow="hidden";return()=>{window.document.body.style.overflow=before;};},[entered]);
- useEffect(()=>{if(!opening)return;const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const id=window.setTimeout(()=>setEntered(true),reduced?100:collection==="bloom"?3400:couture?1900:1500);return()=>window.clearTimeout(id);},[opening,couture,collection]);
+
+
  useEffect(()=>{if(!eventDate)return;const update=()=>setDays(Math.max(0,Math.ceil((new Date(`${eventDate}T15:00:00+03:00`).getTime()-Date.now())/86400000)));update();const id=window.setInterval(update,60000);return()=>window.clearInterval(id);},[eventDate]);
  useEffect(()=>{if(lightbox)dialog.current?.showModal();},[lightbox]);
  const gallery=document.sections.gallery.images?.length?document.sections.gallery.images:previewMode?[c.storyArt,c.hero,collection==="sylva"?c.wide:c.openingArt]:[];
@@ -47,15 +48,16 @@ export default function StoryCollectionExperience({collection,document,plan="exc
   {document.sections.rsvp.enabled&&<section data-invitation-section="rsvp" id="rsvp" className={s.rsvp}><span className={s.eyebrow}>UN RĂSPUNS, ATÂTA BUCURIE</span><h2>{document.sections.rsvp.title||c.rsvpTitle}</h2><p>Ne-ar bucura să ne fiți alături. {document.sections.rsvp.deadline_text}</p>{rsvpContent||(<form onSubmit={e=>{e.preventDefault();setRsvpSent(true);}}><label>Numele vostru<input name="guest" autoComplete="name" required placeholder="Nume și prenume"/></label><label>Veți participa?<select name="attendance"><option>Da, cu drag</option><option>Nu putem participa</option></select></label><label>Număr de persoane<input name="people" type="number" min="1" max="10" defaultValue="2"/></label><button type="submit">Încearcă confirmarea</button><small>Demo · răspunsurile nu se trimit și nu se salvează.</small>{rsvpSent&&<p role="status">Ai văzut cum funcționează confirmarea. Acesta este un demo; răspunsul nu a fost trimis.</p>}</form>)}</section>}
   {document.sections.guestbook.enabled&&<section data-invitation-section="guestbook" id="guestbook" className={s.guestbook}><span className={s.eyebrow}>O AMINTIRE PENTRU NOI</span><h2>{document.sections.guestbook.title||c.guestbookTitle}</h2>{guestbookContent||(<form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);const message=String(f.get('message')||'').trim();if(message)setMessages(prev=>[...prev,message]);e.currentTarget.reset();}}><label>Gândul vostru<textarea name="message" required maxLength={500} placeholder="Un gând de păstrat…"/></label><button type="submit">Previzualizează mesajul</button><small>Mesajele rămân doar în acest demo, până închizi pagina.</small></form>)}{messages.map((m,i)=><blockquote key={i}>{m}</blockquote>)}</section>}
  </>;}
- return <div data-theme={collection} style={sectionOrderVars(document)} className={`${s.root} ${artDirection.theme} ${s[collection]} ${couture?s.couture:""} ${opening?s.revealing:""} ${entered?s.entered:""}`}>
+ return <div data-theme={collection} data-opening-state={phase} style={sectionOrderVars(document)} className={`${s.root} ${artDirection.theme} ${s[collection]} ${couture?s.couture:""} ${opening?s.revealing:""} ${entered?s.entered:""}`}>
+  <InvitationPlayback collection={collection} entered={entered} playing={opening} onSkip={skip} soundtrackRef={soundtrackRef}/>
   {!entered&&<div className={`${s.opening} ${opening?s.openingActive:""}`} aria-label={`Deschiderea invitației ${c.name}`}>
    {couture?<CoutureOpening collection={collection} onReady={()=>setBloomArtReady(true)}/>:collection==="la-serre"?<><div className={s.doorLeft}><Image src={c.openingArt} alt="" fill sizes="100vw" priority/></div><div className={s.doorRight}><Image src={c.openingArt} alt="" fill sizes="100vw" priority/></div></>:<Image className={s.openingImage} src={c.openingArt} alt="" fill sizes="100vw" priority/>}
-   <div className={s.openingWords}><span>VELORA · {c.name.toUpperCase()}</span><h1>{couture?c.tagline:collection==="herbarium"?"O nouă pagină.":collection==="sylva"?"Aici începe lumina.":"O grădină pentru noi."}</h1><p>{c.openingDescription}</p><button disabled={!ready||opening||(collection==="bloom"&&!bloomArtReady)} onClick={()=>setOpening(true)}>{c.opening} →</button></div>
+   <div className={s.openingWords}><span>VELORA · {c.name.toUpperCase()}</span><h1>{couture?c.tagline:collection==="herbarium"?"O nouă pagină.":collection==="sylva"?"Aici începe lumina.":"O grădină pentru noi."}</h1><p>{c.openingDescription}</p><button disabled={!ready||opening||(collection==="bloom"&&!bloomArtReady)} onClick={()=>start()}>{c.opening} →</button></div>
   </div>}
   <main ref={main} inert={!entered} tabIndex={-1} className={managedSections?s.managed:undefined}>
    {couture?<CoutureHero collection={collection} document={document} extras={extras} onRsvp={onRsvp}/>:collection==="herbarium"?<section id="hero" className={s.journalHero}><Image src={c.hero} alt="" width={1024} height={1536} priority sizes="(max-width:700px) 100vw, 760px"/><div className={s.journalWords}><span className={s.eyebrow}>VELORA · HERBARIUM</span><p className={s.journalIntro}>{c.intro}</p><h1 aria-label={document.hero.names}>{names.map((name,i)=><span key={i}>{name}{i===0&&<i> &amp;</i>}</span>)}</h1><time>{document.hero.date_text}</time><p>{c.tagline}</p><a href={extras?"#story":"#schedule"}>Deschide jurnalul →</a></div></section>:<section id="hero" className={s.landscapeHero}><picture><source media="(min-width:900px)" srcSet={wide.srcSet}/><img {...portrait} fetchPriority="high"/></picture><div className={s.landscapeWords}><span className={s.eyebrow}>VELORA · {c.name.toUpperCase()}</span><h1>{document.hero.names}</h1><time>{document.hero.date_text}</time><p>{collection==="sylva"?c.intro:c.tagline}</p><a href={extras?"#story":"#schedule"}>{collection==="sylva"?"Urmează lumina":"Descoperă povestea"} →</a></div></section>}
    {content()}
-   {extraSectionsContent}<footer className={s.footer}><span>CREAT CU</span><strong>VELORA.</strong><p>{c.name} · fiecare invitație, o poveste.</p>{!live&&<small>{rsvpContent?"Previzualizare · răspunsurile nu se trimit":"Demo · nume și informații demonstrative"}</small>}<button onClick={()=>{setOpening(false);setEntered(false);window.scrollTo({top:0});}}>Reia deschiderea ↺</button></footer>
+   {extraSectionsContent}<footer className={s.footer}><span>CREAT CU</span><strong>VELORA.</strong><p>{c.name} · fiecare invitație, o poveste.</p>{!live&&<small>{rsvpContent?"Previzualizare · răspunsurile nu se trimit":"Demo · nume și informații demonstrative"}</small>}<button onClick={replay}>Reia deschiderea ↺</button></footer>
   </main>
   <dialog ref={dialog} className={s.lightbox} onClose={()=>setLightbox(null)} aria-label="Imagine mărită"><button autoFocus onClick={()=>dialog.current?.close()}>Închide ×</button>{lightbox&&<Image src={lightbox} alt="Imagine mărită" unoptimized width={1024} height={1536} sizes="90vw"/>}</dialog>
  </div>;

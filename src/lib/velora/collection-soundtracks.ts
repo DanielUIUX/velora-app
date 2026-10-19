@@ -9,8 +9,9 @@ const tracks: Record<string, CollectionSoundtrack> = {
   aria: {
     key: "aria",
     title: "Ivory & Lilac",
-    src: "/velora/audio/collections/aria-ivory-and-lilac.wav",
-    volume: 0.24,
+    src: "/velora/audio/collections/aria-ivory-and-lilac.mp3",
+    // Gain is baked into the web export: iOS can ignore audio.volume.
+    volume: 1,
   },
 };
 

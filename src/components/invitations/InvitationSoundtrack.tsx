@@ -1,163 +1,92 @@
 "use client";
 
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
-import type { CollectionSoundtrack } from "@/lib/velora/collection-soundtracks";
+import {forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState} from "react";
+import type {CollectionSoundtrack} from "@/lib/velora/collection-soundtracks";
+import {createInvitationAudioTransport} from "@/lib/velora/invitation-audio";
 import s from "./InvitationSoundtrack.module.css";
 
-export type InvitationSoundtrackHandle = {
-  start: () => void;
-  stop: () => void;
-};
+export type InvitationSoundtrackHandle = {start: () => void; stop: () => void};
 
-const InvitationSoundtrack = forwardRef<
-  InvitationSoundtrackHandle,
-  { track: CollectionSoundtrack; visible: boolean }
->(function InvitationSoundtrack({ track, visible }, ref) {
+const InvitationSoundtrack = forwardRef<InvitationSoundtrackHandle, {track: CollectionSoundtrack; entered: boolean}>(function InvitationSoundtrack({track, entered}, ref) {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const fadeRef = useRef<number | null>(null);
+  const transport = useRef<ReturnType<typeof createInvitationAudioTransport> | null>(null);
+  const preference = useRef(true);
+  const started = useRef(false);
   const resumeAfterVideo = useRef(false);
-  const preference = useRef<"on" | "off">("on");
-  const [playing, setPlaying] = useState(false);
-  const [blocked, setBlocked] = useState(false);
+  const activeVideos = useRef(new Set<HTMLVideoElement>());
+  const [enabled, setEnabled] = useState(true);
+  const [initialized, setInitialized] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "playing" | "paused" | "blocked">("idle");
 
   useEffect(() => {
-    try {
-      preference.current =
-        window.localStorage.getItem(`velora:music:${track.key}`) === "off"
-          ? "off"
-          : "on";
-    } catch {
-      preference.current = "on";
-    }
-    return () => {
-      if (fadeRef.current !== null) cancelAnimationFrame(fadeRef.current);
-      audioRef.current?.pause();
-    };
-  }, [track.key]);
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {preference.current = localStorage.getItem(`velora:music:${track.key}`) !== "off";} catch {preference.current = true;}
+    setEnabled(preference.current);
+    const controller = createInvitationAudioTransport(audio, track.volume, () => setStatus("blocked"));
+    transport.current = controller;
+    started.current = false;
+    setInitialized(true);
+    const videos = activeVideos.current;
+    return () => {controller.dispose(); transport.current = null; videos.clear();};
+  }, [track.key, track.volume]);
 
-  const play = useCallback(
-    (fadeIn: boolean) => {
-      const audio = audioRef.current;
-      if (!audio || preference.current === "off") return;
-      if (fadeRef.current !== null) cancelAnimationFrame(fadeRef.current);
-      audio.volume = fadeIn ? 0 : track.volume;
-      setBlocked(false);
-      void audio
-        .play()
-        .then(() => {
-          if (!fadeIn) return;
-          const started = performance.now();
-          const fade = (now: number) => {
-            audio.volume = Math.min(
-              track.volume,
-              track.volume * ((now - started) / 1400),
-            );
-            if (audio.volume < track.volume) {
-              fadeRef.current = requestAnimationFrame(fade);
-            } else {
-              fadeRef.current = null;
-            }
-          };
-          fadeRef.current = requestAnimationFrame(fade);
-        })
-        .catch(() => setBlocked(true));
-    },
-    [track.volume],
-  );
-
-  const stop = useCallback(() => audioRef.current?.pause(), []);
-  useImperativeHandle(ref, () => ({ start: () => play(true), stop }), [play, stop]);
+  const play = useCallback(() => {
+    if (!preference.current || activeVideos.current.size) return;
+    setStatus("loading");
+    transport.current?.play();
+  }, []);
+  useImperativeHandle(ref, () => ({
+    // Run inside the opening click, before any timer, await or animation completion.
+    start: () => {started.current = true; play();},
+    stop: () => {started.current = false; resumeAfterVideo.current = false; transport.current?.stop(true); setStatus("idle");},
+  }), [play]);
 
   useEffect(() => {
     const onVideoPlay = (event: Event) => {
-      if (!(event.target instanceof HTMLVideoElement)) return;
-      const audio = audioRef.current;
-      if (!audio) return;
-      resumeAfterVideo.current = !audio.paused;
-      if (resumeAfterVideo.current) audio.pause();
+      const video = event.target;
+      // Muted opening films are scenery; they must not silence the invitation.
+      if (!(video instanceof HTMLVideoElement) || video.muted || video.dataset.invitationOpening !== undefined) return;
+      if (!activeVideos.current.size) resumeAfterVideo.current = started.current && preference.current;
+      activeVideos.current.add(video);
+      transport.current?.stop();
     };
     const onVideoStop = (event: Event) => {
-      if (
-        !(event.target instanceof HTMLVideoElement) ||
-        !resumeAfterVideo.current ||
-        preference.current === "off"
-      )
-        return;
+      if (!(event.target instanceof HTMLVideoElement)) return;
+      activeVideos.current.delete(event.target);
+      if (activeVideos.current.size || !resumeAfterVideo.current) return;
       resumeAfterVideo.current = false;
-      play(false);
+      if (started.current && preference.current) play();
     };
-    window.document.addEventListener("play", onVideoPlay, true);
-    window.document.addEventListener("pause", onVideoStop, true);
-    window.document.addEventListener("ended", onVideoStop, true);
+    document.addEventListener("play", onVideoPlay, true);
+    document.addEventListener("pause", onVideoStop, true);
+    document.addEventListener("ended", onVideoStop, true);
     return () => {
-      window.document.removeEventListener("play", onVideoPlay, true);
-      window.document.removeEventListener("pause", onVideoStop, true);
-      window.document.removeEventListener("ended", onVideoStop, true);
+      document.removeEventListener("play", onVideoPlay, true);
+      document.removeEventListener("pause", onVideoStop, true);
+      document.removeEventListener("ended", onVideoStop, true);
     };
   }, [play]);
 
   const toggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      preference.current = "on";
-      try {
-        window.localStorage.setItem(`velora:music:${track.key}`, "on");
-      } catch {}
-      play(false);
-    } else {
-      preference.current = "off";
-      try {
-        window.localStorage.setItem(`velora:music:${track.key}`, "off");
-      } catch {}
-      audio.pause();
-    }
+    const next = status === "blocked" || !preference.current;
+    preference.current = next;
+    setEnabled(next);
+    try {localStorage.setItem(`velora:music:${track.key}`, next ? "on" : "off");} catch {}
+    if (next && started.current) play();
+    else if (!next) {resumeAfterVideo.current = false; transport.current?.stop(); setStatus("paused");}
   };
-
-  return (
-    <>
-      <audio
-        ref={audioRef}
-        src={track.src}
-        preload="metadata"
-        loop
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onError={() => setBlocked(true)}
-      />
-      {visible && (
-        <button
-          type="button"
-          className={`${s.player} ${playing ? s.playing : ""}`}
-          onClick={toggle}
-          aria-pressed={playing}
-          aria-label={
-            playing
-              ? `Oprește muzica ${track.title}`
-              : `Pornește muzica ${track.title}`
-          }
-        >
-          <span className={s.icon} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className={s.copy}>
-            <small>SOUNDTRACK</small>
-            <strong>{track.title}</strong>
-            {blocked && <em>atinge pentru redare</em>}
-          </span>
-        </button>
-      )}
-    </>
-  );
+  const label = status === "blocked" ? "Pornește muzica" : enabled ? "Oprește muzica" : "Pornește muzica";
+  const detail = status === "blocked" ? "Atinge pentru redare" : !enabled ? "Sunet oprit" : status === "loading" ? "Se încarcă…" : !started.current ? "La deschidere" : track.title;
+  return <>
+    <audio ref={audioRef} src={track.src} preload="auto" loop data-invitation-soundtrack={track.key}
+      onPlaying={() => setStatus("playing")} onWaiting={() => setStatus("loading")}
+      onPause={() => setStatus("paused")} onError={() => setStatus("blocked")}/>
+    <button type="button" className={`${s.player} ${!entered ? s.onCover : ""} ${status === "playing" ? s.playing : ""}`}
+      onClick={toggle} disabled={!initialized} aria-pressed={enabled} aria-label={`${label} · ${track.title}`}>
+      <span className={s.icon} aria-hidden="true"><i/><i/><i/></span>
+      <span className={s.copy}><small>{enabled ? "MUZICĂ" : "FĂRĂ SUNET"}</small><strong>{detail}</strong></span>
+    </button>
+  </>;
 });
-
 export default InvitationSoundtrack;

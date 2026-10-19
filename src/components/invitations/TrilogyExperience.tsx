@@ -8,6 +8,8 @@ import type {StoryPlan} from "@/lib/velora/story-collections";
 import type {VeloraInvitationDocumentV1} from "@/lib/velora/invitation";
 import {sectionOrderVars} from "./ExtraSectionsRenderer";
 import AnimatedCountdownNumber from "./AnimatedCountdownNumber";
+import {useInvitationOpening} from "./useInvitationOpening";
+import InvitationPlayback from "./InvitationPlayback";
 import s from "./TrilogyExperience.module.css";
 import artDirection from "./InvitationArtDirection.module.css";
 
@@ -23,8 +25,7 @@ export default function TrilogyExperience({collection,document,plan="exclusive",
  const [referenceReady,setReferenceReady]=useState(false);
  const [paperReady,setPaperReady]=useState(false);
  const [fontsReady,setFontsReady]=useState(false);
- const [opening,setOpening]=useState(false);
- const [entered,setEntered]=useState(false);
+ const {playing:opening,entered,phase,start,skip,replay,soundtrackRef}=useInvitationOpening(c.duration);
  const [days,setDays]=useState<number|null>(null);
  const [sent,setSent]=useState(false);
  const [messages,setMessages]=useState<string[]>([]);
@@ -42,21 +43,22 @@ export default function TrilogyExperience({collection,document,plan="exclusive",
  const nameScale=Math.min(1,9/Math.max(...names.map(name=>name.length),1));
  const preservedArt=collection==="serata"?[[0,0,38,11],[62,0,100,11],[0,0,18,70.5],[82,0,100,70.5],[18,11.5,82,18.6],[0,58.4,100,76],[55,76,100,100]]:collection==="limona"?[[0,0,100,6],[0,6,20,68.5],[80,6,100,100],[0,40,100,68.5],[42,68.5,100,100]]:[[0,0,100,4],[38,4,100,13],[0,4,12,13],[0,13,18,74],[82,13,100,74],[0,50,100,74],[0,74,17,100],[84,74,100,100]];
  useEffect(()=>{let mounted=true;window.document.fonts.ready.then(()=>{if(mounted)setFontsReady(true);});return()=>{mounted=false;};},[]);
- useEffect(()=>{if(entered)return;const before=window.document.body.style.overflow;window.document.body.style.overflow="hidden";return()=>{window.document.body.style.overflow=before;};},[entered]);
- useEffect(()=>{if(!opening)return;const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;const id=setTimeout(()=>setEntered(true),reduced?100:c.duration);return()=>clearTimeout(id);},[opening,c.duration]);
+
+
  useEffect(()=>{if(entered)main.current?.focus({preventScroll:true});},[entered]);
  useEffect(()=>{const update=()=>setDays(Math.max(0,Math.ceil((new Date(`${eventDate}T15:00:00+03:00`).getTime()-Date.now())/86400000)));update();const id=setInterval(update,60000);return()=>clearInterval(id);},[eventDate]);
  useEffect(()=>{if(photo)lightbox.current?.showModal();},[photo]);
  const coverImage=(className:string,style?:CSSProperties)=><Image key={`${className}-${String(style?.["--strip" as keyof CSSProperties]??"")}`} src={`${asset}${collection==="perla"&&className!==s.pearlClasp&&className!==s.coverOriginal&&className!==s.pearlCordLeft&&className!==s.pearlCordRight?"-cover-paper":"-cover"}.png`} alt="" width={collection==="limona"?1031:collection==="serata"?1016:853} height={collection==="limona"?1526:collection==="serata"?1547:1844} sizes="(max-width:620px) 100vw, 620px" className={className} style={style} preload onLoad={()=>{if(collection==="perla"&&className===s.coverBase)setPaperReady(true);else setCoverReady(true);}}/>;
 
- return <div data-theme={collection} style={{...sectionOrderVars(document),"--name-scale":nameScale} as CSSProperties} className={`${s.root} ${artDirection.theme} ${s[collection]} ${display.variable} ${reading.variable} ${opening?s.play:""} ${entered?s.entered:""}`}>
+ return <div data-theme={collection} data-opening-state={phase} style={{...sectionOrderVars(document),"--name-scale":nameScale} as CSSProperties} className={`${s.root} ${artDirection.theme} ${s[collection]} ${display.variable} ${reading.variable} ${opening?s.play:""} ${entered?s.entered:""}`}>
+  <InvitationPlayback collection={collection} entered={entered} playing={opening} onSkip={skip} soundtrackRef={soundtrackRef}/>
   {!entered&&<div className={s.opening} aria-label={`Deschiderea invitației ${c.name}`}>
    <div className={s.coverStage}>
     {coverImage(s.coverBase)}
     {collection==="perla"&&coverImage(s.coverOriginal)}
     {collection==="serata"?Array.from({length:16},(_,i)=>{const right=i>=8;const n=right?15-i:i;return coverImage(`${s.curtainSlice} ${right?s.curtainRight:s.curtainLeft}`,{"--strip":n,clipPath:`inset(0 ${100-(i+1)*6.25}% 0 ${i*6.25}%)`,animationDelay:"0ms"} as CSSProperties);}):<>{coverImage(s.leafLeft)}{coverImage(s.leafRight)}{collection==="perla"&&<>{coverImage(s.pearlCordLeft)}{coverImage(s.pearlCordRight)}{coverImage(s.pearlClasp)}</>}</>}
    </div>
-   <div className={s.openingControl}><span>VELORA · {c.name.toUpperCase()}</span><button disabled={!sceneReady||!referenceReady||!coverReady||(collection==="perla"&&!paperReady)||!fontsReady||opening} onClick={()=>setOpening(true)}>{c.opening}<Arrow/></button><small>{sceneReady&&referenceReady&&coverReady&&(collection!=="perla"||paperReady)&&fontsReady?"O atingere. Începutul poveștii.":"Pregătim invitația…"}</small></div>
+   <div className={s.openingControl}><span>VELORA · {c.name.toUpperCase()}</span><button disabled={!sceneReady||!referenceReady||!coverReady||(collection==="perla"&&!paperReady)||!fontsReady||opening} onClick={()=>start()}>{c.opening}<Arrow/></button><small>{sceneReady&&referenceReady&&coverReady&&(collection!=="perla"||paperReady)&&fontsReady?"O atingere. Începutul poveștii.":"Pregătim invitația…"}</small></div>
   </div>}
   <main ref={main} tabIndex={-1} inert={!entered} className={`${s.main} ${managedSections?s.managed:""}`}>
    <div className={!extras||customStory?s.sceneCrop:undefined}><section className={s.scene} aria-label={`Invitație ${c.name}`}>
@@ -88,7 +90,7 @@ export default function TrilogyExperience({collection,document,plan="exclusive",
    {!managedSections&&!live&&plan==="exclusive"&&<section className={s.practical}><small>NE GÂNDIM LA VOI</small><h2>Tot ce e bine de știut.</h2><details><summary>Cazare și transport</summary><p>Mirii pot adăuga aici recomandări de cazare, transferul și locul de întâlnire. Informațiile din această invitație sunt demonstrative.</p></details><details><summary>Până când confirmăm?</summary><p>{document.sections.rsvp.deadline_text}</p></details><details><summary>Pe cine putem contacta?</summary><p>Numele și telefoanele persoanelor care vă ajută vor fi personalizate de miri.</p></details></section>}
    {document.sections.rsvp.enabled&&<section data-invitation-section="rsvp" id="rsvp" className={s.rsvp}><small>UN RĂSPUNS, ATÂTA BUCURIE</small><h2>{document.sections.rsvp.title||c.rsvpTitle}</h2><p>Ne-ar bucura să ne fiți alături. {document.sections.rsvp.deadline_text}</p>{rsvpContent||(<form onSubmit={e=>{e.preventDefault();setSent(true);}}><label>Numele vostru<input name="guest" autoComplete="name" required placeholder="Nume și prenume"/></label><label>Veți participa?<select name="attendance"><option>Da, cu drag</option><option>Nu putem participa</option></select></label><label>Număr de persoane<input name="people" type="number" min="1" max="10" defaultValue="2" required/></label><button type="submit">Încearcă confirmarea<Arrow/></button><small>Demo · răspunsurile nu se trimit și nu se salvează.</small>{sent&&<p role="status">Ai văzut cum funcționează confirmarea. Acesta este un demo; răspunsul nu a fost trimis.</p>}</form>)}</section>}
    {document.sections.guestbook.enabled&&<section data-invitation-section="guestbook" id="guestbook" className={s.guestbook}><small>O AMINTIRE PENTRU NOI</small><h2>{document.sections.guestbook.title||c.guestbookTitle}</h2>{guestbookContent||(<form onSubmit={e=>{e.preventDefault();const data=new FormData(e.currentTarget);const message=String(data.get("message")||"").trim();if(message)setMessages(old=>[...old,message]);e.currentTarget.reset();}}><label>Gândul vostru<textarea name="message" required maxLength={500} placeholder="Un gând de păstrat…"/></label><button type="submit">Previzualizează mesajul</button><small>Mesajele rămân doar în acest demo, până închizi pagina.</small></form>)}<div aria-live="polite">{messages.map((message,i)=><blockquote key={i}>{message}</blockquote>)}</div></section>}
-   {extraSectionsContent}<footer className={s.footer}><small>CREAT CU</small><strong>VELORA.</strong><p>{c.name} · fiecare invitație, o poveste.</p>{!live&&<small>{rsvpContent?"Previzualizare · răspunsurile nu se trimit":"Demo · nume și informații demonstrative"}</small>}<button onClick={()=>{setOpening(false);setEntered(false);window.scrollTo({top:0});setTimeout(()=>window.document.querySelector<HTMLButtonElement>(`.${s.openingControl} button`)?.focus(),0);}}>Reia deschiderea</button></footer>
+   {extraSectionsContent}<footer className={s.footer}><small>CREAT CU</small><strong>VELORA.</strong><p>{c.name} · fiecare invitație, o poveste.</p>{!live&&<small>{rsvpContent?"Previzualizare · răspunsurile nu se trimit":"Demo · nume și informații demonstrative"}</small>}<button onClick={replay}>Reia deschiderea</button></footer>
   </main>
   <dialog ref={lightbox} className={s.lightbox} aria-label="Imagine mărită" onClose={()=>setPhoto(null)}><button autoFocus onClick={()=>lightbox.current?.close()}>Închide</button>{photo&&<Image src={photo} alt="Fotografie mărită" unoptimized width={853} height={1844} sizes="90vw"/>}</dialog>
  </div>;
