@@ -205,3 +205,19 @@
 
 .managed{display:flex;flex-direction:column}.managed>.story,.managed>.editableStory,.managed>.customerPhotoSection{order:var(--section-story,1)}.managed>.schedule{order:var(--section-schedule,2)}.managed>.gallery{order:var(--section-gallery,3)}.managed>.location{order:var(--section-location,4)}.managed>.rsvp{order:var(--section-rsvp,5)}.managed>.guestbook{order:var(--section-guestbook,6)}.managed>.footer{order:9999}
 .bloom .openingActive{background:transparent}
+
+/* Bloom's locally rendered silk stays over the mounted, editable invitation.
+   Keep the full portrait proportions, including on short landscape screens. */
+.bloom .ribbonScene{width:min(100vw,620px,66.667svh)}
+.bloomOpeningVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none}
+.bloom .openingActive{background:var(--paper);animation:bloomFilmLeaves 4.5s linear both}
+.bloom .openingActive .ribbonScene{animation:bloomStageSettles 4.5s cubic-bezier(.22,.61,.36,1) both}
+.bloom.revealing .coutureArt{animation:none}
+.bloom.revealing .coutureWords>*{animation-delay:3.4s}
+.bloom.revealing .coutureWords h1{animation-delay:3.5s}
+.bloom.revealing .coutureWords time{animation-delay:3.6s}
+.bloom.revealing .coutureWords .coutureTagline{animation-delay:3.7s}
+.bloom.revealing .coutureCta{animation-delay:3.8s}
+@keyframes bloomFilmLeaves{0%,77%{opacity:1}100%{opacity:0}}
+@keyframes bloomStageSettles{0%,63%{top:50%;width:min(100vw,620px,66.667svh);transform:translate(-50%,-50%)}100%{top:0;width:min(100vw,620px);transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){.bloom .openingActive{animation:none!important;opacity:0}}

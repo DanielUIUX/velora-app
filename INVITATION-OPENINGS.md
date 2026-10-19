@@ -17,11 +17,21 @@ Aria MP3: export din WAV-ul furnizat de utilizator, 160 kbps, 1.781.595 bytes (o
 
 Pentru o colecție viitoare: folosește același hook și componenta de control, înregistrează doar pista aprobată pentru model, încarcă/decodează hero-ul înaintea deschiderii și păstrează decorul și coregrafia proprii.
 
-## Aria și limita video
+## Randări locale gratuite: Aria și Bloom
+
+Aria folosește filmul local `public/velora/video/aria-opening-free.{webm,mp4}`. Bloom folosește `bloom-opening-free.{webm,mp4}`: 4,5 secunde, 720×1080, fără sunet și fără texte personale. Ambele păstrează alternativa CSS dacă redarea video eșuează.
+
+Bloom începe cu imaginea aprobată, eliberează sigiliul, retrage două benzi continue de mătase modelată 3D și deschide foile spre decorul hero. Mișcarea este construită prin keyframes în Blender; nu este o simulare fizică de țesătură și nici o reproducere exactă a nodului dintr-o filmare reală. Materialul 3D aproximează panglica fotografiată. Culorile decorului folosesc transformarea Standard, fără reinterpretare AgX.
+
+Sursa reproductibilă Bloom: `tools/render-bloom-opening.py`, rulată cu Blender 5.2.2 LTS. Variabila `VELORA_RENDER_OUTPUT` poate selecta folderul de ieșire. Scena `.blend` și cadrele sunt în `outputs/bloom-blender` în workspace, nu în repository. Exporturile web folosesc H.264 MP4 și VP9 WebM; cadrul final conține numai decorul. Numele, data și butoanele rămân HTML editabil în invitație.
+
+Regula pentru fiecare model existent și viitor: aceeași pornire la gest, preîncărcare, omitere, reluare și conținut montat în spate; decor, gest și coregrafie proprii. Se finalizează câte un model: Aria → Bloom → Maison → Sage Voyage, apoi restul catalogului. Nu se aplică filmul Bloom altor teme. Pista audio se adaugă numai după alegerea unei melodii pentru model; Bloom nu are încă o pistă atribuită în registrul colecțiilor.
+
+## Istoric: limita generării externe
 
 Fallback-ul în cod eliberează sigiliul, rotește/retrage separat panglicile și deschide foile pe balamale. Hârtia statică de sub foi are decupaj, astfel încât să nu acopere hero-ul deja încărcat. Hero-ul și coperta sunt centrate în aceeași scenă; ilustrația și textele nu sunt întinse.
 
-Acesta este un efect în straturi, nu o simulare de țesătură și nu o replică fizică exactă a referinței video. Generarea Kling 3.0 Pro aprobată la 8,75 credite a fost refuzată de Higgsfield cu „Requires plus plan or higher”. Soldul verificat ulterior a rămas 10 credite. Încercarea în modul standard, cotată la 7,5 credite în același buget, a fost și ea refuzată: „Requires basic plan or higher”. Niciun job/video creat. Nu se afirmă că există un film final.
+Fallback-ul este un efect în straturi, nu o simulare de țesătură. Generarea Kling 3.0 Pro aprobată la 8,75 credite a fost refuzată de Higgsfield cu „Requires plus plan or higher”. Soldul verificat ulterior a rămas 10 credite. Încercarea în modul standard, cotată la 7,5 credite în același buget, a fost și ea refuzată: „Requires basic plan or higher”. Niciun job/video extern creat; filmele integrate ulterior au fost randate local cu Blender.
 
 ## Verificare
 

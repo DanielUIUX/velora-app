@@ -17,7 +17,7 @@ export default function StoryCollectionExperience({collection,document,plan="exc
  const [ready,setReady]=useState(false);
  const [bloomArtReady,setBloomArtReady]=useState(false);
  useEffect(()=>{let active=true;Promise.all([window.document.fonts.ready,...[c.hero,c.openingArt].map(src=>new Promise<void>(resolve=>{const image=new window.Image();image.onload=()=>resolve();image.onerror=()=>resolve();image.src=src;}))]).then(()=>{if(active)setReady(true);});return()=>{active=false;};},[c.hero,c.openingArt]);
- const {playing:opening,entered,phase,start,skip,replay,soundtrackRef}=useInvitationOpening(collection==="bloom"?3400:couture?1900:1500);
+ const {playing:opening,entered,phase,start,skip,finish,replay,soundtrackRef}=useInvitationOpening(collection==="bloom"?4800:couture?1900:1500);
  const [days,setDays]=useState<number|null>(null);
  const [rsvpSent,setRsvpSent]=useState(false);
  const [messages,setMessages]=useState<string[]>([]);
@@ -51,7 +51,7 @@ export default function StoryCollectionExperience({collection,document,plan="exc
  return <div data-theme={collection} data-opening-state={phase} style={sectionOrderVars(document)} className={`${s.root} ${artDirection.theme} ${s[collection]} ${couture?s.couture:""} ${opening?s.revealing:""} ${entered?s.entered:""}`}>
   <InvitationPlayback collection={collection} entered={entered} playing={opening} onSkip={skip} soundtrackRef={soundtrackRef}/>
   {!entered&&<div className={`${s.opening} ${opening?s.openingActive:""}`} aria-label={`Deschiderea invitației ${c.name}`}>
-   {couture?<CoutureOpening collection={collection} onReady={()=>setBloomArtReady(true)}/>:collection==="la-serre"?<><div className={s.doorLeft}><Image src={c.openingArt} alt="" fill sizes="100vw" priority/></div><div className={s.doorRight}><Image src={c.openingArt} alt="" fill sizes="100vw" priority/></div></>:<Image className={s.openingImage} src={c.openingArt} alt="" fill sizes="100vw" priority/>}
+   {couture?<CoutureOpening collection={collection} playing={opening} onReady={()=>setBloomArtReady(true)} onComplete={finish}/>:collection==="la-serre"?<><div className={s.doorLeft}><Image src={c.openingArt} alt="" fill sizes="100vw" priority/></div><div className={s.doorRight}><Image src={c.openingArt} alt="" fill sizes="100vw" priority/></div></>:<Image className={s.openingImage} src={c.openingArt} alt="" fill sizes="100vw" priority/>}
    <div className={s.openingWords}><span>VELORA · {c.name.toUpperCase()}</span><h1>{couture?c.tagline:collection==="herbarium"?"O nouă pagină.":collection==="sylva"?"Aici începe lumina.":"O grădină pentru noi."}</h1><p>{c.openingDescription}</p><button disabled={!ready||opening||(collection==="bloom"&&!bloomArtReady)} onClick={()=>start()}>{c.opening} →</button></div>
   </div>}
   <main ref={main} inert={!entered} tabIndex={-1} className={managedSections?s.managed:undefined}>
